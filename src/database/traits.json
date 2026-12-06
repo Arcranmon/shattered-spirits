@@ -1,29 +1,32 @@
 [
   {
-    "name": "Earthborn",
-    "prereqs": "Earth Spirit",
+    "name": "Stone Form",
+    "cost": "None",
+    "prereqs": "No other [Form] Traits and _Earth Spirit_.",
     "category": "Earth",
-    "type": "Spirit Trait",
+    "type": "Form Trait",
     "abilities": [
       {
-        "name": "Earth Form",
-        "keywords": ["Spirit"],
-
+        "name": "Stoneborn",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You're made of earth and stone, granting you the durability of the earth and resistance against most forms of harm. However, you cannot swim, and are incredibly heavy for your size.\n&nbsp;\nWhen your earthen form would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction; alternatively, when it would be a hindrance, lose a die."
+        "effect": "You're made of heavy stone, granting you the durability of the earth and resistance against most forms of harm. However, you cannot swim, and are incredibly heavy for your size.\n&nbsp;\nWhen your earthen form would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction; alternatively, when it would be a hindrance, lose a die."
       },
       {
-        "name": "Earthen Body",
-        "keywords": ["Spirit"],
+        "name": "Stone Body",
         "category": "Defensive",
         "type": "Passive",
-        "effect": "Gain the following:\n* Replace the _Natural_ _Material_ with _Earth_ on all effects.\n* You gain Resistance_ to _Fire_, _Cold_, and _Lightning_.",
+        "effect": "Gain the following:\n* Replace the _Natural_ _Material_ with _Earth_ on all effects.\n* You gain Resistance_ to _Cold_, _Fire_, _Lightning_, _Slash_, and _Stab_.\n* Gain +2 _Block_, +5 _Guard_, and +4 _Stamina_.\n* You act in _Phase_ 5.",
         "bonuses": {
+          "block": 2,
+          "guard": 5,
+          "stamina": 4,
           "weakness_resistance": [
             { "damage": "Fire", "mod": -1 },
             { "damage": "Cold", "mod": -1 },
-            { "damage": "Lightning", "mod": -1 }
+            { "damage": "Lightning", "mod": -1 },
+            { "damage": "Slash", "mod": -1 },
+            { "damage": "Pierce", "mod": -1 }
           ]
         }
       },
@@ -37,26 +40,28 @@
     "desc": "You're a spirit of earth, as indomitable and unbreakable as a mountain."
   },
   {
-    "name": "Waterborn",
+    "name": "Water Form",
     "prereqs": "Water Spirit",
     "category": "Water",
-    "type": "Spirit Trait",
+    "type": "Form Trait",
     "abilities": [
       {
-        "name": "Water Form",
-        "keywords": ["Spirit"],
-
+        "name": "Waterborn",
         "category": "Skill",
         "type": "Talent",
         "effect": "You're made of water, and your flowing, liquid form can often be of advantage. You are completely amorphous and can almost perfectly camouflage yourself in water, and can swim faster than almost anything.\n&nbsp;\nWhen your aquatic form would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction; alternatively, when it would be a hindrance, lose a die."
       },
       {
-        "name": "Aquatic Body",
-        "keywords": ["Spirit"],
+        "name": "Water Body",
         "category": "Defensive",
         "type": "Passive",
-        "effect": "Gain the following:\n* Replace the _Natural_ _Material_ with _Water_ on all effects.\n* You have _Resistance_ to _Fire_, _Crush_, and _Natural_.\n* You have_Weakness_ to _Cold_ and _Lightning_.\n* You cannot gain _Soaked_; when you would gain 5 _Stamina_ or _Guard_ in any combination.",
+        "effect": "Gain the following:\n* Replace the _Natural_ _Material_ with _Water_ on all effects.\n* You have _Resistance_ to _Fire_, _Crush_, and _Natural_.\n* You have_Weakness_ to _Cold_ and _Lightning_.\n* You cannot gain _Soaked_; when you would gain 5 _Stamina_ or _Guard_ in any combination.\n* Gain +1 _Block_, +5 _Guard_, +2 _Stamina_, and +1 _Speed_.\n* You act in _Phase_ 3.",
         "bonuses": {
+          "block": 1,
+          "guard": 5,
+          "stamina": 2,
+          "speed": 1,
+          "phase": -2,
           "weakness_resistance": [
             { "damage": "Fire", "mod": -1 },
             { "damage": "Crush", "mod": -1 },
@@ -75,27 +80,28 @@
     "desc": "You're a spirit of earth, as indomitable and unbreakable as a mountain."
   },
   {
-    "name": "Flameborn",
+    "name": "Flame Form",
     "prereqs": "Flame Spirit",
     "category": "Flame",
-    "type": "Spirit Trait",
+    "type": "Form Trait",
     "desc": "You are a spirit formed from flame, flickering and always hungry.",
     "abilities": [
       {
-        "name": "Flame Form",
-        "keywords": ["Spirit"],
-
+        "name": "Flameborn",
         "category": "Skill",
         "type": "Talent",
         "effect": "You're made of flickering flames, making you one of the most destructive spirits and a reliable form of heat. However, you cannot swim and water is incredibly deadly to you.\n&nbsp;\nWhen your flame form would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction; alternatively, when it would be a hindrance, lose a die."
       },
       {
         "name": "Flame Body",
-        "keywords": ["Spirit"],
         "category": "Defensive",
         "type": "Passive",
-        "effect": "Gain the following:\n* Remove the _Natural_ _Material_ on all effects; add _Fire_ to the Damage Type.\n* You have _Resistance_ to _Natural_, _Fire_, and _Cold_.\n* You have _Weakness_ to _Water_.\n* You cannot gain _Alight_; when you would (after applying _Resistance_), gain an equivalent amount of _Stamina_ or _Guard_ in any combination.\n* You cannot gain _Soaked_; when you would, instead take 5 Damage and become _Impaired_ and _Exposed_.",
+        "effect": "Gain the following:\n* Remove the _Natural_ _Material_ on all effects; add _Fire_ to the Damage Type.\n* You have _Resistance_ to _Natural_, _Fire_, and _Cold_.\n* You have _Weakness_ to _Water_.\n* You cannot gain _Alight_; when you would (after applying _Resistance_), gain an equivalent amount of _Stamina_ or _Guard_ in any combination.\n* You cannot gain _Soaked_; when you would, instead lose 5 _Stamina_ and become _Impaired_ and _Exposed_.\n* Gain +1 _Guard_, +1 _Stamina_,  and +2 _Speed_.\n* You act in _Phase_ 2.",
         "bonuses": {
+          "guard": 1,
+          "stamina": 1,
+          "speed": 2,
+          "phase": -3,
           "weakness_resistance": [
             { "damage": "Fire", "mod": -1 },
             { "damage": "Cold", "mod": -1 },
@@ -104,17 +110,15 @@
           ]
         }
       },
-      { "name": "Roaring Fire", "keywords": ["Spirit"], "type": "Gambit", "category": "Offensive", "prereqs": "[_Fire_] Attack.", "effect": "Add _Alight_ 3." },
+      { "name": "Roaring Fire", "type": "Gambit", "category": "Offensive", "prereqs": "[_Fire_] Attack.", "effect": "Add _Alight_ [4]." },
       {
         "name": "Burning Aura",
-        "keywords": ["Spirit"],
         "category": "Defensive",
-        "type": "Passive",
-        "effect": "Whenever you are targeted by a _Melee_ Attack, the Attacker takes 2 _Fire_ _Damage_."
+        "type": "Gambit",
+        "effect": "Choose one:\n* If triggered from an _Attack_ using a flammable _Weapon_, inflict _Alight_ [1], _Shatter_. Shatter must target the weapon used for the attack.\n* If triggered from a _Melee_ attack, inflict _Alight_ [4]."
       },
       {
         "name": "Flare",
-        "keywords": ["Spirit"],
         "category": "Utility",
         "type": "Maneuver",
         "cost": "1 _Essence_",
@@ -123,26 +127,28 @@
     ]
   },
   {
-    "name": "Metalborn",
+    "name": "Iron Form",
     "prereqs": "Metal Spirit",
     "category": "Metal",
-    "type": "Spirit Trait",
+    "type": "Form Trait",
     "abilities": [
       {
-        "name": "Metal Form",
-        "keywords": ["Spirit"],
-
+        "name": "Ironborn",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You're made of metal, which makes you immune to many of the normal hazards of the world and grants exceptional toughness.\n&nbsp;\nWhen your metallic form would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You're made of iron, which makes you immune to many of the normal hazards of the world and grants exceptional toughness.\n&nbsp;\nWhen your metallic form would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
       },
       {
-        "name": "Metallic Body",
-        "keywords": ["Spirit"],
+        "name": "Iron Hide",
         "category": "Defensive",
         "type": "Passive",
-        "effect": "Your metallic form grants you the following benefits:\n* Replace the _Natural_ _Material_ with _Metal_ on all effects.\n* You have _Resistance_ to _Stab_, _Crush_, and _Slash_.\n* You have a _Weakness_ to _Lightning_.",
+        "effect": "Your metallic form grants you the following benefits:\n* Replace the _Natural_ _Material_ with _Metal_ on all effects.\n* You have _Resistance_ to _Stab_, _Crush_, and _Slash_.\n* You have a _Weakness_ to _Lightning_.\n* Gain +3 _Block_, +5 _Guard_, +2 _Stamina_, and +1 _Speed_.\n* You act in _Phase_ 4.",
         "bonuses": {
+          "block": 3,
+          "stamina": 2,
+          "guard": 5,
+          "speed": 1,
+          "phase": -1,
           "weakness_resistance": [
             { "damage": "Stab", "mod": -1 },
             { "damage": "Crush", "mod": -1 },
@@ -157,28 +163,29 @@
     "desc": "You're a spirit of metal, cold and unyielding."
   },
   {
-    "name": "Windborn",
+    "name": "Wind Form",
     "prereqs": "Wind Spirit",
     "category": "Wind",
-    "type": "Spirit Trait",
+    "type": "Form Trait",
     "abilities": [
       {
-        "name": "Wind Form",
-        "keywords": ["Spirit"],
+        "name": "Windborn",
         "category": "Skill",
         "type": "Talent",
         "effect": "You're made of wind, which allows you to fly easily and readily, makes you difficult to see, completely amorphous, and, unlike other spirits, makes it almost impossible to suppress your presence.\n&nbsp;\nWhen your wind form or ability to fly would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
       },
       {
         "name": "Wind Body",
-        "keywords": ["Spirit"],
         "category": "Defensive",
         "type": "Passive",
-        "effect": "Your wind form grants you the following benefits:\n* Replace the _Natural_ _Material_ with _Wind_ on all effects.\n* You never suffer ill effects from _Falling_.\n* You have _Resistance_ to _Crush_, _Natural_, and _Lightning_.",
+        "effect": "Your wind form grants you the following benefits:\n* Replace the _Natural_ _Material_ with _Wind_ on all effects.\n* You never suffer ill effects from _Falling_.\n* You have _Resistance_ to _Crush_, _Natural_, and _Lightning_.\n* Gain +2 _Speed_.\n* You act in _Phase_ 2.",
         "bonuses": {
+          "speed": 2,
+          "phase": -3,
           "weakness_resistance": [
             { "damage": "Crush", "mod": -1 },
-            { "damage": "Natural", "mod": -1 }
+            { "damage": "Natural", "mod": -1 },
+            { "damage": "Lightning", "mod": -1 }
           ]
         }
       },
@@ -188,26 +195,28 @@
     "desc": "You're a spirit of wind, ethereal and free."
   },
   {
-    "name": "Woodborn",
+    "name": "Wood Form",
     "prereqs": "Wood Spirit",
     "category": "Wood",
-    "type": "Spirit Trait",
+    "type": "Form Trait",
     "abilities": [
       {
-        "name": "Wooden Form",
-        "keywords": ["Spirit"],
-
+        "name": "Woodenborn",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You're made of wood and plant life, granting you hardiness and the ability to grow with your environment.\n&nbsp;\nWhen your wooden form would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You're made of solid wood, granting you hardiness and the ability to grow with your environment.\n&nbsp;\nWhen your wooden form would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
       },
       {
         "name": "Wooden Body",
-        "keywords": ["Spirit"],
         "category": "Defensive",
         "type": "Passive",
-        "effect": "Your wooden form grants you the following effects:\n* Replace the _Natural_ _Material_ with _Wood_ on all effects.\n* You have _Resistance_ to _Crush_ and _Stab_.\n* You have a _Weakness_ to _Fire_.",
+        "effect": "Your wooden form grants you the following effects:\n* Replace the _Natural_ _Material_ with _Wood_ on all effects.\n* You have _Resistance_ to _Crush_ and _Stab_.\n* You have a _Weakness_ to _Fire_.\n* Gain +1 _Block_, +4 _Guard_, +2 _Stamina_, and +1 _Speed_.\n* You act in _Phase_ 3.",
         "bonuses": {
+          "block": 1,
+          "stamina": 2,
+          "guard": 4,
+          "speed": 1,
+          "phase": -2,
           "weakness_resistance": [
             { "damage": "Fire", "mod": 1 },
             { "damage": "Crush", "mod": -1 },
@@ -404,8 +413,9 @@
         "speed": 0,
         "essence": 2,
         "block": 2,
+        "attack_limit": 4,
         "phase": "Spirit",
-        "momentum": "2/2/3/3/4/4",
+        "momentum": 3,
         "prereqs": "You may only enter this _Stance_ if it is possible for plantlife to grow in your _Arena_.",
         "abilities": [
           {
@@ -617,7 +627,8 @@
         "range": "Melee",
         "target": "Single-Target",
         "cost": "2 _Momentum_",
-        "effect": "Attack a Target within Range. If you have _Advantage_, add [_Piercing_].",
+        "keywords": ["Brawling"],
+        "effect": "Attack a Target within Range.",
         "enhancements": {
           "enhances": [
             {
@@ -626,17 +637,16 @@
               "effect": "If the Target has not taken their _Turn_ yet this _Round_, gain _Advantage_."
             },
             {
-              "name": "Double Snap",
+              "name": "Perforate",
               "cost": "1 _Momentum_",
               "reactive": true,
-              "effect": "Add [_Glancing_] to the Attack. After completing the attack, repeat it against the same Target, adding [_Glancing_, _Follow-Up_]."
+              "effect": "Add _Impaired_ [4]."
             }
           ]
         },
         "chart": {
           "roll": ["2-3", "4-5", "6-10", "10-12"],
-          "damage": [0, 1, 3, 3],
-          "status": ["None", "_Impaired_ [2]", "_Impaired_ [3]", "_Impaired_ [5]"]
+          "damage": [0, 1, 3, 4]
         }
       }
     ],
@@ -835,15 +845,16 @@
         "speed": 2,
         "essence": 0,
         "block": 0,
+        "attack_limit": 3,
         "phase": "Spirit",
-        "momentum": "3/3/4/4/5/5",
+        "momentum": 4,
         "abilities": [
           {
             "name": "Mark Prey",
             "category": "Offensive",
             "type": "Passive",
             "keywords": ["Respite"],
-            "effect": "At _Respite_, choose a hostile creature and inflict _Marked_. This _Round_, you may use any number of Attacks so long as they are targeting that creature, and all Attacks automatically add _Stun_ equal to their Cost. Gain 2 _Momentum_ if you defeat that creature. All Attacks against other creature have _Disadvantage_."
+            "effect": "At _Respite_, choose a hostile creature and inflict _Marked_. This _Round_, ignore your _Attack Limit_ when targeting that creature, and all Attacks automatically add _Stun_ equal to their Cost. Gain 2 _Momentum_ if you defeat that creature. All Attacks against other creature have _Disadvantage_."
           }
         ],
         "adjust": 2
@@ -886,7 +897,7 @@
     ],
     "stances": [
       {
-        "name": "Noble Steed",
+        "name": "Spirit Steed",
         "category": "Mobility",
         "type": "Stance",
         "desc": "You focus on transporting an ally, putting your powerful speed to use.",
@@ -894,7 +905,8 @@
         "essence": 0,
         "block": 2,
         "phase": "Spirit-1",
-        "momentum": "2/2/3/3/4/4",
+        "momentum": 3,
+        "attack_limit": 2,
         "abilities": [
           {
             "name": "Pickup",
@@ -907,9 +919,11 @@
             "name": "Dedicated Mount",
             "category": "Utility",
             "type": "Passive",
-            "effect": "This _Round_ you may only make _Light_ _Attacks_. You and your rider have _Advantage_ on all _Defense Rolls_ on either of your Turns. Your rider reduces the cost to _Negate_ all _Forced Movement_ effects by 2."
+            "effect": "You and your rider have _Advantage_ on all _Defense Rolls_ on either of your Turns. Your rider reduces the cost to _Negate_ all _Forced Movement_ effects by 2."
           }
-        ]
+        ],
+        "adjust": 1,
+        "adjust_notes": "Nimble + Forced Movement resist"
       }
     ],
     "desc": "You're a natural killer, and excel at hunting and eliminating other creatures."
@@ -1143,7 +1157,8 @@
         "essence": 0,
         "block": 3,
         "phase": "Spirit-1",
-        "momentum": "2/2/3/3/4/4",
+        "momentum": 3,
+        "attack_limit": 4,
         "abilities": [
           {
             "name": "Protective",
@@ -1198,12 +1213,11 @@
     ]
   },
   {
-    "name": "Tiny Form",
+    "name": "Tiny",
     "type": "Trait",
     "category": "Size",
     "cost": "None",
     "prereqs": "No other [Size] Traits.",
-    "keywords": ["Size"],
     "abilities": [
       {
         "name": "Tiny Size",
@@ -1222,7 +1236,7 @@
     ]
   },
   {
-    "name": "Small Form",
+    "name": "Small",
     "type": "Trait",
     "category": "Size",
     "cost": "None",
@@ -1244,7 +1258,7 @@
     ]
   },
   {
-    "name": "Medium Form",
+    "name": "Medium",
     "type": "Trait",
     "category": "Size",
     "cost": "None",
@@ -1254,7 +1268,7 @@
         "name": "Medium Size",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are somewhere between the size of a typical dog and a human\n&nbsp;\nYour size neither harms nor helps Skill Challenges and Interactions."
+        "effect": "You are somewhere between the size of a typical dog and a human.\n&nbsp;\nYour size neither harms nor helps Skill Challenges and Interactions."
       },
       {
         "name": "Medium Profile",
@@ -1266,7 +1280,7 @@
     ]
   },
   {
-    "name": "Large Form",
+    "name": "Large",
     "type": "Trait",
     "category": "Size",
     "cost": "None",

@@ -1,27 +1,24 @@
 <template>
   <div>
-    <div style="padding: 2em; align-self: center; margin: auto">
-      <spirit-type-card :type="this.$store.getters.getSpiritType(element + ' Spirit')" />
-    </div>
     <show-cards
-      v-if="this.$store.getters.getSpiritTraitsByTagAndCost(element, 'None').length > 0"
-      display_text="Base Traits"
-      :inputs="this.$store.getters.getSpiritTraitsByTagAndCost(element, 'None').sort((a, b) => a.Name.localeCompare(b.Name))"
+      v-if="this.$store.getters.getTraitsByTypeAndCategory('Form Trait', element).length > 0"
+      display_text="Form Traits"
+      :inputs="this.$store.getters.getTraitsByTypeAndCategory('Form Trait', element).sort((a, b) => a.Name.localeCompare(b.Name))"
       :cols="1" />
     <show-cards
-      v-if="this.$store.getters.getSpiritTraitsByTagAndCost(element, '1').length > 0"
+      v-if="this.$store.getters.getSpiritTraitsByCategoryAndCost(element, '1').length > 0"
       display_text="Common Traits (1 Point)"
-      :inputs="this.$store.getters.getSpiritTraitsByTagAndCost(element, '1').sort((a, b) => a.Name.localeCompare(b.Name))"
+      :inputs="this.$store.getters.getSpiritTraitsByCategoryAndCost(element, '1').sort((a, b) => a.Name.localeCompare(b.Name))"
       :cols="1" />
     <show-cards
-      v-if="this.$store.getters.getSpiritTraitsByTagAndCost(element, '2').length > 0"
+      v-if="this.$store.getters.getSpiritTraitsByCategoryAndCost(element, '2').length > 0"
       display_text="Uncommon Traits (2 Points)"
-      :inputs="this.$store.getters.getSpiritTraitsByTagAndCost(element, '2').sort((a, b) => a.Name.localeCompare(b.Name))"
+      :inputs="this.$store.getters.getSpiritTraitsByCategoryAndCost(element, '2').sort((a, b) => a.Name.localeCompare(b.Name))"
       :cols="1" />
     <show-cards
-      v-if="this.$store.getters.getSpiritTraitsByTagAndCost(element, '3').length > 0"
+      v-if="this.$store.getters.getSpiritTraitsByCategoryAndCost(element, '3').length > 0"
       display_text="Rare Traits (3 Points)"
-      :inputs="this.$store.getters.getSpiritTraitsByTagAndCost(element, '3').sort((a, b) => a.Name.localeCompare(b.Name))"
+      :inputs="this.$store.getters.getSpiritTraitsByCategoryAndCost(element, '3').sort((a, b) => a.Name.localeCompare(b.Name))"
       :cols="1" />
   </div>
 </template>
@@ -29,7 +26,6 @@
 <script>
 import Vue from 'vue'
 import ShowCards from '@/components/cards/ShowCards.vue'
-import SpiritTypeCard from '@/components/cards/SpiritTypeCard.vue'
 import { store } from '@/store'
 export default Vue.extend({
   name: 'spirit-abilities',
@@ -46,7 +42,7 @@ export default Vue.extend({
       return [this.element + 'born']
     },
   },
-  components: { ShowCards, SpiritTypeCard },
+  components: { ShowCards },
 })
 </script>
 

@@ -8,6 +8,7 @@ STANCE_VALUE = 14
 SPIRIT_STANCE_VALUE = 8 # Assume a rough defensive/speed budget of 4, +3 for Momentum
 # Should be a little bit better than Skirmisher Spirit, but not horrifically so
 SPEED_VALUE = 1.5 # Make it worth less from stance than buying it raw
+DEFAULT_ATTACK_LIMIT = 4
 PHASE_VALUE = 0.5
 DEFENSES_VALUE = .3
 BLOCK_VALUE = 0.5
@@ -31,7 +32,7 @@ def estimate_all_stances():
             stances[stance["name"]] = estimate_stance_value(stance, False)
         else:
                 # We do it at phase 3 as that's the most 'real' phase for a lot spirits
-                stances[stance["name"] + '(' + str(3) + ')'] = estimate_spirit_stance_value(stance, 2, False)
+                stances[stance["name"]] = estimate_spirit_stance_value(stance, False)
 
 
     f = open('.\src\database\\traits.json')
@@ -39,22 +40,21 @@ def estimate_all_stances():
     for trait in data:
         for trait_stance in trait.get("stances", []):
             # We do it at phase 3 as that's the most 'real' phase for a lot spirits
-            stances[trait_stance["name"] + '(' + str(3) + ')'] = estimate_spirit_stance_value(trait_stance, 2, False)
+            stances[trait_stance["name"]] = estimate_spirit_stance_value(trait_stance, False)
 
 
     for key, value in stances.items():
         print(("    " + key + ": ").ljust(25 + (0 if value > 0 else -1)) + colored("{:.3f}".format(value), 'magenta' if value > 0.5 else 'red' if value < -0.5 else 'green'))
 
-def estimate_spirit_stance_value(stance, phase, print_results):
+def estimate_spirit_stance_value(stance, print_results):
     stance_value = 0
 
     # Get the basic values.
-    stance_value += int(stance["momentum"].split('/')[phase])
+    stance_value += int(stance["momentum"])
+    stance_value += (int(stance["attack_limit"])-DEFAULT_ATTACK_LIMIT)/4
     stance_value += int(stance.get("essence", 0))
     stance_value += stance.get("speed", 0) ** 0.6 * SPEED_VALUE # We root here because Speed reaches a ceiling of usefulness quickly.
     stance_value += stance.get("block", 0) * BLOCK_VALUE
-    # stance_value += stance.get("stun_clear", 0) * STUN_VALUE
-    stance_value += 0.5 if '-' in stance.get("phase") else -0.5 if '+' in stance.get("phase") else 0 
 
     # Account for intangibles
     if "adjust" in stance:        
@@ -73,9 +73,11 @@ def estimate_stance_value(stance, print_results):
 
     # Get the basic values.
     stance_value += stance["momentum"]
+    stance_value += (int(stance["attack_limit"])-DEFAULT_ATTACK_LIMIT)/4
     stance_value += stance.get("speed", 0) ** 0.6 * SPEED_VALUE # We root here because Speed reaches a ceiling of usefulness quickly.
     stance_value += stance.get("block", 0) * BLOCK_VALUE
-    stance_value += 6 - stance["phase"] * PHASE_VALUE
+    if not "Spirit" in stance["name"]: # Ignore the phase of a stance for spirits
+        stance_value += 6 - stance["phase"] * PHASE_VALUE
 
     # Account for intangibles
     if "adjust" in stance:        

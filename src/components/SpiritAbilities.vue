@@ -63,15 +63,15 @@
           :cols="1" />
         <show-cards
           display_text="Common Traits (1 Point)"
-          :inputs="this.$store.getters.getTraitsByTagAndCost('General', '1').sort((a, b) => a.Name.localeCompare(b.Name))"
+          :inputs="this.$store.getters.getTraitsByCategoryAndCost('General', '1').sort((a, b) => a.Name.localeCompare(b.Name))"
           :cols="1" />
         <show-cards
           display_text="Uncommon Traits (2 Points)"
-          :inputs="this.$store.getters.getTraitsByTagAndCost('General', '2').sort((a, b) => a.Name.localeCompare(b.Name))"
+          :inputs="this.$store.getters.getTraitsByCategoryAndCost('General', '2').sort((a, b) => a.Name.localeCompare(b.Name))"
           :cols="1" />
         <show-cards
           display_text="Rare Traits (3 Points)"
-          :inputs="this.$store.getters.getTraitsByTagAndCost('General', '3').sort((a, b) => a.Name.localeCompare(b.Name))"
+          :inputs="this.$store.getters.getTraitsByCategoryAndCost('General', '3').sort((a, b) => a.Name.localeCompare(b.Name))"
           :cols="1" />
       </v-tab-item>
       <v-tab-item>
@@ -89,7 +89,6 @@
 <script>
 import Vue from 'vue'
 import ShowCards from '@/components/cards/ShowCards.vue'
-import SpiritTypeCard from '@/components/cards/SpiritTypeCard.vue'
 import WeaponWidget from '@/components/cards/WeaponWidget.vue'
 import SpiritAbilityOptions from '@/components/SpiritAbilityOptions.vue'
 import { store } from '@/store'
@@ -102,7 +101,7 @@ export default Vue.extend({
       selectedType: 'Any',
     }
   },
-  components: { ShowCards, WeaponWidget, SpiritTypeCard, SpiritAbilityOptions },
+  components: { ShowCards, WeaponWidget, SpiritAbilityOptions },
   computed: {
     weapons: function () {
       return this.$store.getters.getFilteredWeapons('Natural', this.selectedType)
@@ -114,7 +113,7 @@ export default Vue.extend({
       return 'centered-duo'
     },
     getSizeTraits() {
-      return this.$store.getters.getTraitsByTagAndCost('Size', 'None')
+      return this.$store.getters.getTraitsByCategoryAndCost('Size', 'None')
     },
     use_single() {
       if (this.isMobile) {

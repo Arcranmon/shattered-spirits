@@ -13,12 +13,10 @@ import StatusJson from '@/database/glossary/statuses.json'
 
 import TerrainJson from '@/database/terrain.json'
 
-import SpiritTypeJson from '@/database/spirit_types.json'
-
 import NPCs from '@/database/npcs/npcs.json'
 
 import { Module, VuexModule, Action, Mutation } from 'vuex-module-decorators'
-import { AbilityPackage, Armor, Base, Equipment, Event, GlossaryItem, Npc, SpiritForm, Subtype, Stance, Status, Terrain, Trait, Weapon, Ability } from '@/class'
+import { AbilityPackage, Armor, Base, Equipment, Event, GlossaryItem, Npc, Stance, Status, Terrain, Trait, Weapon, Ability } from '@/class'
 import { Dictionary } from 'vue-router/types/router'
 
 let spiritTypes: string[] = ['Earth', 'Flame', 'Metal', 'Water', 'Wind', 'Wood']
@@ -88,7 +86,6 @@ export class DatabaseJsonStore extends VuexModule {
     this.Abilities = AbilitiesJson.map((x) => Ability.Deserialize(<IAbilityData>(<unknown>x)))
     this.Armors = ArmorsJson.map((x) => Armor.Deserialize(<IArmorData>(<unknown>x)))
     this.Weapons = WeaponsJson.map((x) => Weapon.Deserialize(<IWeaponData>(<unknown>x)))
-    this.Subtypes = SpiritTypeJson.map((x) => Subtype.Deserialize(<ISubtypeData>(<unknown>x)))
     this.AbilityPackages = AbilityPackageJson.map((x) => AbilityPackage.Deserialize(<IAbilityPackageData>(<unknown>x)))
     this.Equipments = EquipmentJson.map((x) => Equipment.Deserialize(<IEquipmentData>(<unknown>x)))
     this.Traits = TraitsJson.map((x) => Trait.Deserialize(<ITraitData>(<unknown>x)))
@@ -116,8 +113,6 @@ export class DatabaseJsonStore extends VuexModule {
   private GlossaryItems: GlossaryItem[] = []
   private Armors: Armor[] = []
   private Weapons: Weapon[] = []
-  private Subtypes: Subtype[] = []
-  private SpiritForms: SpiritForm[] = []
   private Stances: Stance[] = []
   private AbilityPackages: AbilityPackage[] = []
   private Equipments: Equipment[] = []
@@ -132,7 +127,7 @@ export class DatabaseJsonStore extends VuexModule {
   }
 
   get basicSpiritStances() {
-    return ['Skirmisher Spirit', 'Sprinting Spirit', 'Enduring Spirit']
+    return ['Balanced Spirit', 'Striking Spirit', 'Sprinting Spirit', 'Enduring Spirit']
   }
 
   get playerArts() {
@@ -335,15 +330,21 @@ export class DatabaseJsonStore extends VuexModule {
     }
   }
 
-  get getSpiritTraitsByTagAndCost(): any {
-    return (tag: string, cost: string) => {
-      return this.Traits.filter((x) => x.Type.trim() === 'Spirit Trait' && x.Category == tag.trim() && x.CostHeader.includes(cost.trim()))
+  get getSpiritTraitsByCategoryAndCost(): any {
+    return (category: string, cost: string) => {
+      return this.Traits.filter((x) => x.Type.trim() === 'Spirit Trait' && x.Category == category.trim() && x.CostHeader.includes(cost.trim()))
     }
   }
 
-  get getTraitsByTagAndCost(): any {
-    return (tag: string, cost: string) => {
-      return this.Traits.filter((x) => x.Type.trim() === 'Trait' && x.Category == tag.trim() && x.CostHeader.includes(cost.trim()))
+  get getTraitsByCategoryAndCost(): any {
+    return (category: string, cost: string) => {
+      return this.Traits.filter((x) => x.Type.trim() === 'Trait' && x.Category == category.trim() && x.CostHeader.includes(cost.trim()))
+    }
+  }
+
+  get getTraitsByTypeAndCategory(): any {
+    return (type: string, category: string) => {
+      return this.Traits.filter((x) => x.Type.trim() === type.trim() && x.Category == category.trim())
     }
   }
 
@@ -688,43 +689,6 @@ export class DatabaseJsonStore extends VuexModule {
     return (inword: string) => {
       var npc = NPCs.find((x) => x.name.trim() === inword.trim())
       return Npc.CreateFromBaseData(<INpcData>npc)
-    }
-  }
-
-  // ==========================================================
-  // SPIRIT TYPE GETTERS
-  // ==========================================================
-  get getSpiritType(): any {
-    return (inword: string) => {
-      var type = this.Subtypes.find((x) => x.Name === inword.trim())
-      return type
-    }
-  }
-
-  get getSpiritTypesByElement(): any {
-    return (inword: string) => {
-      return this.Subtypes.filter((x) => x.Element === inword.trim())
-    }
-  }
-
-  // ==========================================================
-  // SPIRIT FORM GETTERS
-  // ==========================================================
-  get getSpiritForm(): any {
-    return (inword: string) => {
-      var type = this.SpiritForms.find((x) => x.Name === inword.trim())
-      return type
-    }
-  }
-
-  get getSpiritFormsFromList(): any {
-    return (spirit_forms: string[]) => {
-      if (spirit_forms == undefined) return []
-      let forms = []
-      for (var form of spirit_forms) {
-        forms.push(this.getSpiritForm(form))
-      }
-      return forms
     }
   }
 

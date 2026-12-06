@@ -168,7 +168,6 @@ declare interface IRangeData {
 
 declare interface ISpiritData extends ICombatantData {
   name: string
-  type: string
   weapons: Array<string>
   traits: Array<string>
   current_stance: string
@@ -182,17 +181,6 @@ declare interface ISpiritFormData extends IBaseData {
   traits: string[]
   guard: number
   range_modifier: string
-}
-
-declare interface ISubtypeData extends IBaseData {
-  element: string
-  stamina: number
-  weapons: number
-  block: number
-  guard: number
-  speed: number
-  growth_points: number
-  phase: number
 }
 
 declare interface IStanceData extends IAbilityPackageData {

@@ -1,17 +1,21 @@
 import { store } from '@/store'
-import { Combatant, Character, Subtype, Stance, Bonuses } from '@/class'
+import { Combatant, Character, Stance, Bonuses } from '@/class'
+
+var kBaseBlock = 0
+var kBaseGuard = 7
+var kBaseStamina = 6
+var kBaseSpeed = 1
+var kBasePhase = 5
 
 class Spirit extends Combatant {
   private name_: string
   private traits_: Array<string>
-  private spirit_type_: Subtype
   private weapons_: Array<string>
   private character_: Character
   private current_stance_: Stance
 
   public constructor() {
     super()
-    this.spirit_type_ = undefined
     this.weapons_ = []
     this.name_ = ''
   }
@@ -20,7 +24,7 @@ class Spirit extends Combatant {
   // COMBATANT OVERRIDES
   // ==========================================================
   override get Block() {
-    var block = this.current_stance_.Block + this.spirit_type_.Block
+    var block = this.current_stance_.Block + kBaseBlock + this.combinedBonuses_.Block
     for (var equipment of this.Equipment) {
       if (store.getters.isArmor(equipment.Name)) block += equipment.Block
     }
@@ -28,12 +32,12 @@ class Spirit extends Combatant {
   }
 
   override get MaxSpeed() {
-    var speed = this.spirit_type_.Speed + this.combinedBonuses_.Speed + this.current_stance_.Speed
+    var speed = kBaseSpeed + this.combinedBonuses_.Speed + this.current_stance_.Speed
     return speed
   }
 
   override get MaxGuard() {
-    var guard = this.spirit_type_.Guard + this.combinedBonuses_.Guard
+    var guard = kBaseGuard + this.combinedBonuses_.Guard
     for (var item of this.combinedBonuses_.Equipment) {
       if (store.getters.isArmor(item)) {
         guard += store.getters.getArmor(item).Guard
@@ -102,10 +106,10 @@ class Spirit extends Combatant {
   }
 
   get Size() {
-    if (this.Traits.includes('Tiny Form')) return 0.5
-    if (this.Traits.includes('Small Form')) return 1
-    if (this.Traits.includes('Medium Form')) return 2
-    if (this.Traits.includes('Large Form')) return 3
+    if (this.Traits.includes('Tiny')) return 0.5
+    if (this.Traits.includes('Small')) return 1
+    if (this.Traits.includes('Medium')) return 2
+    if (this.Traits.includes('Large')) return 3
     return 1
   }
 
@@ -137,23 +141,11 @@ class Spirit extends Combatant {
   }
 
   override get MaxStamina() {
-    return this.SpiritType.Stamina + this.combinedBonuses_.Stamina
-  }
-
-  get HasSpiritType() {
-    return this.spirit_type_
-  }
-
-  get SpiritType() {
-    return this.spirit_type_
+    return kBaseStamina + this.combinedBonuses_.Stamina
   }
 
   get Phase() {
-    return this.spirit_type_.Phase + this.combinedBonuses_.Phase
-  }
-
-  set SpiritType(input) {
-    this.spirit_type_ = input
+    return kBasePhase + this.combinedBonuses_.Phase
   }
 
   get Equipment() {
@@ -170,27 +162,12 @@ class Spirit extends Combatant {
   }
 
   // ==========================================================
-  // HELPERS
-  // ==========================================================
-
-  get HasWeapons() {
-    if (this.spirit_type_ == undefined) return false
-
-    return true
-  }
-
-  private ClearWeapons() {
-    this.weapons_ = []
-  }
-
-  // ==========================================================
   // SERIALIZATION
   // ==========================================================
   public static Serialize(spirit: Spirit): ISpiritData {
     return {
       ...super.Serialize(spirit),
       name: spirit.name_,
-      type: spirit.spirit_type_.Name,
       weapons: spirit.weapons_,
       traits: spirit.traits_,
       current_stance: spirit.current_stance_.Name,
@@ -211,7 +188,6 @@ class Spirit extends Combatant {
   }
 
   private setSpiritData(data: ISpiritData): void {
-    this.spirit_type_ = store.getters.getSpiritType(data.type)
     this.traits_ = data.traits || []
     this.name_ = data.name || ''
     this.weapons_ = data.weapons || []

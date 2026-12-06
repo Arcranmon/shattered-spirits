@@ -21,7 +21,7 @@ disadvantage = [0.0740740740741, 0.125, 0.157407407407, 0.146666666667, 0.157407
 
 # In theory, Advantage is 'worth' ~1/2 Momentum just in terms of the increased likelihood of a Gambit. Actual worth depends heavily on the applicable attack.
 
-status_multipliers = {
+status_value = {
     "Bleeding": 3,
     "Poisoned": 1.5,
     "Alight": 3,
@@ -42,7 +42,7 @@ instant_statuses = ["Defending"]
 
 # How much 'damage' these are worth
 keyword_modifiers = {
-    "Brawling": 0.15, # Pretty niche
+    "Brawling": 0.25, # Pretty niche
     "Remote": 0.25,
     "Glancing": -1,
     "Piercing": 1,
@@ -74,22 +74,22 @@ def get_status_magnitude(status):
     magnitude = 0
     split_status = status.split(' ')
     if len(split_status) == 1: 
-        magnitude  = status_multipliers[split_status[0].strip()]
+        magnitude  = status_value[split_status[0].strip()]
     elif len(split_status) == 2 and '[' in split_status[1]: 
         if('/' in split_status[0].strip()):
             status_options = split_status[0].strip().split('/')
-            magnitude = max(status_multipliers[status_options[0]], status_multipliers[status_options[1]])
+            magnitude = max(status_value[status_options[0]], status_value[status_options[1]])
         else:
-            magnitude = status_multipliers[split_status[0].strip()]
+            magnitude = status_value[split_status[0].strip()]
     elif len(split_status) == 2 : 
-        magnitude = status_multipliers[split_status[0].strip()] * int(split_status[1].strip())
+        magnitude = status_value[split_status[0].strip()] * int(split_status[1].strip())
     elif len(split_status) == 3: # I'm lazy
-        magnitude = status_multipliers[split_status[0].strip() ] * int(split_status[1].strip()) 
+        magnitude = status_value[split_status[0].strip() ] * int(split_status[1].strip()) 
 
     negate_dc = re.search(r"\[([^\]]+)\]", split_status[1])
     if negate_dc:
         if '/' in negate_dc.group(1):
-            negate = int(negate_dc.group(1).split('/')[1]) * stun_scale
+            negate = int(negate_dc.group(1).split('/')[1]) * tk
         else:
             negate = int(negate_dc.group(1)) * stun_scale
     else:
@@ -99,7 +99,7 @@ def get_status_magnitude(status):
         return 0
     return (negate + negate + magnitude) / 3  if negate < magnitude else (negate + magnitude)/2 
     
-def get_status_damage(status_string,  index):
+def get_status_damage(status_string):
     # Split individual statuses out
     status_string = status_string.replace('_', '')
     
@@ -135,6 +135,8 @@ class Attack:
     stun_chart = [0]*4
     status_chart = ['']*4
     bonus_damage =  [0]*4
+    auto_status =  ''
+    auto_status_value =  0
     multi_attack =  1
     keywords = []
     keyword_bonus = 0
@@ -191,6 +193,9 @@ class Attack:
                     self.bonus_damage = [bonus_damage]*11
                 else:
                     self.bonus_damage = bonus_damage
+            if("auto_status" in analysis_notes):
+                self.auto_status = analysis_notes.get("auto_status", "")
+                self.auto_status_value = get_status_damage(self.auto_status)
             self.override_range = analysis_notes.get("range", "")       
         for keyword in jsonAttack.get("keywords", []):       
             keyword = keyword.replace('_', '')
@@ -228,8 +233,9 @@ class Attack:
             index = roll_map[roll_index]
             damage = self.damage_chart[index]
             damage += self.stun_chart[index] * stun_scale
-            damage += get_status_damage(self.status_chart[index], index)
+            damage += get_status_damage(self.status_chart[index])
             damage += self.bonus_damage[index]
+            damage += self.auto_status_value
             if(damage != 0): 
                 damage += self.keyword_bonus 
             self.straight_damage += straight[roll_index]*damage
@@ -385,14 +391,28 @@ def launch_gui ():
 
     expectedHeader = tk.Label(root, text="Expected Damage", font=('Arial', 12, 'bold'))
     expectedHeader.grid(column=1, row=1, padx=10, ipadx=40 )
+    expectedText = tk.Label(root)
+    expectedText.grid(column=2, row=1, padx=10, ipadx=40, pady=10 )
+
     straightHeader = tk.Label(root, text="Straight Damage", font=('Arial', 12, 'bold'))
     straightHeader.grid(column=1, row=2, padx=10, ipadx=40 )
+    straightText = tk.Label(root)
+    straightText.grid(column=2, row=2, padx=10, ipadx=40, pady=10 )
+        
     diffHeader = tk.Label(root, text="Delta", font=('Arial', 12, 'bold'))
     diffHeader.grid(column=1, row=3, padx=10, ipadx=40, pady=10 )
+    diffText = tk.Label(root) 
+    diffText.grid(column=2, row=3, padx=10, ipadx=40, pady=10 )
+
     advantageHeader = tk.Label(root, text="Advantage", font=('Arial', 12, 'bold'))
     advantageHeader.grid(column=1, row=4, padx=10, ipadx=40 )
+    advantageText = tk.Label(root)
+    advantageText.grid(column=2, row=4, padx=10, ipadx=40, pady=10 )
+
     disadvantageHeader = tk.Label(root, text="Disadvantage", font=('Arial', 12, 'bold'))
     disadvantageHeader.grid(column=1, row=5, padx=10, ipadx=40 )
+    disadvantageText = tk.Label(root)
+    disadvantageText.grid(column=2, row=5, padx=10, ipadx=40, pady=10 )
 
     enhancementHeader = tk.Label(root, text="Enhancement Targets", font=('Arial', 12, 'bold'))
     enhancementHeader.grid(column=4, row=1, padx=10, ipadx=40, columnspan=3 )
@@ -425,6 +445,52 @@ def launch_gui ():
     allHeader = tk.Label(root, text="All", font=('Arial', 14, 'bold')) 
     allHeader.grid(column=6, row=20, padx=10, ipadx=40)
 
+    enhancementText = []
+    rollText = []
+    stunText = []
+    damageText = []
+    statusText = []
+    evText = []
+    weightText = []
+    damageAddText = []
+    missText = []
+    grazeText = []
+    hitText = []
+    critText = []
+    allText = []
+    for i in range(10):   
+        enhancementText.append(tk.Label(root, width=14, height=1))
+        enhancementText[i].grid(row=2+(i%4),column=4+int(i/4), sticky="w")       
+    for i in range(11):   
+        rowOffset = 7       
+        rollText.append(tk.Label(root, text=str(i+2), width=14, height=1))
+        rollText[i].grid(row=rowOffset+i,column=1)
+        stunText.append(tk.Label(root, width=14, height=1))
+        stunText[i].grid(row=rowOffset+i,column=2)
+        damageText.append(tk.Label(root, width=14, height=1))
+        damageText[i].grid(row=rowOffset+i,column=3)
+        statusText.append(tk.Label(root, width=14, height=1))
+        statusText[i].grid(row=rowOffset+i,column=4)
+        evText.append(tk.Label(root, width=14, height=1))
+        evText[i].grid(row=rowOffset+i,column=5)
+        weightText.append(tk.Label(root, width=14, height=1))
+        weightText[i].grid(row=rowOffset+i,column=6)
+
+        rowOffset = 21
+        damageAddText.append(tk.Label(root, width=14, height=1))
+        missText.append(tk.Label(root, width=14, height=1))
+        grazeText.append(tk.Label(root, width=14, height=1))
+        hitText.append(tk.Label(root, width=14, height=1))
+        critText.append(tk.Label(root, width=14, height=1))
+        allText.append(tk.Label(root, width=14, height=1))
+        if not i == 5:
+            damageAddText[i].grid(row=rowOffset+i,column=1)
+            missText[i].grid(row=rowOffset+i,column=2)
+            grazeText[i].grid(row=rowOffset+i,column=3)
+            hitText[i].grid(row=rowOffset+i,column=4)
+            critText[i].grid(row=rowOffset+i,column=5)
+            allText[i].grid(row=rowOffset+i,column=6)
+
 
     def selectAttack(event):
         selected = listbox.get(listbox.curselection())
@@ -438,38 +504,22 @@ def launch_gui ():
             listbox.itemconfig(listbox.curselection(), bg = "white")
 
         name_lbl.configure(text=attack.name)
-        expectedText = tk.Label(root, text=str(f'{attack.target_damage:.4f}'))
-        expectedText.grid(column=2, row=1, padx=10, ipadx=40, pady=10 )
-        straightText = tk.Label(root, text=str(f'{attack.straight_damage:.4f}'))
-        straightText.grid(column=2, row=2, padx=10, ipadx=40, pady=10 )
-        diffText = tk.Label(root, text=str(f'{attack.damage_diff:.4f}'), fg="green" if attack.damage_diff >= 0.1 else"red" if attack.damage_diff <= -0.1 else "black") 
-        diffText.grid(column=2, row=3, padx=10, ipadx=40, pady=10 )
-        advantageText = tk.Label(root, text=str(f'{attack.advantage_damage:.4f}'))
-        advantageText.grid(column=2, row=4, padx=10, ipadx=40, pady=10 )
-        disadvantageText = tk.Label(root, text=str(f'{attack.disadvantage_damage:.4f}'))
-        disadvantageText.grid(column=2, row=5, padx=10, ipadx=40, pady=10 )
-        for i in range(10):   
-            enhancementText = tk.Label(root, text=str(i+1) + ": " + str(f'{attack.enhancement_ev[i]:.3f}'), width=14, height=1)
-            enhancementText.grid(row=2+(i%4),column=4+int(i/4), sticky="w")       
-        for i in range(11):   
-            rowOffset = 7       
-            rollText = tk.Label(root, text=str(i+2), width=14, height=1)
-            rollText.grid(row=rowOffset+i,column=1)
-            stunText = tk.Label(root, text=str(attack.full_stun[i]), width=14, height=1)
-            stunText.grid(row=rowOffset+i,column=2)
-            damageText = tk.Label(root, text=str(attack.full_damage[i]), width=14, height=1)
-            damageText.grid(row=rowOffset+i,column=3)
-            statusText = tk.Label(root, text=str(attack.full_status[i] if len(attack.full_status[i]) > 0 else '-'), width=14, height=1)
-            statusText.grid(row=rowOffset+i,column=4)
-            evText = tk.Label(root, text=str(f'{attack.estimated_damage_chart[i]:.4f}'), width=14, height=1)
-            evText.grid(row=rowOffset+i,column=5)
-            weightText = tk.Label(root, text=str(f'{attack.estimated_damage_chart[i]*straight[i]:.4f}'), width=14, height=1)
-            weightText.grid(row=rowOffset+i,column=6)
-        
-  
+        expectedText.configure(text=str(f'{attack.target_damage:.4f}'))
+        straightText.configure(text=str(f'{attack.straight_damage:.4f}'))
+        diffText.configure(text=str(f'{attack.damage_diff:.4f}'), fg="green" if attack.damage_diff >= 0.1 else"red" if attack.damage_diff <= -0.1 else "black")
+        advantageText.configure(text=str(f'{attack.advantage_damage:.4f}'))
+        disadvantageText.configure(text=str(f'{attack.disadvantage_damage:.4f}'))
 
+        for i in range(10):   
+            enhancementText[i].configure(text=str(i+1) + ": " + str(f'{attack.enhancement_ev[i]:.3f}'))       
         for i in range(11):   
-            rowOffset = 21      
+            stunText[i].configure(text=str(attack.full_stun[i]))
+            damageText[i].configure(text=str(attack.full_damage[i]))
+            statusText[i].configure(text=str(attack.full_status[i] if len(attack.full_status[i]) > 0 else '-'))
+            evText[i].configure(text=str(f'{attack.estimated_damage_chart[i]:.4f}'))
+            weightText[i].configure(text=str(f'{attack.estimated_damage_chart[i]*straight[i]:.4f}'))      
+  
+        for i in range(11):    
             if i == 5: continue 
             mod = (i-5)/2            
             adjusts = [0,0,0,0]
@@ -489,19 +539,12 @@ def launch_gui ():
                         else:
                             adjusts[j] += mod*straight[roll]
 
-            damageAddText = tk.Label(root, text=str(f'{mod:.4f}'), width=14, height=1)
-            damageAddText.grid(row=rowOffset+i,column=1)
-            missText = tk.Label(root, text=str(f'{adjusts[0]:.4f}'), width=14, height=1)
-            missText.grid(row=rowOffset+i,column=2)
-            grazeText = tk.Label(root, text=str(f'{adjusts[1]:.4f}'), width=14, height=1)
-            grazeText.grid(row=rowOffset+i,column=3)
-            hitText = tk.Label(root, text=str(f'{adjusts[2]:.4f}'), width=14, height=1)
-            hitText.grid(row=rowOffset+i,column=4)
-            critText = tk.Label(root, text=str(f'{adjusts[3]:.4f}'), width=14, height=1)
-            critText.grid(row=rowOffset+i,column=5)
-            allText = tk.Label(root, text=str(f'{sum(adjusts):.4f}'), width=14, height=1)
-            allText.grid(row=rowOffset+i,column=6)
-
+            damageAddText[i].configure(text=str(f'{mod:.4f}'))
+            missText[i].configure(text=str(f'{adjusts[0]:.4f}'))
+            grazeText[i].configure(text=str(f'{adjusts[1]:.4f}'))
+            hitText[i].configure(text=str(f'{adjusts[2]:.4f}'))
+            critText[i].configure(text=str(f'{adjusts[3]:.4f}'))
+            allText[i].configure(text=str(f'{sum(adjusts):.4f}'))
 
     listbox.bind('<<ListboxSelect>>', selectAttack)
     listbox.selection_set(0)  

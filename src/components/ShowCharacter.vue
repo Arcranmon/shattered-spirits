@@ -313,7 +313,6 @@
 <script>
 import Vue from 'vue'
 import { Character } from '@/class'
-import TypeCard from '@/components/cards/SpiritTypeCard.vue'
 import ShowCards from '@/components/cards/ShowCards.vue'
 import ShowAbilities from '@/components/cards/ShowAbilities.vue'
 import BasicTable from '@/components/BasicTable.vue'
@@ -330,7 +329,6 @@ export default Vue.extend({
     ShowAbilities,
     ShowCards,
     BaseWidget,
-    TypeCard,
     StatusWidget,
     TraitsAndWeaponsWidget,
     CombatStatsWidget,

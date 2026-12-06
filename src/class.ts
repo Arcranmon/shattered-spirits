@@ -9,8 +9,6 @@ import Bonuses from './classes/Bonuses'
 import Ability from './classes/Ability'
 import Armor from './classes/Armor'
 import Event from './classes/Event'
-import SpiritForm from './classes/SpiritForm'
-import Subtype from './classes/Subtype'
 import Spirit from './classes/Spirit'
 import Character from './classes/Character'
 import Chart from './classes/Chart'
@@ -37,8 +35,6 @@ export {
   GlossaryItem,
   Npc,
   Spirit,
-  SpiritForm,
-  Subtype,
   Stance,
   Status,
   Trait,

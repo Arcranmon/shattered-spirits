@@ -244,31 +244,31 @@
       },
       {
         "name": "Flowing Strikes",
-        "keywords": ["Martial", "Unarmed"],
-        "category": "Light",
+        "keywords": ["Unarmed"],
+        "category": "Martial",
         "type": "Attack",
         "material": "Natural",
         "damage_type": "Crush",
         "cost": "2 _Momentum_",
         "range": "Melee",
         "target": "Single-Target",
-        "effect": "On a _Hit_+, choose one. If you already Hit with an _Unarmed_ Attack this _Turn_, choose an additional one, even on a _Miss_:\n* This does not count against your Attack limit for the _Turn_.\n* For the rest of the _Turn_ the Target may not respond to any _Opening_ you create.\n* Add _Impaired_ [4].",
+        "effect": "If you have already _Hit_+ with an Unarmed Attack, on a _Graze_+ add +1 _Stun_ or convert 1 _Stun_ to _Damage_.",
         "enhancements": {
           "enhances": [
             {
               "name": "Chain",
               "reactive": true,
               "cost": "1 _Momentum_",
-              "effect": "Use a different Attack. Add [_Follow-Up_]. Additionally add [_Discount_ 1] if it is [_Unarmed_]."
+              "effect": "The next [_Unarmed_] Attack you make this _Turn_ has _Advantage_."
             }
           ]
         },
         "chart": {
           "roll": ["2-3", "4-5", "6-10", "11-12"],
-          "damage": [0, 1, 2, 3],
+          "damage": [0, 1, 1, 2],
           "stun": [1, 2, 3, 4]
         },
-        "analysis_notes": { "fudge": -0.5 }
+        "analysis_notes": { "fudge": -0.25 }
       }
     ]
   },
@@ -404,7 +404,7 @@
         "name": "Cross Slash",
         "category": "Offensive",
         "type": "Gambit",
-        "cost": "None",
+        "cost": "Special",
         "prereqs": "_Blade_ Attack.",
         "effect": "Increase the Result of the triggering Attack, resolving the Attack with the new Result. If the Attack was already a _Crit_, instead add the _Graze_ effect to the Attack as well, combining all effects."
       }
@@ -1028,7 +1028,7 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You can modify the physical properties of metal to a moderate degree, allowing you to make iron as hard as steel or the reverse. For maximum effect you must be touching the metal. The effect persists for a short time after you stop touching it. You may affect more mild change from a short distance. Finally, you can work metal with your touch with the same precision and speed as if you had metalworking tools (but not a forge) and you do not need _Smith's Tools_ to repair metal equipment.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You can modify the physical properties of metal to a moderate degree, allowing you to make Bronze as hard as steel or the reverse. For maximum effect you must be touching the metal. The effect persists for a short time after you stop touching it. You may affect more mild change from a short distance. Finally, you can work metal with your touch with the same precision and speed as if you had metalworking tools (but not a forge) and you do not need _Smith's Tools_ to repair metal equipment.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
       },
       {
         "name": "Fullmetal",
@@ -1369,9 +1369,13 @@
         "material": "Wood",
         "range": "1",
         "cost": "2 _Essence_",
-        "effect": "The Target must _Negate_ [6] or gain _Entangled_ 1. If the Target is in an _Overgrown_ _Arena_, increase the _Negate_ cost by 2 or decrease the Cost by 1. _Fire_ Damage also causes the Target to clear _Entangled_ as if it was _Slash_ Damage.",
+        "effect": "Inflict _Entangled_ [5] on the Target. If the Target is in an _Overgrown_ _Arena_, increase the _Negate_ cost by 1. _Fire_ Damage also causes the Target to clear _Entangled_ as if it was _Slash_ Damage.",
         "enhancements": {
-          "enhances": [{ "name": "Massive Growth", "cost": "3 _Essence_", "effect": "'Instead, the Target is 'All creatures in an _Overgrown_ _Arena_'." }]
+          "enhances": [{ "name": "Massive Growth", "cost": "2 _Essence_", "effect": "'Instead, the Target is 'All creatures in an _Overgrown_ _Arena_'." }]
+        },
+        "analysis_notes": {
+          "bonus_damage": 0,
+          "auto_status": "Entangled [4]"
         }
       }
     ]

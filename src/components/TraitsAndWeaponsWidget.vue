@@ -21,21 +21,6 @@
         v-model="trait_tab"
         class="creature-tab-content">
         <v-tab-item>
-          <v-row v-if="isSpirit">
-            <display-tooltip-text
-              v-if="creature.Subtype.HasEffect"
-              :string="creature.Subtype.EffectHeader" />
-          </v-row>
-          <v-row v-if="isSpirit">
-            <display-tooltip-text
-              v-if="creature.Subtype.HasManifestEffect"
-              :string="creature.Subtype.ManifestEffectHeader" />
-          </v-row>
-          <v-row v-if="isSpirit">
-            <display-tooltip-text
-              v-if="creature.Subtype.HasSummonEffect"
-              :string="creature.Spirit.Subtype.SummonEffectHeader" />
-          </v-row>
           <v-row
             v-for="trait in creature.Traits"
             :key="trait">
