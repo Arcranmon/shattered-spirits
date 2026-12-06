@@ -3,7 +3,8 @@
     <span v-if="collapse">
       <v-expansion-panels
         flat
-        style="padding: 3px">
+        style="padding: 3px"
+        v-model="isOpen">
         <v-expansion-panel style="background-color: inherit">
           <v-expansion-panel-header v-bind:class="contained_header">
             <h3 style="display: flex">{{ dropName }}</h3>
@@ -62,13 +63,7 @@
               <speed-card :speed="n" />
             </div>
             -->
-        <div
-          class="card--box"
-          v-if="isSpiritForm(n)">
-          <spirit-form-card
-            :form="n"
-            style="height: 100%" />
-        </div>
+
         <div class="card--box">
           <base-widget
             :ability="n"
@@ -126,6 +121,11 @@ export default Vue.extend({
       required: false,
       default: true,
     },
+    isCollapsed: {
+      type: Boolean,
+      required: false,
+      default: true,
+    },
     cols: {
       type: Number,
       required: false,
@@ -170,9 +170,6 @@ export default Vue.extend({
     isWeapon(variable) {
       return variable instanceof Weapon
     },
-    isSpiritForm(variable) {
-      return variable instanceof SpiritForm
-    },
     isTrait(variable) {
       return variable instanceof Trait
     },
@@ -183,6 +180,9 @@ export default Vue.extend({
   computed: {
     colWidth: function () {
       return 12 / this.cols
+    },
+    isOpen: function () {
+      return Number(this.isCollapsed)
     },
     dropName: function () {
       if (this.display_text == 'None') return this.job

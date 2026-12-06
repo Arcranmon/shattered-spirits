@@ -4,6 +4,7 @@
       v-if="this.$store.getters.getTraitsByTypeAndCategory('Form Trait', element).length > 0"
       display_text="Form Traits"
       :inputs="this.$store.getters.getTraitsByTypeAndCategory('Form Trait', element).sort((a, b) => a.Name.localeCompare(b.Name))"
+      :isCollapsed="false"
       :cols="1" />
     <show-cards
       v-if="this.$store.getters.getSpiritTraitsByCategoryAndCost(element, '1').length > 0"
