@@ -41,7 +41,7 @@ export default Vue.extend({
   data() {
     return {
       selectedTab: 'Arts',
-      arts: ['Martial', 'Crafting', 'Technical', 'Skill', 'Weapon', 'Earth', 'Flame', 'Metal', 'Water', 'Wind', 'Wood', 'Tag Team'],
+      arts: ['Martial', 'Crafting', 'Technical', 'Skill', 'Weapon', 'Craft', 'Earth', 'Flame', 'Metal', 'Water', 'Wind', 'Wood', 'Teamwork'],
       artTab: 0,
     }
   },
