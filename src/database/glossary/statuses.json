@@ -112,20 +112,12 @@
     "remove": "When healed, replace this with _Fatigue_ and a _Moderate Arm Injury_."
   },
   {
-    "name": "Minor Contusion",
-    "type": "Minor Wound",
-    "desc": "A heavy impact that doesn't break the skin, but leaves minor internal damage.",
-    "effect": "While you have this Wound:\n* Lose an additional _Guard_ whenever you take Damage.\n* Whenever undertaking strenuous physical activity, add _Stress_ as a stake.",
-    "clock": 3,
-    "remove": "When healed, replace this with _Fatigue_."
-  },
-  {
-    "name": "Moderate Contusion",
-    "type": "Moderate Wound",
-    "desc": "A heavy impact that doesn't break the skin, but leaves internal damage that makes normal function difficult.",
-    "effect": "While you have this Wound:\n* Lose an additional 2 _Guard_ whenever you take Damage.\n* Whenever undertaking strenuous physical activity, add _Fatigue_ as a stake.\n* Automatically gain _Stress_ at the start of each day.",
+    "name": "Contusion",
+    "type": "Wound",
+    "desc": "A heavy impact that doesn't break the skin, but leaves internal damage.",
+    "effect": "While you have this Wound:\n* Whenever you take Damage, lose 2 _Guard_.\n* Whenever undertaking strenuous physical activity, replace a _Stress_ stake with _Fatigue_ or add a _Stress_ stake, as appropriate.\n* Gain _Stress_ at the start of each day.\n\nAs a _Mortal Wound_, this is a Clock 8 and all effects are doubled.",
     "clock": 4,
-    "remove": "When healed, replace this with _Fatigue_ and a _Minor Contusion_."
+    "remove": "When healed, replace this with _Fatigue_."
   },
   {
     "name": "Stress",
@@ -211,8 +203,7 @@
   {
     "name": "Bleeding",
     "desc": "You are actively bleeding and rapidly losing your ability to fight.",
-    "effect": "Bleeding is tracked with a d6, which starts at 1. While you are Bleeding lose _Stamina_ equal to the die value at the start of your _Turn_. If you would ever increment the die while already at 6, instead lose 1 _Stamina_. If you end combat Bleeding you must spend _Supplies_ or gain a _Blood Loss_ _Wound_. If you would be _Downed_ by Bleeding, suffer the below effects:\n* **6-12**: Gain a _Blood Loss_ _Wound_.\n* **3-5**: Gain two _Blood Loss_ _Wounds_.\n* **2-**: Gain three _Blood Loss_ _Wounds_.",
-    "repeat": "Increment the die. If you cannot, lose 1 _Stamina_.",
+    "effect": "Bleeding is tracked with a d6, which starts at 1. While you are Bleeding lose _Stamina_ equal to the die value at the start of your _Turn_. If you would ever increment the die while already at 6, instead lose 1 _Stamina_. If you end combat Bleeding you must spend _Supplies_ or gain a _Blood Loss_ _Wound_. If you would be _Downed_ by Bleeding, gain a _Blood Loss_ _Wound_.",
     "recover": "Create an _Opening_ and spend a _Wielded_ _Supplies_, then make a _Recovery Roll_. Reduce your _Bleeding_ die by the result.",
     "remove": "Only effects that specifically remove Bleeding remove it.",
     "type": "Status"

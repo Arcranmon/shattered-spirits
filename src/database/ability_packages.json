@@ -10,7 +10,7 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "When looking into flames you can get vague flickers of the future. The clarity is affected by how far you attempt to look as well as the size of the flame. While nothing you see is ever certain, you are adept enough to gain faint glimmers of the future.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "When looking into flames you can get vague flickers of the future. The clarity is affected by how far you attempt to look as well as the size of the flame. While nothing you see is ever certain, you are adept enough to gain faint glimmers of the future.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges."
       },
       {
         "name": "Flame Reading",
@@ -287,6 +287,62 @@
     ]
   },
   {
+    "name": "Subtle Craft I",
+    "category": "Spiritcraft",
+    "type": "Art",
+    "desc": "You excel at handling your craft discretely, and can better accomplish tasks without notice.",
+    "abilities": [
+      {
+        "name": "Subtle Craft",
+        "category": "Skill",
+        "type": "Talent",
+        "effect": "When attempting to use your craft subtly, you may craft at twice the normal efficacy without being automatically observed (one quarter while being observed, or one half while unobserved or with a significant distraction), assuming no additional senses from the creature. Additionally, when making an _Abbreviated Skill Challenge_ to attempt subtle craft, roll an additional die."
+      },
+      {
+        "name": "Subversive Craft",
+        "category": "Skill",
+        "type": "Boon",
+        "frequency": "1/_Challenge_",
+        "effect": "When attempting to use your craft subtly you may spend [ ]/[+] to remove the _Indiscretion_ _Danger_ when related to a creature detecting your craft."
+      }
+    ]
+  },
+  {
+    "name": "Subtle Craft II",
+    "category": "Spiritcraft",
+    "type": "Art",
+    "desc": "You excel at handling your craft discretely, and can better accomplish tasks without notice.",
+    "abilities": [
+      {
+        "name": "Advanced Subtle Craft",
+        "category": "Skill",
+        "type": "Talent",
+        "effect": "When making an _Abbreviated Skill Challenge_ to attempt subtle craft, roll an additional die (for a total of +2) and you may reroll once without gaining _Stress_."
+      },
+      {
+        "name": "Advanced Subversive Craft",
+        "category": "Skill",
+        "type": "Boon",
+        "effect": "When attempting to use your craft subtly you may remove the _Indiscretion_ _Danger_ once at no cost when related to a creature detecting your craft."
+      },
+      {
+        "name": "Silent Craft",
+        "category": "Enhanced",
+        "type": "Attack",
+        "effect": "You may use the following _Enhancements_ on any _Spirit_ _Attack_ with a Cost of 2 or less, excluding any _Enhancements_ purchased from this Attack.",
+        "enhancements": {
+          "enhances": [
+            {
+              "name": "Silent Craft",
+              "cost": "1 _Essence_/_Momentum_",
+              "effect": "Your Attack has no obvious tells until it is suddenly unleashed. Gain _Advantage_ on the _Attack_."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
     "name": "Woodsense I",
     "category": "Wood",
     "type": "Art",
@@ -318,6 +374,7 @@
     "category": "Wind",
     "type": "Art",
     "desc": "You can compress the wind to a thin edge, allowing it to cut like a blade.",
+    "prereqs": "_Novice Galecraft_",
     "abilities": [
       {
         "name": "Cutting Wind",
@@ -841,7 +898,7 @@
         "name": "Compact",
         "category": "Utility",
         "type": "Maneuver",
-        "keywords": ["Spirit"],
+        "keywords": ["Spirit", "Repeatable"],
         "cost": "1 _Essence_",
         "range": 0,
         "effect": "Use any _Source_ (_Earth_), then create one of the following, placing all in an Arena:\n*  _Plenty_ of _Tiny_ _Earth_ objects.\n*  Two _Small_ _Earth_ objects.\n* A _Medium_ _Earth_ object.\n* Add _Spikes_ (_Earth_) to an _Engagement_.\n\nIf used to Attack, these objects deal _Crush_ Damage.",
@@ -878,6 +935,7 @@
             {
               "name": "Power+",
               "cost": "4 _Essence_",
+              "prereq": "Adept Stonecraft",
               "exclusive": true,
               "effect": "_Fling_ a _Medium_ _Earth_ _Object_.  Add [_Siege_]. This deals +5 _Stun_ and +_4/4/6/6_ Damage. Increase the _Negate_ cost by 1."
             }
@@ -891,6 +949,53 @@
         },
         "analysis_notes": {
           "bonus_damage": [0, 0, 0, 0]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Adept Stonecraft",
+    "category": "Earth",
+    "type": "Discipline",
+    "desc": "The fundamentals of stonecraft, which forgoes shaping massive amounts of earth for finer control and manipulation of specific objects.",
+    "prereqs": "Novice Stonecraft",
+    "special": "Replace any abilities with the same name gained from a lower rank of this Discipline with the versions here.",
+    "abilities": [
+      {
+        "name": "Stonecraft",
+        "keywords": ["Spirit"],
+        "category": "Skill",
+        "type": "Talent",
+        "effect": "You may move and control nearby earthen objects up to a total weight equal to thrice that you could physically lift with good precision. You have finer control and greater range when manipulating lighter objects.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges, or +2 if your abilities with this craft greatly exceed what is required."
+      },
+      {
+        "name": "Earthbending",
+        "category": "Utility",
+        "type": "Passive",
+        "keywords": ["Spirit"],
+        "effect": "You have _Bend_ [_Earth_] within Range 2. At _Respite_ you may use _Compact_ to make _Objects_ once at no Cost."
+      },
+      {
+        "name": "Avalanche",
+        "category": "Spirit",
+        "type": "Attack",
+        "keywords": ["Spirit"],
+        "damage_type": "Crush",
+        "material": "Earth",
+        "cost": "4 _Essence_",
+        "range": "1",
+        "target": "An _Engagement_.",
+        "effect": "You must _Forecast_ this _Attack_. Choose a Target within Range. At the end of the _Round_, _Attack_ the _Target_, then move all unattended _Small_- _Earth_ objects within Range into the Target's _Arena_. For each _Small_ object moved, add +1 _Stun_ (maximum 4). This Attack fails if you don't move at least 4 _Objects_.",
+        "special": "If the _Target_ is adjacent to a _Cliff_ or similar _Arena_, reduce the Cost by 2.",
+        "chart": {
+          "stun": [1, 1, 2, 2],
+          "damage": [2, 4, 7, 10],
+          "roll": ["2-4", "5-6", "7-10", "11-12"],
+          "status": ["None", "_Exposed_ [4]", "_Exposed_ [5]", "_Exposed_ [6]"]
+        },
+        "analysis_notes": {
+          "expected_targets": 2,
+          "bonus_damage": [2, 2, 2, 2]
         }
       }
     ]
@@ -1508,7 +1613,7 @@
     ]
   },
   {
-    "name": "Artist",
+    "name": "Artist I",
     "desc": "You are a skilled artist in some form of physical medium, allowing you to accurately capture imagery of the natural world and create aesthetic constructions.",
     "category": "Crafting",
     "type": "Art",
@@ -1517,8 +1622,25 @@
         "name": "Artistic Fundamentals",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are a skilled artist; given appropriate tools you can faithfully reproduce things seen on your adventures, and excel at understanding complex imagery and how a piece of art was made, which could grant additional insight. Finally, you always understand the meaning an artist was attempting to represent when seeing their art, even if that is not how you feel about it. When you gain this _Art_, choose a medium; you gain enhanced effects while working in that medium.\n&nbsp;\nWhen your background and skills as an artist would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are a skilled artist; given appropriate tools you can faithfully reproduce things seen on your adventures, and excel at understanding complex imagery and how a piece of art was made, which could grant additional insight. Finally, you always understand the meaning an artist was attempting to represent when seeing their art, even if that is not how you feel about it. When you gain this _Art_, choose a medium; you gain enhanced effects while working in that medium. You may choose additional mediums as if they were a _Simple_ _Recipe_.\n&nbsp;\nWhen your background and skills as an artist would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction, or +2 if it's your chosen medium."
       },
+      {
+        "name": "Artistic Offering",
+        "category": "Camp",
+        "type": "Action",
+        "prereqs": "_Artists Tools_.",
+        "cost": "1 _Supplies_",
+        "effect": "You attempt to make an artistic offering to the local spirits. After finishing this _Camp Action_, describe the art piece you made and roll a d6. If it's particularly in-tune with local spirits or crafted with materials they might find pleasing, roll at _Advantage_, or _Disdavantage_ if it is poorly suited or the spirits in the area are particularly hostile. If you roll a 6, clear 1 _Stress_ and gain 1 _Affinity_ on this _Leg_. Otherwise, you may keep the art piece in your inventory (it is a _Small_ _Item_). Future attempts to use this art piece on this _Leg_ roll an additional d6 and cost no additional _Supplies_ until you succeed, but still require a _Camp Action_ to revise the design to better please the spirits.",
+        "special": "You may forgo the Supplies cost if you have a different appropriate material on hand."
+      }
+    ]
+  },
+  {
+    "name": "Artist II",
+    "desc": "You are a skilled artist in some form of physical medium, allowing you to accurately capture imagery of the natural world and create aesthetic constructions.",
+    "category": "Crafting",
+    "type": "Art",
+    "abilities": [
       {
         "name": "Artistic Flourish",
         "category": "Skill",
@@ -1527,9 +1649,15 @@
       },
       {
         "name": "Artistic Expression",
-        "category": "Downtime",
+        "category": "Camp",
         "type": "Power",
         "effect": "During Downtime you may create a grand piece of art of your chosen medium that is too large to easily transport but a wonderful gift to your current location. Choose whether this is an object of Fear, Wonder, or Glory:\n* If you choose Fear, you depict a danger you encountered on your adventures.\n* If you choose Wonder, you depict something incredible you saw on your journey.\n* If you choose Glory, you depict you our your allies accomplishing great things on your journey.\n\nWhile in the location that has your artwork you may treat it as an Advantage on checks relating to what it depicts."
+      },
+      {
+        "name": "Artistic Breadth",
+        "category": "Skill",
+        "type": "Power",
+        "effect": "Gain 1 _Simple_ _Recipe_. You succeed on _Artistic Offering_ on a 5 or 6 now."
       }
     ]
   },
@@ -1944,7 +2072,7 @@
         "name": "Forge-Trained",
         "category": "Crafting",
         "type": "Power",
-        "effect": "Given appropriate tools and materials, you may craft Metal equipment. Most basic or rough tools can be crafted in a few hours, with more intricate or complicated tools taking longer.[Item crafting with extra benefits for metal]"
+        "effect": "Given appropriate tools and materials, you may craft Metal equipment. Most basic or rough tools can be crafted in a few hours, with more intricate or complicated tools taking longer. Learn 4 _Simple_ _Recipes_ that use metal."
       }
     ]
   },
@@ -1971,7 +2099,22 @@
         "name": "Forge Weapon",
         "category": "Crafting",
         "type": "Power",
-        "effect": "At the start of a _Journey_, grant yourself and all allies the Keen Weapons Condition. Additionally, when you gain this Ability, learn 1 _Weapon_ _Recipe_."
+        "effect": "At the start of a _Journey_, grant yourself and all allies the Keen Weapons Condition. Additionally, when you gain this Ability, learn 1 _Complex_ or 2 _Simple_ _Weapon_ _Recipes_."
+      }
+    ]
+  },
+  {
+    "name": "Artisan",
+    "desc": "You have honed your craft, learning additional ways to apply yourself.",
+    "category": "Crafting",
+    "type": "Art",
+    "special": "You may take this _Art_ any number of times.",
+    "abilities": [
+      {
+        "name": "Recipe Repetoire",
+        "category": "Skill",
+        "type": "Talent",
+        "effect": "Learn 1 _Exotic_, 2 _Complex_, or 3 _Simple_ _Recipes_."
       }
     ]
   },

@@ -45,6 +45,7 @@ keyword_modifiers = {
     "Brawling": 0.25, # Pretty niche
     "Remote": 0.25,
     "Glancing": -1,
+    "Forecast": -4,
     "Piercing": 1,
     "Natural": 0,
     "Martial": 0,

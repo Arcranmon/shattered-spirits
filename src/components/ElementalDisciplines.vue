@@ -31,7 +31,7 @@
               :inputs="
                 $store.getters
                   .getDisciplinesByType(element)
-                  .sort((a, b) => a.Name.localeCompare(b.Name))
+                  .sort((a, b) => (a.Name.includes('Novice') && !b.Name.includes('Novice') ? -1 : 1))
                   .filter((x) => x.Name.includes(subdiscipline))
               "
               :collapse="false"

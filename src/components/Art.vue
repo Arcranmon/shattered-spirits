@@ -1,15 +1,18 @@
 <template>
-  <div style="width: 100%">
-    <v-container
-      fluid
-      style="padding: 0px">
+  <div
+    style="width: 100%"
+    class="overflow-visible">
+    <v-card min-width="0">
       <v-tabs
+        show-arrows
         v-model="artTab"
         class="character-tabs-nested"
         dark
+        style="min-width: 0; flex: 1"
         color="black"
         centered>
         <v-tab
+          style="flex-shrink: 0"
           v-for="art in arts"
           :key="art">
           <h4>{{ art }}</h4>
@@ -27,7 +30,7 @@
             :collapse="false"
             :cols="1"
         /></v-tab-item> </v-tabs-items
-    ></v-container>
+    ></v-card>
   </div>
 </template>
 
@@ -41,7 +44,7 @@ export default Vue.extend({
   data() {
     return {
       selectedTab: 'Arts',
-      arts: ['Martial', 'Crafting', 'Technical', 'Skill', 'Weapon', 'Craft', 'Earth', 'Flame', 'Metal', 'Water', 'Wind', 'Wood', 'Teamwork'],
+      arts: ['Martial', 'Crafting', 'Technical', 'Skill', 'Weapon', 'Spiritcraft', 'Earth', 'Flame', 'Metal', 'Water', 'Wind', 'Wood', 'Teamwork'],
       artTab: 0,
     }
   },
@@ -55,7 +58,6 @@ export default Vue.extend({
 }
 .background {
   background: $color--background !important;
-  height: 100%;
   margin: 0;
   padding: 0;
 }

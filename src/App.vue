@@ -1,12 +1,14 @@
-<template class="background--color">
+<template class="background">
   <v-app
     id="app"
-    class="background--color"
+    class="background"
     v-bind:class="fontType">
     <div v-if="!$route.meta.hideHeader">
       <Navbar />
     </div>
-    <div v-bind:style="mobileMargin">
+    <div
+      v-bind:style="mobileMargin"
+      class="background">
       <router-view />
     </div>
   </v-app>
@@ -57,6 +59,9 @@ export default {
 }
 .earth-border {
   border: thick solid $color--earth;
+}
+.background {
+  background: $color--background !important;
 }
 .circle {
   height: 30em;

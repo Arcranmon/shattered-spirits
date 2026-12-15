@@ -26,9 +26,7 @@
         cols="auto"
         class="sidebar"
         style="height: 100vh">
-        <v-btn-toggle
-          borderless
-          overflow-auto>
+        <v-btn-toggle borderless>
           <div
             v-for="tab in tabs"
             :key="tab"
@@ -46,7 +44,7 @@
       </v-col>
       <v-col
         :key="$route.params.tab"
-        style="padding-left: 0; padding-bottom: 0; margin-bottom: 0; height: 100%"
+        style="padding-left: 0; padding-bottom: 0; margin-bottom: 0; height: 100%; width: 100%; min-width: 0; flex: 1"
         class="background">
         <h2>{{ prettyTab($route.params.tab) }}</h2>
         <div v-if="$route.params.tab == 'basic-skills'">
