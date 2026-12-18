@@ -1,9 +1,7 @@
 ## To-Do
 
-- Break abilities out into Disciplines, Careers, and Talents
-  - Talents are like a specialization within a Discipline/Career or a minor ability set
-  - These are gained frequently as mini-level ups
-  - Make things like Weaponsmith a Talent
+- Add Recipes as a thing
+  - Give some recipes as baseline for Careers, others for abilities
 - Edit camping rules
   - Make managing your camp's Comfort, Security, and Concealment
   - Comfort aids in quality of rest

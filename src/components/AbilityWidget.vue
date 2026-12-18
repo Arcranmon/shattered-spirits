@@ -75,6 +75,11 @@
       </div>
       <div
         class="card--format"
+        v-if="ability.HasTools">
+        <display-tooltip-text :string="ability.ToolsHeader" />
+      </div>
+      <div
+        class="card--format"
         v-if="ability.HasArea">
         <display-tooltip-text :string="ability.AreaHeader" />
       </div>

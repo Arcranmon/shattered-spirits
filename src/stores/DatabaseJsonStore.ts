@@ -7,6 +7,7 @@ import TraitsJson from '@/database/traits.json'
 
 import AbilityPackageJson from '@/database/ability_packages.json'
 import AbilitiesJson from '@/database/abilities.json'
+import RecipesJson from '@/database/recipes.json'
 
 import Glossary from '@/database/glossary/glossary.json'
 import StatusJson from '@/database/glossary/statuses.json'
@@ -92,6 +93,7 @@ export class DatabaseJsonStore extends VuexModule {
     this.Stances = StancesJson.map((x) => Stance.Deserialize(<IStanceData>(<unknown>x)))
     this.Terrains = TerrainJson.map((x) => Terrain.Deserialize(<ITerrainData>(<unknown>x)))
     this.Statuses = StatusJson.map((x) => Status.Deserialize(<IStatusData>(<unknown>x)))
+    this.Recipes = RecipesJson.map((x) => Ability.Deserialize(<IAbilityData>(<unknown>x)))
     this.Events = EventsJson.map((x) => Event.Deserialize(<IEventData>(<unknown>x)))
     this.Everything = this.Everything.concat(
       this.GlossaryItems,
@@ -118,12 +120,17 @@ export class DatabaseJsonStore extends VuexModule {
   private Equipments: Equipment[] = []
   private Traits: Trait[] = []
   private Abilities: Ability[] = []
+  private Recipes: Ability[] = []
   private Terrains: Terrain[] = []
   private Statuses: Status[] = []
   private Events: Event[] = []
 
   get basicStances() {
     return ['Open Stance', 'Rallying Stance', 'Guarded Stance', 'Hostile Stance', 'Focused Stance', 'Agile Stance']
+  }
+
+  get basicRecipes() {
+    return ['Repair']
   }
 
   get basicSpiritStances() {
@@ -689,6 +696,33 @@ export class DatabaseJsonStore extends VuexModule {
     return (inword: string) => {
       var npc = NPCs.find((x) => x.name.trim() === inword.trim())
       return Npc.CreateFromBaseData(<INpcData>npc)
+    }
+  }
+
+  // ==========================================================
+  // RECIPE GETTERS
+  // ==========================================================
+  get getRecipes(): any {
+    return () => {
+      return this.Recipes
+    }
+  }
+
+  get getRecipe(): any {
+    return (inword: string) => {
+      return this.Recipes.find((x) => x.Name.trim() === inword.trim())
+    }
+  }
+
+  get getRecipesFromList(): any {
+    return (recipe_list: string[]) => {
+      if (recipe_list == undefined) return []
+      let recipes = []
+      for (var recipe of recipe_list) {
+        var temp = this.getRecipe(recipe)
+        if (temp != undefined) recipes.push(temp)
+      }
+      return recipes
     }
   }
 

@@ -68,6 +68,7 @@
             <v-tab> <h4>Skill</h4> </v-tab>
             <v-tab> <h4>Travel</h4> </v-tab>
             <v-tab> <h4>Camp</h4> </v-tab>
+            <v-tab> <h4>Recipes</h4> </v-tab>
           </v-tabs>
           <v-tabs-items
             v-model="abilityTab"
@@ -114,6 +115,12 @@
               <ability-tab
                 abilityType="Camp"
                 :character="character"
+            /></v-tab-item>
+            <v-tab-item>
+              <show-cards
+                :inputs="basic_recipes"
+                :collapse="false"
+                :cols="1"
             /></v-tab-item>
           </v-tabs-items>
         </div>
@@ -178,6 +185,14 @@
               :cols="1" />
           </div>
         </div>
+        <div v-if="$route.params.tab == 'recipes'">
+          <div class="character-tab-content">
+            <show-cards
+              :inputs="recipes"
+              :collapse="false"
+              :cols="1" />
+          </div>
+        </div>
       </v-col>
     </v-row>
   </div>
@@ -200,7 +215,7 @@ export default Vue.extend({
   data() {
     return {
       selectedTab: 'basic-skills',
-      tabs: ['basic-skills', 'archetypes', 'disciplines', 'careers', 'arts', 'spirit-customization'],
+      tabs: ['basic-skills', 'archetypes', 'disciplines', 'careers', 'arts', 'spirit-customization', 'recipes'],
       abilityTab: 0,
       character: new Character(),
       selectedArchetypes: ['I', 'II', 'III'],
@@ -222,8 +237,14 @@ export default Vue.extend({
     careers: function () {
       return this.$store.getters.getCareers().sort((a, b) => a.Name.localeCompare(b.Name))
     },
+    recipes: function () {
+      return this.$store.getters.getRecipes().sort((a, b) => a.Name.localeCompare(b.Name))
+    },
     basic_stances() {
       return this.$store.getters.getStancesFromList(this.$store.getters.basicStances).sort((a, b) => a.Name.localeCompare(b.Name))
+    },
+    basic_recipes() {
+      return this.$store.getters.getRecipesFromList(this.$store.getters.basicRecipes).sort((a, b) => a.Name.localeCompare(b.Name))
     },
     basic_abilities() {
       var arr = [

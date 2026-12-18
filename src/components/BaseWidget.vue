@@ -160,6 +160,12 @@
       <div v-if="ability.HasTrigger">
         <display-tooltip-text :string="ability.TriggerHeader" />
       </div>
+      <div v-if="ability.HasTools">
+        <display-tooltip-text :string="ability.ToolsHeader" />
+      </div>
+      <div v-if="ability.HasClock">
+        <display-tooltip-text :string="ability.ClockHeader" />
+      </div>
       <div v-if="ability.HasMissile">
         <display-tooltip-text :string="ability.MissileHeader" />
       </div>

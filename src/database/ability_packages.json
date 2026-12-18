@@ -885,14 +885,16 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You may move and control a single nearby earthen object that you could physically lift with good precision. You have finer control and greater range when manipulating lighter objects.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You may move and control a single nearby earthen object that you could physically lift with good precision. You have finer control and greater range when manipulating objects below your maximum weights.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges.",
+        "special": "If this is at Adept, you may move and control nearby earthen objects up to a total weight equal to thrice that you could physically lift with good precision. When attempting a challenge significantly below your capabilities, instead gain +2  on Skill Challenges."
       },
       {
         "name": "Earthbending",
         "category": "Utility",
         "type": "Passive",
-        "keywords": ["Spirit"],
-        "effect": "You have _Bend_ [_Earth_] within Range 1."
+        "keywords": ["Spirit", "Respite"],
+        "effect": "You have _Bend_ [_Earth_] within Range 1. At _Respite_, you may create a _Tiny_ _Earth_ object at Range 0.",
+        "special": "At _Adept_, Range is instead 2, and you may instead create a _Small_ _Earth_ object."
       },
       {
         "name": "Compact",
@@ -959,21 +961,14 @@
     "type": "Discipline",
     "desc": "The fundamentals of stonecraft, which forgoes shaping massive amounts of earth for finer control and manipulation of specific objects.",
     "prereqs": "Novice Stonecraft",
-    "special": "Replace any abilities with the same name gained from a lower rank of this Discipline with the versions here.",
     "abilities": [
       {
-        "name": "Stonecraft",
+        "name": "Earthworks",
+        "category": "Camp",
+        "type": "Power",
         "keywords": ["Spirit"],
-        "category": "Skill",
-        "type": "Talent",
-        "effect": "You may move and control nearby earthen objects up to a total weight equal to thrice that you could physically lift with good precision. You have finer control and greater range when manipulating lighter objects.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges, or +2 if your abilities with this craft greatly exceed what is required."
-      },
-      {
-        "name": "Earthbending",
-        "category": "Utility",
-        "type": "Passive",
-        "keywords": ["Spirit"],
-        "effect": "You have _Bend_ [_Earth_] within Range 2. At _Respite_ you may use _Compact_ to make _Objects_ once at no Cost."
+        "cost": "1 _Craft_",
+        "effect": "Increase the _Security_ of your _Camp_ by 1, but decrease the ."
       },
       {
         "name": "Avalanche",
@@ -982,20 +977,36 @@
         "keywords": ["Spirit"],
         "damage_type": "Crush",
         "material": "Earth",
-        "cost": "4 _Essence_",
+        "cost": "8 _Essence_",
         "range": "1",
         "target": "An _Engagement_.",
-        "effect": "You must _Forecast_ this _Attack_. Choose a Target within Range. At the end of the _Round_, _Attack_ the _Target_, then move all unattended _Small_- _Earth_ objects within Range into the Target's _Arena_. For each _Small_ object moved, add +1 _Stun_ (maximum 4). This Attack fails if you don't move at least 4 _Objects_.",
-        "special": "If the _Target_ is adjacent to a _Cliff_ or similar _Arena_, reduce the Cost by 2.",
+        "effect": "_Attack_ the _Target_, then move all unattended _Small_- _Earth_ objects within Range into the Target's _Arena_. For each _Small_ object moved, add +1 _Stun_ (maximum 4). This Attack fails if you don't move at least 4 _Objects_. If the _Target_ is adjacent to a _Cliff_ or similar _Arena_, reduce the Cost by 2 and create 2 _Small_ objects as a part of the Attack.",
+        "special": "You may choose to _Forecast_ this Attack. If you do, add [_Discount_ 4].",
         "chart": {
-          "stun": [1, 1, 2, 2],
-          "damage": [2, 4, 7, 10],
+          "stun": [1, 1, 1, 1],
+          "damage": [0, 3, 5, 7],
           "roll": ["2-4", "5-6", "7-10", "11-12"],
           "status": ["None", "_Exposed_ [4]", "_Exposed_ [5]", "_Exposed_ [6]"]
         },
         "analysis_notes": {
           "expected_targets": 2,
-          "bonus_damage": [2, 2, 2, 2]
+          "bonus_damage": [1.5, 1.5, 1.5, 1.5]
+        },
+        "enhancements": {
+          "enhances": [
+            {
+              "name": "Massive Collapse",
+              "cost": "3 _Essence_",
+              "exclusive": true,
+              "effect": "Instead, Target is an _Arena_."
+            },
+            {
+              "name": "Sudden",
+              "cost": "4 _Essence_",
+              "exclusive": true,
+              "effect": "You may use this without _Forecasting_ it."
+            }
+          ]
         }
       }
     ]
@@ -1785,20 +1796,43 @@
         "name": "Gather Herbs",
         "category": "Travel",
         "type": "Talent",
-        "effect": "When you _Forage_ you always gain +1 _Herbalism Supplies_, and may replace any amount of _Supplies_ you would gain with _Herbalism Supplies_. Additionally, you know the _Uncommon_ and _Rare_ Herbs within the area, and may choose to gain 2 less _Supplies_ to gain a single _Uncommon_ Herb in the area, or 3 less to gain a _Rare_ one."
+        "effect": "When you _Forage_ you always gain +1 _Herbalism Supplies_, and may replace any amount of _Supplies_ you would gain with _Herbalism Supplies_. Additionally, you know the _Uncommon_ and _Rare_ Herbs within the area, and, when _Foraging_, may choose to gain 2 less _Supplies_ to gain a single _Uncommon_ Herb in the area, or 3 less to gain a _Rare_ one."
       },
       {
         "name": "Field Herbalism",
-        "category": "Camp",
-        "type": "Action",
-        "prereqs": "Have _Herbalism Tools_.",
-        "effect": "You may create something with herbs you have on hand. Choose one:\n* _Refine_ an _Herb_ in your possession.\n* Expend _Herbalism Supplies_, then gain any two of a _Poultice_ or _Antidote_, in any combination.\n* Expend three _Herbalism Supplies_. Gain a _Health Flask_."
+        "category": "Skill",
+        "type": "Talent",
+        "effect": "Gain +1 die on _Crafting Checks_ when using herbalism."
       },
       {
-        "name": "Quick Herbalism",
-        "category": "Skill",
-        "type": "Power",
-        "effect": "Gain 1 _Stress_; you may immediately use Field Herbalism without using a _Camp Action_."
+        "name": "Process Herb",
+        "category": "Common",
+        "type": "Recipe",
+        "cost": "1 _Herb_",
+        "tools": "_Herbalism Kit_",
+        "prereqs": "Herbalist",
+        "clock": -1,
+        "effect": "This _Crafting Project_ has segments equal to the _Refine_ cost of the _Herb_ used for this. When complete, gain the result of _Refining_ it."
+      },
+      {
+        "name": "Basic Herblaism",
+        "category": "Common",
+        "type": "Recipe",
+        "cost": "1 _Herbalism Supplies_",
+        "tools": "_Herbalism Kit_",
+        "prereqs": "Herbalist",
+        "clock": 1,
+        "effect": "When complete, gain either a _Poultice_ or an _Antidoe_."
+      },
+      {
+        "name": "Brew Health Potion",
+        "category": "Common",
+        "type": "Recipe",
+        "cost": "3 _Herbalism Supplies_",
+        "tools": "_Herbalism Kit_",
+        "prereqs": "Herbalist",
+        "clock": 2,
+        "effect": "When complete, gain a _Health Flask_."
       },
       {
         "name": "Cultivation",
@@ -2049,30 +2083,16 @@
       },
       {
         "name": "Metalworking",
-        "category": "Camp",
-        "type": "Talent",
-        "frequency": "1/_Camp_",
-        "effect": "When you use a _Crafting_ _Camp Action_ and target _Metal_ _Equipment_, roll a d6. On a 4+, clear a _Stress_."
-      },
-      {
-        "name": "Reforge",
-        "category": "Camp",
-        "type": "Action",
-        "prereqs": "Appropriate Tools.",
-        "keywords": ["Crafting"],
-        "effect": "Choose a _Destroyed_ piece of _Metal_ _Equipment_. Spend 1 _Supplies_, then restore it to 1 _Durability_."
-      },
-      {
-        "name": "Field Repair",
-        "category": "Skill",
-        "type": "Power",
-        "effect": "Gain 1 _Stress_; you may use a _Crafting_ _Camp Action_ without spending any time. This _Camp Action_ may only target _Metal_ _Equipment_."
-      },
-      {
-        "name": "Forge-Trained",
         "category": "Crafting",
-        "type": "Power",
-        "effect": "Given appropriate tools and materials, you may craft Metal equipment. Most basic or rough tools can be crafted in a few hours, with more intricate or complicated tools taking longer. Learn 4 _Simple_ _Recipes_ that use metal."
+        "type": "Talent",
+        "effect": "Gain +1 die on _Crafting Checks_ when working with metal. Additionally, when used on _Metal_ _Equipment_ you may use the _Repair_ _Recipe_ on _Destroyed_ equipment; if you do, increase the cost by 1 _Supplies_ and add two segments to the _Clock_."
+      },
+      {
+        "name": "Basic Metalworking",
+        "category": "Simple",
+        "type": "Recipe",
+        "tools": "Forge",
+        "effect": "You may create _Common_ Metal items (see items for their Crafting requirements), and may work with Iron and Bronze."
       }
     ]
   },
@@ -2091,15 +2111,16 @@
       },
       {
         "name": "Hone",
-        "category": "Camp",
-        "type": "Action",
-        "effect": "Choose a weapon to work on and give it the Keen Condition if they do not already have it. <i>(When a creature makes an Attack with a Weapon, they may expend the Keen Condition to increment a die used in the Attack, then may repeat the effect. They may choose to do this after seeing the result of the Attack Roll.)</i> Only weapons you can work with (Metal for Blacksmith, Wood for Carpenter, etc.) may benefit from this."
+        "category": "Advanced",
+        "type": "Recipe",
+        "target": "A Weapon you have the skills and tools to work on.",
+        "effect": "Start a 1 _Segment_ _Crafting Project_; when complete, give the Target the Keen Condition. <i>(When a creature makes an Attack with a Weapon, they may expend the Keen Condition to increment a die used in the Attack, then may increment a die used in the Attack. They may choose to do this after seeing the result of the Attack Roll.)</i>"
       },
       {
         "name": "Forge Weapon",
         "category": "Crafting",
-        "type": "Power",
-        "effect": "At the start of a _Journey_, grant yourself and all allies the Keen Weapons Condition. Additionally, when you gain this Ability, learn 1 _Complex_ or 2 _Simple_ _Weapon_ _Recipes_."
+        "type": "Talent",
+        "effect": "Gain a +1 on _Crafting Checks_ related to weapons. You may create _Common_ and _Uncommon_ Weapons, although may require help for components you cannot craft yourself."
       }
     ]
   },

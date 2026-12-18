@@ -144,6 +144,7 @@ declare interface IEventData extends IBaseData {}
 declare interface IAbilityData extends IBaseData {
   missile?: string
   area?: string
+  clock?: number
   frequency?: string
   defend?: string
   imbues?: IEnhanceData[]
@@ -153,6 +154,7 @@ declare interface IAbilityData extends IBaseData {
   range?: string
   reqs?: string
   trigger?: string
+  tools?: string
   phase?: number
   target?: string
   material?: string

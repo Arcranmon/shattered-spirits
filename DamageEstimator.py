@@ -155,6 +155,7 @@ class Attack:
     full_stun = [0]*11
     full_status = [0]*11
     enhancement_ev = [0]*10
+    display_name: str = ""
 
     def rangeMultiplier(self):
         if len(self.override_range) > 0: return attack_range_multiplier[self.override_range]
@@ -218,6 +219,7 @@ class Attack:
         self.target_damage =  (self.cost * (pow(self.cost, 1/3))) / self.multi_attack * self.rangeMultiplier() - self.gambitAdjust()
         if(not self.hasRollChart()):
             self.target_damage += gambit_worth/2 # Give back half the damage of a gambit
+        self.target_damage /= self.expected_targets
         
         roll_map = 11 * [0]
         for i, roll in enumerate(self.roll_chart):
@@ -276,7 +278,7 @@ def find_attack(parent, name):
         raise Exception("Attack not found.")
     if not target["type"] == 'Attack':
         raise Exception("Ability is not an attack.")
-    
+
     return Attack(target)
 
 def estimate_all_damage(threshold):
@@ -375,17 +377,19 @@ def launch_gui ():
         for item in database:            
             for el in item.get("abilities", []):
                 if el.get("type", "") == 'Attack':
-                    attacks.append((el["name"], item["name"]))
+                    attacks.append(el["name"] + ' - ' + item["name"])
     for el in abilities:
         if el.get("type", "") == 'Attack':
-            attacks.append((el["name"], ""))
+            attacks.append(el["name"])
     
     listbox = tk.Listbox(
         root,
         listvariable=tk.Variable(value=sorted(attacks)),
-        height=40, font=('Arial', 12)
+        font=('Arial', 12)
     )
-    listbox.grid(column=0, row=0, padx=10, ipadx=40, sticky="n", rowspan=100 )
+    root.grid_columnconfigure(0, weight=1)
+    listbox.grid(column=0, row=0, padx=10, ipadx=40, sticky="nsew", rowspan=100)
+    listbox.config()
 
     name_lbl = tk.Label(root, text="NA", font=('Arial', 24, 'bold'))
     name_lbl.grid(column=1, row=0, columnspan=6 )
@@ -495,7 +499,12 @@ def launch_gui ():
 
     def selectAttack(event):
         selected = listbox.get(listbox.curselection())
-        attack = find_attack(selected[1], selected[0])
+        split_name = selected.split( ' - ')
+        if len(split_name) == 1:
+            attack = find_attack("", split_name[0])
+        else:
+            attack = find_attack(split_name[1], split_name[0])
+
         
         if attack.damage_diff < -0.1:
             listbox.itemconfig(listbox.curselection(), bg = "red")
@@ -553,7 +562,11 @@ def launch_gui ():
 
     
     for i, item in enumerate(listbox.get(0,tk.END)):
-        temp_attack = find_attack(item[1], item[0])
+        split_name = item.split( ' - ')
+        if len(split_name) == 1:
+            temp_attack = find_attack("", split_name[0])
+        else:
+            temp_attack = find_attack(split_name[1], split_name[0])
         if temp_attack.damage_diff < -0.1:
             listbox.itemconfig(i, bg = "red")
         elif temp_attack.damage_diff > 0.1:

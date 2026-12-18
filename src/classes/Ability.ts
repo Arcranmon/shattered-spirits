@@ -8,6 +8,7 @@ import { isUndefined } from 'vue-simple'
 class Ability extends Base {
   protected missile_: string
   protected area_: string
+  protected clock_: number
   protected frequency_: string
   protected defend_: string
   protected enhancements_: IEnhancementData
@@ -17,6 +18,7 @@ class Ability extends Base {
   protected range_: string
   protected reqs_: string
   protected target_: string
+  protected tools_: string
   protected phase_: number
   protected trigger_: string
   protected origin_: AbilityPackage
@@ -123,6 +125,24 @@ class Ability extends Base {
   public get Reqs() {
     return this.reqs_
   }
+  public get Tools() {
+    return this.tools_
+  }
+  public get HasTools() {
+    return this.tools_.length > 0
+  }
+  public get ToolsHeader() {
+    return '**Tools:** ' + this.tools_
+  }
+  public get Clock() {
+    return this.clock_
+  }
+  public get HasClock() {
+    return this.clock_ != 0
+  }
+  public get ClockHeader() {
+    return '**Clock Size:** ' + (this.clock_ != -1 ? this.clock_ : 'Special')
+  }
   public get Type() {
     return this.type_
   }
@@ -136,6 +156,7 @@ class Ability extends Base {
     this.origin_ = origin
   }
   public get Icon() {
+    if (this.Type == 'Recipe') return require('@/assets/Recipe.svg')
     if (this.Category == 'Travel' && this.Type == 'Action' && this.Cost.includes('[+]')) return require('@/assets/Augment.svg')
     if (this.Category == 'Travel' && this.Type == 'Action' && this.Cost.includes('[-]')) return require('@/assets/Danger.svg')
     if (this.Category == 'Travel' && this.Type == 'Action') return require('@/assets/Neutral.svg')
@@ -398,6 +419,8 @@ class Ability extends Base {
     this.reqs_ = data.reqs || ''
     this.phase_ = data.phase || 0
     this.target_ = data.target || ''
+    this.clock_ = data.clock || 0
+    this.tools_ = data.tools || ''
     this.trigger_ = data.trigger || ''
     this.range_ = data.range || ''
     this.bonuses_ = 'bonuses' in data ? Bonuses.Deserialize(data.bonuses) : new Bonuses()

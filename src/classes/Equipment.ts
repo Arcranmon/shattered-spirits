@@ -6,6 +6,7 @@ class Equipment extends AbilityPackage {
   private load_: number
   protected hands_: number
   protected rarity_: string
+  protected crafting_: string
 
   // ==========================================================
   // GETTERS
