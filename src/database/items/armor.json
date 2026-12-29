@@ -1,26 +1,34 @@
 [
   {
-    "name": "Leather Armor",
+    "name": "Light Armor",
     "category": "Armor",
+    "type": "Armor",
+    "parts": [{ "name": "Base", "material_options": ["Hide", "Cloth"] }],
     "load": 1,
     "block": 1,
     "guard": 2,
     "durability": 1,
-    "desc": "Leather armor, providing minimal protection for minimal weight."
+    "desc": "Light armor, providing minimal protection for minimal weight."
   },
   {
-    "name": "Reinforced Leather Armor",
+    "name": "Medium Armor",
     "category": "Armor",
+    "type": "Armor",
     "load": 2,
     "block": 2,
+    "parts": [
+      { "name": "Base", "material_options": ["Hide", "Cloth"] },
+      { "name": "Reinforcement", "material_options": ["Hide", "Metal"] }
+    ],
     "guard": 4,
     "durability": 2,
-    "desc": "Hardened leather armor with additional layers for enhanced protection."
+    "desc": "Hardened armor with additional layers for enhanced protection."
   },
   {
     "name": "Gambeson",
     "category": "Armor",
-    "keywords": ["Organic"],
+    "type": "Armor",
+    "parts": [{ "name": "Base", "material_options": ["Cloth"] }],
     "guard": 4,
     "block": 1,
     "durability": 1,
@@ -28,33 +36,21 @@
     "desc": "Additional padding and reinforcements that, while not providing a specific defense, generally improves the ability of the armor to absorb hits."
   },
   {
-    "name": "Flamecraft Robes",
+    "name": "Robes",
     "category": "Clothing",
-    "keywords": ["Organic"],
+    "type": "Armor",
+    "parts": [{ "name": "Base", "material_options": ["Cloth"] }],
     "guard": 0,
     "block": 0,
     "durability": 1,
     "load": 2,
-    "desc": "Robes covered in sigils and symbols to enhance their ability to channel flamecraft.",
-    "effect": "While wearing this _Clothing_ you may not wear any other Armor that is not _Organic_, as other elements would disrupt the enchantment.",
-    "abilities": [
-      {
-        "name": "Flame-Proof",
-        "category": "Defensive",
-        "keywords": ["Respite"],
-        "type": "Passive",
-        "prereqs": "_Wearing_ this Armor.",
-        "effect": "Gain _Resistance_ to _Fire_. Additionally, if you have flamecraft, gain 1 _Essence_ at _Respite_.",
-        "bonuses": {
-          "weakness_resistance": [{ "damage": "Fire", "mod": -1 }]
-        }
-      }
-    ]
+    "desc": "Robes that grants little on its own, but is readily modified with spiritual enhancements."
   },
   {
     "name": "Chain Shirt",
     "category": "Armor",
-    "keywords": ["Metal"],
+    "type": "Armor",
+    "parts": [{ "name": "Base", "material_options": ["Metal"] }],
     "block": 1,
     "durability": 2,
     "load": 3,
@@ -71,7 +67,9 @@
   {
     "name": "Traveler's Boots",
     "category": "Boot",
+    "type": "Armor",
     "desc": "Sturdy boots made for traveling the world.",
+    "parts": [{ "name": "Base", "material_options": ["Hide"] }],
     "durability": 1,
     "load": 1,
     "abilities": [
@@ -84,12 +82,16 @@
     ]
   },
   {
-    "name": "Bronze Boots",
+    "name": "Armored Boots",
     "category": "Boot",
+    "type": "Armor",
     "desc": "Solid boots protect against hostile terrain and make it easier to travel the world.",
-    "keywords": ["Metal"],
     "durability": 1,
     "load": 1,
+    "parts": [
+      { "name": "Base", "material_options": ["Hide"] },
+      { "name": "Plating", "material_options": ["Metal"] }
+    ],
     "abilities": [
       {
         "name": "Walking Shoes",
@@ -98,7 +100,7 @@
         "effect": "On each day of Travel, roll a d6. On a 6, you may remove a _Fatigue_ stake, including automatic ones."
       },
       {
-        "name": "Bronze Soles",
+        "name": "Armored Soles",
         "category": "Defensive",
         "type": "Passive",
         "prereqs": "_Wearing_ this Armor.",
@@ -107,10 +109,14 @@
     ]
   },
   {
-    "name": "Bronze Helmet",
+    "name": "Helmet",
     "category": "Helmet",
+    "type": "Armor",
     "desc": "A sturdy helmet that can be difference between a glancing blow and a lethal strike.",
-    "keywords": ["Metal"],
+    "parts": [
+      { "name": "Base", "material_options": ["Hide", "Metal"] },
+      { "name": "Plating", "material_options": ["Metal"] }
+    ],
     "load": 1,
     "durability": 1,
     "guard": 2
@@ -118,8 +124,10 @@
   {
     "name": "Traveler's Cloak",
     "category": "Cloak",
+    "type": "Armor",
     "desc": "A thick relatively waterproof cloak that, while not specialized, is useful for a wide variety of climates.",
     "load": 1,
+    "parts": [{ "name": "Base", "material_options": ["Cloth"] }],
     "durability": 1,
     "abilities": [
       {
@@ -131,10 +139,11 @@
     ]
   },
   {
-    "name": "Bronze Plating",
+    "name": "Armored Plating",
     "category": "Armor",
-    "desc": "Bronze plates in strategic places, providing an extra layer of protection against most attacks.",
-    "keywords": ["Metal"],
+    "type": "Armor",
+    "desc": "Heavy plates in strategic places, providing an extra layer of protection against most attacks.",
+    "parts": [{ "name": "Plating", "material_options": ["Metal"] }],
     "block": 3,
     "guard": 4,
     "durability": 2,
@@ -143,6 +152,7 @@
   {
     "name": "Light Natural Armor",
     "category": "Natural",
+    "type": "Armor",
     "durability": 1,
     "load": 2,
     "block": 2,
@@ -152,6 +162,7 @@
   {
     "name": "Medium Natural Armor",
     "category": "Natural",
+    "type": "Armor",
     "durability": 2,
     "load": 2,
     "block": 4,

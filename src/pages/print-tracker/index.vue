@@ -16,7 +16,7 @@
       <div
         class="token-text"
         style="font-style: italic">
-        Lost at Respite, gain 2 Guard per Momentum lost.
+        Lost at Refresh, gain 2 Guard per Momentum lost.
       </div>
     </div>
     <div
@@ -31,7 +31,7 @@
       <div
         class="token-text"
         style="font-style: italic">
-        Lost at Respite.
+        Lost at Refresh.
       </div>
     </div>
 
@@ -175,7 +175,7 @@
       <div
         class="token-text"
         style="font-style: italic">
-        Lost at Respite, gain 2 Guard per Momentum lost.
+        Lost at Refresh, gain 2 Guard per Momentum lost.
       </div>
     </div>
     <div
@@ -190,7 +190,7 @@
       <div
         class="token-text"
         style="font-style: italic">
-        Lost at Respite.
+        Lost at Refresh.
       </div>
     </div>
 
@@ -358,7 +358,7 @@
         <div
           class="token-text"
           style="font-style: italic">
-          Not lost at Respite and shared between spirit and character.
+          Not lost at Refresh and shared between spirit and character.
         </div>
       </div>
     </div>
@@ -387,7 +387,6 @@ export default Vue.extend({
       var table = []
       var row = []
 
-      console.log(maxValue)
       for (var i = 0; i <= maxValue; i++) {
         row.push(i)
         if (row.length == 9) {

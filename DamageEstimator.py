@@ -31,6 +31,9 @@ status_value = {
     "Exposed": 1.5,
     "Impaired": 1.5,
     "Push": 2,
+    "Staggered": 1.5,
+    "Dazed": 2,
+    "Hobbled": 3,
     "Disarm": 2,
     "Pull": 2,
     "Prone": 2,
@@ -47,12 +50,13 @@ keyword_modifiers = {
     "Glancing": -1,
     "Forecast": -4,
     "Piercing": 1,
+    "Unblockable": 2,
     "Natural": 0,
     "Martial": 0,
     "Unarmed": 0,
     "Spirit": 0,
     "Safe": 0, # Attacks with Safe just have it so you can spend Speed to use 'em
-    "Siege": 0.25,
+    "Siege": 0,
     "Stab": 0,
     "Slash": 0,
     "Crush": 0
@@ -170,7 +174,7 @@ class Attack:
         return adjust
 
     def hasRollChart(self):
-        return self.roll_chart[0] == self.roll_chart[1]
+        return self.roll_chart[0] != self.roll_chart[1]
 
 
     def __init__(self, jsonAttack):
@@ -217,20 +221,24 @@ class Attack:
              self.range  =  self.range .split("(")[0].replace(' ', '')
 
         self.target_damage =  (self.cost * (pow(self.cost, 1/3))) / self.multi_attack * self.rangeMultiplier() - self.gambitAdjust()
-        if(not self.hasRollChart()):
-            self.target_damage += gambit_worth/2 # Give back half the damage of a gambit
         self.target_damage /= self.expected_targets
-        
+
         roll_map = 11 * [0]
-        for i, roll in enumerate(self.roll_chart):
-            if roll == 0:
-                continue
-            roll_range = roll.split('-')
-            if(len(roll_range) == 1):
-                roll_map[int(roll_range[0])-2] = i
-            else:
-                for j in range(int(roll_range[0]), int(roll_range[1]) + 1):
-                    roll_map[j-2] = i
+        
+        if self.hasRollChart():
+            for i, roll in enumerate(self.roll_chart):
+                if roll == 0:
+                    continue
+                roll_range = roll.split('-')
+                if(len(roll_range) == 1):
+                    roll_map[int(roll_range[0])-2] = i
+                else:
+                    for j in range(int(roll_range[0]), int(roll_range[1]) + 1):
+                        roll_map[j-2] = i
+        else:            
+            self.target_damage += gambit_worth/2 # Give back half the damage of a gambit
+            for i, roll in enumerate(roll_map):
+                roll_map[i-2] = 2
 
         for roll_index in range(10,-1,-1):
             index = roll_map[roll_index]

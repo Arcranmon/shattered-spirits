@@ -93,12 +93,6 @@
         class="table-cell d-flex justify-center align-center"
         :cols="1"
         v-if="!isNarrative && !onCard">
-        {{ ability.PostureCost }}
-      </v-col>
-      <v-col
-        class="table-cell d-flex justify-center align-center"
-        :cols="1"
-        v-if="!isNarrative && !onCard">
         {{ ability.RangeSummary }}
       </v-col>
       <v-col

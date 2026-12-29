@@ -107,7 +107,6 @@ export default Vue.extend({
   computed: {
     getPhase: function () {
       if (this.character.Phase > 0 && this.stance.Phase != 'N/A') {
-        console.log(this.stance.Phase)
         if (this.stance.Phase === 'Spirit+1') return 'Phase ' + String(Number(this.character.Phase) + 1)
         if (this.stance.Phase === 'Spirit') return 'Phase ' + this.character.Phase
         if (this.stance.Phase === 'Spirit-1') return 'Phase ' + String(Number(this.character.Phase) - 1)

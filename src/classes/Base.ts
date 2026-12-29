@@ -54,7 +54,7 @@ class Base {
     return this.keywords_
   }
   public get KeywordsList() {
-    if (this.keywords_.length > 0) return this.keywords_.join(', ')
+    if (this.HasKeywords) return this.Keywords.join(', ')
     return '—'
   }
   public get Name() {
@@ -99,7 +99,7 @@ class Base {
     return '**Effect:** ' + this.effect_
   }
   public get HasKeywords() {
-    return this.keywords_.length > 0
+    return this.Keywords.length > 0
   }
   public get HasSpecial() {
     return this.special_.length > 0

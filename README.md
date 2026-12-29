@@ -63,7 +63,6 @@ Wand, Chainmail - Wildabeast
 ## Changelog - Version 0.3
 
 - Attacks changed to just be Miss, Graze, Hit, Crit effects
-- Inventory reworked to an Equipment Slot, Belt Slot, Pack Slot system
 - Defense reaction system reworked to be opposed-roll like
 - Now that defenses are an opposed roll, added defensive gambits
 - Reworked terrain and other set damage effects to follow the Miss/Graze/Hit/Crit system

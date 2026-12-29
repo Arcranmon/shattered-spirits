@@ -49,18 +49,14 @@ declare interface IBonusesData {
   weakness_resistance?: IWeaknessResistanceData[]
 }
 
-declare interface IEquipmentData extends IAbilityPackageData {
+declare interface IEquipmentBaseData extends IAbilityPackageData {
   durability: number
   load: number
   hands: number
   rarity: string
-}
-
-declare interface IArmorData extends IEquipmentData {
+  parts: IPartData[]
   block: number
-  consumable_slots: number
   guard: number
-  traits: string[]
 }
 
 declare interface ICharDisciplineData {
@@ -78,7 +74,7 @@ declare interface ICharacterData extends ICombatantData {
   spirit: ISpiritData
   careers: string[]
   wielded: string[]
-  equipped: string[]
+  equipped: IEquipmentData[]
   packed: string[]
 }
 
@@ -192,6 +188,7 @@ declare interface IStanceData extends IAbilityPackageData {
   block: number
   speed: number
   attack_limit: number
+  reprieve: string
 }
 
 declare interface IStatusEffect {
@@ -229,7 +226,24 @@ declare interface ITraitData extends IAbilityPackageData {
   bonuses: IBonusesData
 }
 
-declare interface IWeaponData extends IEquipmentData {
-  reqs: string
-  chart: IChartData
+declare interface IPartData {
+  name: string
+  primary?: boolean
+  material_options: string[]
+  material: IMaterialData
+}
+
+declare interface IMaterialData {
+  name: string
+  effect: string
+  elements: string[]
+  keywords?: string[]
+  ability_keywords?: string[]
+}
+
+declare interface IEquipmentData {
+  upgrades?: string[]
+  materials?: string[]
+  overrideName?: string
+  base: string
 }

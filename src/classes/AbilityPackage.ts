@@ -1,5 +1,6 @@
 import { store } from '@/store'
 import { Base, ColorMap, Ability, Stance } from '@/class'
+import r from '@/router'
 
 // Used for Arts, Spirit Traits, and Careers
 class AbilityPackage extends Base {
@@ -12,6 +13,9 @@ class AbilityPackage extends Base {
   // ==========================================================
   get Abilities() {
     return this.abilities_
+  }
+  get AbilityKeywords() {
+    return []
   }
   get Stances() {
     return this.stances_
@@ -51,6 +55,9 @@ class AbilityPackage extends Base {
     if (this.Category == 'Archetype') return ColorMap.get('Archetype')
     return super.Color
   }
+  get Element() {
+    return ''
+  }
 
   // ==========================================================
   // SERIALIZATION
@@ -65,11 +72,14 @@ class AbilityPackage extends Base {
     this.setBaseData(data)
     if (data.abilities) {
       for (var ability of data.abilities) {
+        var temp
         if (!ability.type && !ability.category) {
-          this.abilities_.push(store.getters.getAbility(ability.name))
+          temp = store.getters.getAbility(ability.name)
         } else {
-          this.abilities_.push(Ability.Deserialize(ability))
+          temp = Ability.Deserialize(ability)
         }
+        temp.Origin = this
+        this.abilities_.push(temp)
       }
     }
     if (data.stances) {

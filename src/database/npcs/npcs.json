@@ -32,6 +32,12 @@
         "category": "Offensive",
         "type": "Passive",
         "effect": "Your [_Natural_] _Crits_ inflict _Poisoned_ [5]."
+      },
+      {
+        "name": "Chaff",
+        "category": "Defensive",
+        "type": "Passive",
+        "effect": "Take a -2 _Penalty_ on all _Recovery Rolls_."
       }
     ],
     "stances": [
@@ -40,10 +46,10 @@
         "category": "Offensive",
         "desc": "You surge forward in a mindless swarm.",
         "speed": 2,
-        "posture": 0,
         "block": 0,
         "phase": 2,
-        "effect": "_Engage_ the nearest enemy, or the closest you can become _Engaged_ with that is already _Engaged_ with a _Locust_. Use Nibble against the enemy."
+        "effect": "_Charge_, prioritizing enemies that are already _Engaged_ with a _Locust_. Use Nibble against the enemy, or gain +1 _Speed_ to continue moving if you cannot.",
+        "reprieve": "You may _Move_ to _Retreat_ or _Charge_, then _Recover_."
       }
     ]
   },
@@ -97,6 +103,12 @@
         "category": "Offensive",
         "type": "Passive",
         "effect": "Your [_Natural_] _Crits_ inflict _Poisoned_ [5]."
+      },
+      {
+        "name": "Minion",
+        "category": "Defensive",
+        "type": "Passive",
+        "effect": "Take a -1 _Penalty_ on all _Recovery Rolls_."
       }
     ],
     "stances": [
@@ -105,50 +117,50 @@
         "category": "Offensive",
         "desc": "You find a target, attempting to latch onto them.",
         "speed": 4,
-        "posture": 0,
         "block": 1,
         "phase": 3,
-        "effect": "_Engage_ the lowest _Stamina_ creature within Range that you do not have a Blood Sample from. In case of a tie, prioritize the closer. Then, use Latch. If you cannot, instead _Concentrate_."
+        "effect": "_Charge_, the lowest _Stamina_ enemy that you do not have a Blood Sample from and can reach. Use Latch against the enemy, or gain +2 _Speed_ to continue moving if you cannot.",
+        "reprieve": "You may _Move_ to _Retreat_ or _Charge_, then _Recover_."
       },
       {
         "name": "Take Sample",
         "category": "Offensive",
         "desc": "You drill deep on a grappled target, attempting to extract a sample of their essence.",
-        "speed": 2,
-        "posture": 0,
+        "speed": 0,
         "block": 3,
         "phase": 5,
-        "effect": "Use Drink on a creature you are _Riding_ or _Grappling_. If you are not _Riding_ or _Grappling_ a creature, gain _Exposed_, attempt to _Engage_ a creature, then _Concentrate_."
+        "effect": "Use Drink on a creature you are _Riding_ or _Grappling_. If you are not _Riding_ or _Grappling_ a creature, gain _Exposed_, gain 2 _Speed_, then _Charge_.",
+        "reprieve": "You may _Retreat_ or _Charge_, then _Recover_."
       },
       {
         "name": "Return Sample",
         "category": "Mobility",
         "desc": "You dash away from an enemy, attempting to get a blood sample to an appropriate ally.",
         "speed": 5,
-        "posture": 1,
         "block": 2,
         "phase": 2,
-        "effect": "_Retreat_, then attempt to _Engage_ with a Chemist. If you do, give them all Blood Samples you have."
+        "effect": "_Retreat_, then _Charge_ a Chemist. If you do, give them all Blood Samples you have.",
+        "reprieve": "You may _Retreat_, then _Recover_ twice."
       },
       {
         "name": "Run (Fast Minion)",
         "category": "Mobility",
         "desc": "A standard Stance for moving.",
-        "posture": 0,
         "block": 0,
         "speed": 4,
         "phase": 2,
-        "effect": "_Retreat_, then attempt to reach a destination selected at _Respite_."
+        "effect": "_Retreat_, then attempt to reach a destination selected at _Refresh_.",
+        "reprieve": "You may _Retreat_ or _Charge_, then _Recover_."
       },
       {
         "name": "Recover (Minion)",
         "category": "Support",
         "desc": "A standard Stance for surviving.",
-        "posture": 1,
         "block": 0,
         "speed": 2,
         "phase": 3,
-        "effect": "_Retreat_, then _Recover_."
+        "effect": "_Retreat_, _Recover_ twice, then regain half your _Guard_.",
+        "reprieve": "You may _Retreat_, then _Recover_."
       }
     ]
   },
@@ -184,6 +196,12 @@
         "category": "Offensive",
         "type": "Passive",
         "effect": "Your [_Natural_] _Crits_ inflict _Poisoned_ [5]."
+      },
+      {
+        "name": "Minion",
+        "category": "Defensive",
+        "type": "Passive",
+        "effect": "Take a -1 _Penalty_ on all _Recovery Rolls_."
       }
     ],
     "stances": [
@@ -192,50 +210,30 @@
         "category": "Offensive",
         "desc": "You take a shot at an enemy, attempting to strike them down from a distance.",
         "speed": 0,
-        "posture": 0,
         "block": 1,
         "phase": 4,
-        "effect": "If you are not _Engaged_, make an Attack with _Needle Shot_ against the most isolated enemy that is not in _Cover_, choosing between equivalent targets the case of a tie. You may then _Retreat_. If you are _Engaged_, instead gain +2 _Speed_ and _Retreat_."
+        "effect": "If you are not _Engaged_, Attack with _Needle Shot_ against the most isolated enemy that is not in _Cover_. You may then _Retreat_. If you are _Engaged_, instead gain +2 _Speed_ and _Retreat_.",
+        "reprieve": "_Retreat_."
       },
       {
         "name": "Snipe",
         "category": "Offensive",
         "desc": "You take careful aim, attempting to shoot down a foe from a distance.",
         "speed": 0,
-        "posture": 0,
         "block": 1,
         "phase": 5,
-        "effect": "At _Respite_, choose a Target, announcing it to the table. On your _Turn_, use _Needle Shot_ against the Target at _Advantage_, dealing +_1/2/3/4_ Damage. You may then _Retreat_. If you are _Engaged_ or unable to Attack, instead gain _Concentrating_ and 2 _Speed_, then _Retreat_."
+        "effect": "At _Refresh_, choose a Target, announcing it to the table. When acting, use _Needle Shot_ against the Target at _Advantage_, dealing +_1/2/3/4_ Damage. You may then _Retreat_. If you are _Engaged_ or unable to Attack, instead gain 2 _Speed_, then _Retreat_.",
+        "reprieve": "_Retreat_, then _Recover_."
       },
       {
         "name": "Relocate",
         "category": "Mobility",
         "desc": "You take a shot at an enemy, attempting to strike them down from a distance.",
         "speed": 3,
-        "posture": 0,
         "block": 2,
         "phase": 2,
-        "effect": "_Retreat_, then attempt to move to the highest _Elevation_ possible. You may _Engage_ _Cover_, if available."
-      },
-      {
-        "name": "Run (Fast Minion)",
-        "category": "Mobility",
-        "desc": "A standard Stance for moving.",
-        "posture": 0,
-        "block": 0,
-        "speed": 4,
-        "phase": 2,
-        "effect": "_Retreat_, then attempt to reach a destination selected at _Respite_."
-      },
-      {
-        "name": "Recover (Minion)",
-        "category": "Support",
-        "desc": "A standard Stance for surviving.",
-        "posture": 1,
-        "block": 0,
-        "speed": 2,
-        "phase": 3,
-        "effect": "_Retreat_, then _Recover_."
+        "effect": "_Retreat_, then attempt to move to the highest _Elevation_ possible. You may _Engage_ _Cover_, if available.",
+        "reprieve": "_Retreat_, then _Recover_."
       }
     ]
   },
@@ -278,13 +276,19 @@
         "name": "Rend",
         "category": "Offensive",
         "type": "Passive",
-        "effect": "When you start your turn _Grabbing_ a creature, deal 3 _Slash_ Damage to them."
+        "effect": "If you are _Grabbing_ a creature at _Reprieve_, deal 3 _Slash_ Damage to them."
       },
       {
         "name": "Envenom",
         "category": "Offensive",
         "type": "Passive",
         "effect": "Your [_Natural_] _Crits_ inflict _Poisoned_ [5]."
+      },
+      {
+        "name": "Defender",
+        "category": "Defensive",
+        "type": "Passive",
+        "effect": "Attacks against you must pay 1 _Momentum_ for each _Gambit_."
       }
     ],
     "stances": [
@@ -295,8 +299,8 @@
         "speed": 2,
         "block": 6,
         "phase": 2,
-        "posture": 2,
-        "effect": "On your _Turn_, you either _Recover_ and gain 4 _Guard_ or gain +2 _Speed_ and _Speed_ to an adjacent _Arena_. The next time a creature enters your _Arena_ or stops being _Engaged_ with you you may immediately Move to _Engage_ them then strike them twice with Grasping Claw as a _Reaction_."
+        "effect": "_Recover_ and gain 4 _Guard_ or gain +2 _Speed_ and Move to an adjacent _Arena_. The next time a creature enters your _Arena_ or stops being _Engaged_ with you you may immediately Move to _Engage_ them then, strike them twice with Grasping Claw as a _Reaction_.",
+        "reprieve": "_Charge_, then _Recover_ twice."
       },
       {
         "name": "Guardian",
@@ -305,18 +309,18 @@
         "speed": 3,
         "block": 5,
         "phase": 3,
-        "posture": 2,
-        "effect": "On your _Turn_, Move to become _Engaged_ with an ally. While you are _Engaged_ with them all Attacks against them have _Disadvantage_, and you may use your _Defend_ Reactions for them; if you do, distribute the effect equally between you and the creature you are defending."
+        "effect": "_Charge_ an ally. While you are _Engaged_ with them all Attacks against them have _Disadvantage_, they gain +2 _Block_, and they benefit from _Defender_.",
+        "reprieve": "_Charge_, then _Recover_ thrice. You may let an adjacent ally _Recover_ instead of you."
       },
       {
-        "name": "Charge",
+        "name": "Assault",
         "category": "Offensive",
         "desc": "You dart forward, attempting to engage and restrain a hostile creature.",
         "speed": 4,
         "block": 5,
         "phase": 4,
-        "posture": 1,
-        "effect": "On your _Turn_, Move to become _Engaged_ with the nearest enemy. You may _Brawl_ against them, choosing either <u>Slam</u> or <u>Overpower</u>. You may then become re-_Engaged_ if required, then use _Grasping Claw_."
+        "effect": "When acting, _Charge_. You may _Brawl_ or _Overpower_ them. You may then _Charge_, then use _Grasping Claw_.",
+        "reprieve": "_Charge_, then _Recover_ once."
       },
       {
         "name": "Avenger",
@@ -325,7 +329,8 @@
         "speed": 3,
         "block": 5,
         "phase": 3,
-        "effect": "On your _Turn_, Move to become _Engaged_ with the nearest enemy that targeted the beneficiary of your Guardian Stance last turn or _Defeated_ one of your allies this or last _Round_. Make three Grasping Claw Attacks against them."
+        "effect": "_Charge_ the nearest enemy that targeted the beneficiary of your Guardian Stance or _Defeated_ one of your allies this or last _Round_. Make three Grasping Claw Attacks against them.",
+        "reprieve": "_Charge_, then _Recover_ once."
       },
       {
         "name": "Recover",
@@ -334,8 +339,8 @@
         "speed": 2,
         "block": 5,
         "phase": 2,
-        "posture": 1,
-        "effect": "On your _Turn_, _Recover_ or gain 4 _Guard_ three times, choosing an effect each time. You may then _Retreat_."
+        "effect": "When acting, _Recover_ or gain 4 _Guard_ twice, choosing an effect each time. You may then _Retreat_.",
+        "reprieve": "_Retreat_, then _Recover_ or gain 4 _Guard_ twice, choosing an effect each time."
       }
     ]
   },
@@ -355,7 +360,7 @@
         "name": "Gas Sack",
         "category": "Defensive",
         "type": "Passive",
-        "effect": "Whenever you take Damage from a _Slash_, _Stab_, or _Crush_ effect all creatures _Engaged_ with you take 2 _Poison_ _Damage_. If _Downed_, instead inflict _Poisoned_ 2."
+        "effect": "Whenever you take Damage from a _Slash_, _Stab_, or _Crush_ effect all creatures _Engaged_ with you take 2 _Poison_ _Damage_. If _Downed_, instead inflict _Poisoned_ [5]."
       },
       {
         "name": "Envenom",
@@ -390,14 +395,7 @@
         "name": "Molt",
         "category": "Defensive",
         "type": "Maneuver",
-        "effect": "Choose a Damage Type you have used Adaptive Carapace against. Gain a Mutation that increases your _Resistance_ to that Damage by one step. You may not use this ability against that Damage Type again this _Scene_."
-      },
-      {
-        "name": "Adaptive Carapace",
-        "category": "Defensive",
-        "type": "Reaction",
-        "cost": "1 _Posture_",
-        "effect": "Gain +2 _Block_ against the triggering Attack. Note the Damage Type; you may use Molt against that effect."
+        "effect": "Choose a Damage Type you were hit by this _Round_. Gain a Mutation that increases your _Resistance_ to that Damage by one step. You may not use this ability against that Damage Type again this _Scene_."
       },
       {
         "name": "Mutation Cloud",
@@ -438,8 +436,8 @@
         "speed": 0,
         "block": 3,
         "phase": 3,
-        "posture": 1,
-        "effect": "Use Molt or Synthesis. After, use Pheromone Spike on the nearest two allies or Mutation Cloud."
+        "effect": "Use Synthesis. After, use Pheromone Spike on the nearest two allies or Mutation Cloud.",
+        "reprieve": "Use Molt or _Recover_, then _Retreat_."
       },
       {
         "name": "Pheromone Spread",
@@ -448,8 +446,8 @@
         "speed": 2,
         "block": 3,
         "phase": 2,
-        "posture": 1,
-        "effect": "Either use Pheromone Spike or Pheromone Mark three times in any combo, or use one all creatures in an _Engagement_. Enemies take 1 _Poison_ Damage from Pheromone Spike, allies take 1 _Poison_ Damage from Pheromone Mark."
+        "effect": "Either use Pheromone Spike or Pheromone Mark three times in any combo, or use one all creatures in an _Engagement_. Enemies take 1 _Poison_ Damage from Pheromone Spike, allies take 1 _Poison_ Damage from Pheromone Mark.",
+        "reprieve": "Use Molt or _Recover_, then _Retreat_."
       },
       {
         "name": "Recover",
@@ -458,8 +456,8 @@
         "speed": 2,
         "block": 2,
         "phase": 2,
-        "posture": 1,
-        "effect": "You may _Recover_ or gain 4 _Guard_, then may either repeat that effect twice or use Molt. You may then _Retreat_."
+        "effect": "You may _Recover_ or gain 4 _Guard_, then may either repeat that effect twice or use Molt. You may then _Retreat_.",
+        "reprieve": "_Recover_, gain 4 _Guard_, or _Molt_, then _Retreat_."
       },
       {
         "name": "Chemical Warrior",
@@ -468,8 +466,8 @@
         "speed": 2,
         "block": 2,
         "phase": 4,
-        "posture": 1,
-        "effect": "On your _Turn_, _Retreat_ then use Venom Spray, prioritizing targets you have a Mutation against, otherwise targeting the nearest."
+        "effect": "When acting, _Retreat_ then use Venom Spray, prioritizing targets you have a Mutation against, otherwise targeting the nearest.",
+        "reprieve": "_Retreat_, then _Recover_ or _Molt_."
       },
       {
         "name": "Pursue Mutation",
@@ -478,8 +476,8 @@
         "speed": 4,
         "block": 2,
         "phase": 2,
-        "posture": 1,
-        "effect": "You may _Retreat_, then attempt to move towards the nearest Queen or Mutation Cloud, if available. If you enter it, do not take any Poison Damage and instead gain 4 _Guard_."
+        "effect": "You may _Retreat_, then attempt to move towards the nearest Queen or Mutation Cloud, if available. If you enter it, do not take any Poison Damage and instead gain 4 _Guard_.",
+        "reprieve": "_Retreat_, then _Recover_ or _Molt_."
       }
     ]
   },
@@ -560,7 +558,6 @@
         "speed": 0,
         "block": 6,
         "phase": 6,
-        "posture": 2,
         "effect": "Use _Spawn_ three times. If you are _Engaged_ with a hostile creature, instead only use it once."
       },
       {
@@ -570,17 +567,15 @@
         "speed": 0,
         "block": 5,
         "phase": 5,
-        "posture": 1,
         "effect": "Use Scything Claw twice. If a creature is _Engaged_ with you, one must be against them."
       },
       {
         "name": "Regenerate",
         "category": "Support",
-        "desc": "You attempt to move, dragging yourself across the map.",
+        "desc": "You recover from your wounds.",
         "speed": 3,
         "block": 5,
         "phase": 3,
-        "posture": 1,
         "effect": "_Recover_ twice, then regain all _Guard_."
       },
       {
@@ -590,8 +585,7 @@
         "speed": 3,
         "block": 5,
         "phase": 3,
-        "posture": 1,
-        "effect": "You may move freely this _Turn_."
+        "effect": "You may move freely."
       },
       {
         "name": "Clutch",
@@ -601,7 +595,6 @@
         "speed": 0,
         "block": 0,
         "phase": 3,
-        "posture": 0,
         "effect": "Use _Spawn_."
       },
       {
@@ -612,7 +605,6 @@
         "speed": 0,
         "block": 0,
         "phase": 2,
-        "posture": 0,
         "effect": "Use Scything Claw against a creature within range, prioritizing those _Engaged_ with you."
       },
       {
@@ -623,7 +615,6 @@
         "speed": 0,
         "block": 0,
         "phase": 1,
-        "posture": 0,
         "effect": "_Recover_, then gain 6 _Guard_."
       }
     ]

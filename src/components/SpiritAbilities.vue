@@ -89,7 +89,6 @@
 <script>
 import Vue from 'vue'
 import ShowCards from '@/components/cards/ShowCards.vue'
-import WeaponWidget from '@/components/cards/WeaponWidget.vue'
 import SpiritAbilityOptions from '@/components/SpiritAbilityOptions.vue'
 import { store } from '@/store'
 export default Vue.extend({
@@ -101,7 +100,7 @@ export default Vue.extend({
       selectedType: 'Any',
     }
   },
-  components: { ShowCards, WeaponWidget, SpiritAbilityOptions },
+  components: { ShowCards, SpiritAbilityOptions },
   computed: {
     weapons: function () {
       return this.$store.getters.getFilteredWeapons('Natural', this.selectedType)

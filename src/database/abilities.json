@@ -3,7 +3,13 @@
     "name": "Traveling Light",
     "category": "Travel",
     "type": "Talent",
-    "effect": "Roll +1 die during Travel Rolls. You are unencumbered, which may make it easier to climb, swim, or other activities where a lighter load would help. When this would help, gain +1 die on an appropriate Skill Challenge or Interaction."
+    "effect": "Roll +1 die during Travel Rolls.."
+  },
+  {
+    "name": "Unencumbered",
+    "category": "Skill",
+    "type": "Talent",
+    "effect": "You are unencumbered, which may make it easier to climb, swim, or other activities where a lighter load would help."
   },
   {
     "name": "Discover",
@@ -234,13 +240,28 @@
     "bonuses": { "speed": -1 }
   },
   {
+    "name": "Breather",
+    "category": "Recovery",
+    "type": "Maneuver",
+    "cost": "1 _Momentum_",
+    "range": "Self",
+    "keywords": ["Repeatable"],
+    "effect": "Choose one:\n* Gain 3 _Guard_.\n* _Recover_ once.",
+    "enhancements": {
+      "enhances": [
+        { "name": "Sprint", "cost": "1 _Momentum_", "effect": "Instead, gain 1 _Speed_." },
+        { "name": "Focused Craft", "cost": "1 _Momentum_", "effect": "Instead, gain 1 _Essence_." }
+      ]
+    }
+  },
+  {
     "name": "Effort",
     "category": "Utility",
     "type": "Maneuver",
     "cost": "1 _Momentum_",
     "range": "Self",
     "keywords": ["Repeatable"],
-    "effect": "Choose one:\n* Gain 3 _Guard_.\n* _Recover_ once.\n* Gain 1 _Essence_. You may only choose this option twice per _Turn_.",
+    "effect": "Gain 1 _Essence_. You may only choose this option twice per _Round_.",
     "enhancements": {
       "enhances": [
         { "name": "Sprint", "cost": "1 _Momentum_", "effect": "Instead, gain 1 _Speed_." },
@@ -263,7 +284,7 @@
     "type": "Attack",
     "cost": "1 _Momentum_",
     "range": "1",
-    "effect": "You attempt to manipulate a creature with body language, shouts, or basic insults. Choose one:\n* <u>Confuse:</u> The Target must _Negate_ 4 or gain your choice of _Impaired_/_Exposed_.\n* <u>Taunt:</u> The Target must _Negate_ 3 or gain _Taunted_. If you are _Engaged_, increase the DC by 1.\n* <u>Inspect:</u> The Target must _Negate_ 4 or gain _Marked_.",
+    "effect": "You attempt to manipulate a creature with body language, shouts, or basic insults. Choose one:\n* <u>Confuse:</u> The Target must _Negate_ [2] or gain your choice of _Impaired_/_Exposed_.\n* <u>Taunt:</u> The Target must _Negate_ [2] or gain _Taunted_. If you are _Engaged_, increase the DC by 1.\n* <u>Inspect:</u> The Target must _Negate_ [2] or gain _Marked_.",
     "enhancements": {
       "enhances": [
         {
@@ -272,55 +293,56 @@
           "effect": "Increase the Negate by 2 if you choose Confuse or Taunt. If you target a creature that speaks your language and craft an insult, instead increase it by 3."
         }
       ]
-    }
+    },
+    "analysis_notes": { "auto_status": "Impaired [2]" }
   },
   {
     "name": "Channel Earth",
     "category": "Utility",
     "type": "Passive",
-    "keywords": ["Respite"],
+    "keywords": ["Refresh"],
     "cost": "None",
-    "effect": "At _Respite_, gain _Essence_ based on the following:\n* If the _Arena_ is sitting on top of solid earth (such as a wooden floor on the first floor of a house), gain 1 _Essence_.\n* If your _Arena_ is _Earth_, gain 1 _Essence_.\n* If you did not leave your _Arena_ last _Round_, gain 1 _Essence_.\n* If you are underground or otherwise in a place of power for _Earth_, gain 2 _Essence_."
+    "effect": "At _Refresh_, gain _Essence_ based on the following:\n* If the _Arena_ is sitting on top of solid earth (such as a wooden floor on the first floor of a house), gain 1 _Essence_.\n* If your _Arena_ is _Earth_, gain 1 _Essence_.\n* If you did not leave your _Arena_ last _Round_, gain 1 _Essence_.\n* If you are underground or otherwise in a place of power for _Earth_, gain 2 _Essence_."
   },
   {
     "name": "Channel Wind",
     "category": "Utility",
     "type": "Passive",
-    "keywords": ["Respite"],
+    "keywords": ["Refresh"],
     "cost": "None",
-    "effect": "At _Respite_, gain _Essence_ based on the following:\n* If you are not _Restrained_ or underground gain 1 _Essence_.\n* If you were in _Wind_ _Terrain_ last round, gain 1 _Essence_.\n* If you are in a different _Arena_ than you started last _Round_ in, gain 1 _Essence_.\n* If you are at high altitude or otherwise in a place of power for _Wind_, gain 2 _Essence_."
+    "effect": "At _Refresh_, gain _Essence_ based on the following:\n* If you are not _Restrained_ or underground gain 1 _Essence_.\n* If you were in _Wind_ _Terrain_ last round, gain 1 _Essence_.\n* If you are in a different _Arena_ than you started last _Round_ in, gain 1 _Essence_.\n* If you are at high altitude or otherwise in a place of power for _Wind_, gain 2 _Essence_."
   },
   {
     "name": "Channel Flame",
     "category": "Utility",
     "type": "Passive",
-    "keywords": ["Respite"],
+    "keywords": ["Refresh"],
     "cost": "None",
-    "effect": "At _Respite_, gain _Essence_ based on the following:\n* If you are not _Soaked_, gain 1 _Essence_.\n* If your _Arena_ is not _Water_ and you are not _Engaged_ with _Water_ _Terrain_, gain 1 _Essence_.\n* If you dealt Damage last _Round_, gain 1 _Essence_.\n* If your _Arena_ is a place of power for _Flame_, gain 2 _Essence_."
+    "effect": "At _Refresh_, gain _Essence_ based on the following:\n* If you are not _Soaked_, gain 1 _Essence_.\n* If your _Arena_ is not _Water_ and you are not _Engaged_ with _Water_ _Terrain_, gain 1 _Essence_.\n* If you dealt Damage last _Round_, gain 1 _Essence_.\n* If your _Arena_ is a place of power for _Flame_, gain 2 _Essence_."
   },
   {
     "name": "Channel Water",
     "category": "Utility",
     "type": "Passive",
-    "keywords": ["Respite"],
+    "keywords": ["Refresh"],
     "cost": "None",
-    "effect": "At _Respite_, gain _Essence_ based on the following:\n* If you are not _Alight_ or in a _Desiccated_ _Arena_, gain 1 _Essence_.\n* If there is a _Watersource_ on the map, gain 1 _Essence_.\n* If you ended last _Round_ with at least half your _Guard_, gain 1 _Essence_.\n* If your _Arena_ is _Water_ or you are in a place of power for _Water_, gain 2 _Essence_."
+    "effect": "At _Refresh_, gain _Essence_ based on the following:\n* If you are not _Alight_ or in a _Desiccated_ _Arena_, gain 1 _Essence_.\n* If there is a _Watersource_ on the map, gain 1 _Essence_.\n* If you ended last _Round_ with at least half your _Guard_, gain 1 _Essence_.\n* If your _Arena_ is _Water_ or you are in a place of power for _Water_, gain 2 _Essence_."
   },
   {
     "name": "Channel Wood",
     "category": "Utility",
     "type": "Passive",
-    "keywords": ["Respite"],
+    "keywords": ["Refresh"],
     "cost": "None",
-    "effect": "At _Respite_, gain _Essence_ based on the following:\n* If you are _Wearing_ at least 2 _Load_ of _Wood_, gain 1 _Essence_.\n* If you are not _Wearing_ or _Engaged_ with 2 _Load_ or more of _Metal_, gain 1 _Essence_.\n* If your _Stance_ is more than one _Phase_ from the one you chose in the previous _Round_, gain 1 _Essence_.\n* If your _Arena_ is _Wood_ or you are in a place of power for _Wood_, gain 2 _Essence_."
+    "effect": "At _Refresh_, gain _Essence_ based on the following:\n* If you are _Wearing_ at least 2 _Load_ of _Wood_, gain 1 _Essence_.\n* If you are not _Wearing_ or _Engaged_ with 2 _Load_ or more of _Metal_, gain 1 _Essence_.\n* If your _Stance_ is more than one _Phase_ from the one you chose in the previous _Round_, gain 1 _Essence_.\n* If your _Arena_ is _Wood_ or you are in a place of power for _Wood_, gain 2 _Essence_."
   },
   {
     "name": "Channel Metal",
     "category": "Utility",
     "type": "Passive",
-    "keywords": ["Respite"],
+    "keywords": ["Refresh"],
     "cost": "None",
-    "effect": "At _Respite_, gain _Essence_ based on the following:\n* If you are _Wearing_ at least 2 _Load_ of _Metal_, gain 1 _Essence_.\n* If you are not _Wearing_ or _Engaged_ with 2 _Load_ or more of _Wood_, gain 1 _Essence_.\n* If your _Stance_ is within one _Phase_ of the one you chose in the previous _Round_, gain 1 _Essence_.\n* If your _Arena_ is _Metal_ or you are in a place of power for _Metal_, gain 2 _Essence_."
+    "effect": "At _Refresh_, gain _Essence_ based on the following:\n* If you are _Wearing_ at least 2 _Load_ of _Metal_, gain 1 _Essence_.\n* If you are not _Wearing_ or _Engaged_ with 2 _Load_ or more of _Wood_, gain 1 _Essence_.\n* If your _Stance_ is within one _Phase_ of the one you chose in the previous _Round_, gain 1 _Essence_.\n* If your _Arena_ is _Metal_ or you are in a place of power for _Metal_, gain 2 _Essence_."
   },
   {
     "name": "Disengage",
@@ -345,8 +367,8 @@
     "category": "Utility",
     "type": "Reaction",
     "cost": "1 _Momentum_",
-    "trigger": "You would take your _Turn_.",
-    "effect": "Instead, act next _Phase_. You may not choose this if you already would be taking a _Turn_ next _Phase_ or if it is _Phase_ 6."
+    "trigger": "You would act.",
+    "effect": "Instead, act next _Phase_. You may not choose this if you already would act next _Phase_ or if it is _Phase_ 6."
   },
   {
     "name": "Perfect Parry",
@@ -534,7 +556,7 @@
     "cost": "1 _Momentum_",
     "material": "Item*",
     "damage_type": "Item*",
-    "range": "Melee/1 (_Thrown_)",
+    "range": "Melee/0 (_Thrown_)",
     "target": "Single-Target",
     "effect": "Use any _Wielded_ Item to make this Attack. If it is _Tiny_, add [_Glancing_].",
     "enhancements": {
@@ -554,14 +576,14 @@
       ]
     },
     "chart": {
-      "stun": [0, 2, 3, 4],
-      "damage": [0, 0, 1, 2],
+      "stun": [0, 1, 1, 2],
+      "damage": [0, 0, 1, 1],
       "roll": ["2-4", "5-6", "7-10", "11-12"]
     }
   },
   {
     "name": "Brawl",
-    "keywords": ["Unarmed"],
+    "keywords": ["Unarmed", "Repeatable"],
     "category": "Martial",
     "type": "Attack",
     "material": "Natural",
@@ -581,7 +603,7 @@
     "chart": {
       "roll": ["2-3", "4-5", "6-10", "11-12"],
       "damage": [0, 0, 1, 2],
-      "stun": [0, 1, 1, 1]
+      "stun": [0, 1, 0, 1]
     }
   },
   {
@@ -613,8 +635,7 @@
     },
     "chart": {
       "roll": ["2-3", "4-5", "6-10", "11-12"],
-      "status": ["None", "_Push_ [2]", "_Push_ [3]", "_Push_ [4]"],
-      "stun": [0, 1, 1, 1]
+      "status": ["None", "_Push_ [0]", "_Push_ [2]", "_Push_ [3]"]
     }
   },
   {
@@ -629,16 +650,21 @@
     "effect": "Attack a Target within Range. The Target reduces the Cost to _Negate_ by 2 if they are _Wielding_ the item.",
     "chart": {
       "roll": ["2-3", "4-5", "6-10", "11-12"],
-      "status": ["_Disarm_ [2]", "_Disarm_ [3]", "_Disarm_ [4]", "_Disarm_ [5]"]
+      "status": ["_Disarm_ [1]", "_Disarm_ [2]", "_Disarm_ [3]", "_Disarm_ [4]"]
     },
     "enhancements": {
       "enhances": [
+        { "name": "Focused Theft", "cost": "1 _Momentum_", "effect": "Increase the Negate cost by 2." },
         {
           "name": "Bending",
           "cost": "None",
           "effect": "Instead pay all _Costs_ with _Essence_, remove [_Unarmed_], and this is a _Spirit_ _Attack_. Make this Attack as a _Bending Maneuver_."
         }
       ]
+    },
+    "analysis_notes": {
+      "bonus_damage": [-0.5, -0.5, -0.5, -0.5],
+      "notes": "Much lower to Negate than the ability suggests"
     }
   },
   {
@@ -658,13 +684,13 @@
     "target": "An ally.",
     "keywords": ["Inspiring"],
     "cost": "1 _Momentum_",
-    "effect": "You call encouragement to the target. Choose one:\n* They gain 3 _Guard_.\n* They gain 1 _Momentum_.\n* They may _Recover_.",
+    "effect": "You call encouragement to the target. Choose one:\n* They gain 3 _Guard_.\n* They may _Recover_.\n* They gain 1 _Momentum_. You may not choose this option during _Reprieve_.",
     "enhancements": {
       "enhances": [
         {
           "name": "Focused Encouragement",
           "cost": "1 _Momentum_",
-          "effect": "Instead, choose two. You may choose the same effect."
+          "effect": "Instead, choose two. You may choose the same effect twice."
         }
       ]
     }
@@ -707,7 +733,7 @@
     "name": "Float",
     "category": "Mobility",
     "type": "Passive",
-    "effect": "So long as you are not _Restrained_ you may freely become or stop [_Flying_] at the start of the _Round_ and on your _Turn_."
+    "effect": "So long as you are not _Restrained_ you may freely become or stop [_Flying_] while acting."
   },
   {
     "name": "Amorphous",
@@ -732,7 +758,7 @@
     "category": "Defensive",
     "keywords": ["Wood", "Spirit"],
     "type": "Passive",
-    "effect": "Regain 1 _Stamina_ and 2 _Guard_ at _Respite_.",
+    "effect": "Regain 1 _Stamina_ and 2 _Guard_ at _Refresh_.",
     "imbues": [
       {
         "name": "Enhanced Growth",

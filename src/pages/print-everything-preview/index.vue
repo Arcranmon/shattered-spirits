@@ -76,7 +76,6 @@ export default Vue.extend({
       return abilityList.sort((a, b) => a.Name.localeCompare(b.Name))
     },
     totalPages: function () {
-      console.log(this.abilities.length)
       return Math.ceil(this.abilities.length / 8)
     },
   },

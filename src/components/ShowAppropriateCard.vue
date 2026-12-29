@@ -24,12 +24,11 @@
 import Vue from 'vue'
 import { store } from '@/store'
 import BaseWidget from './BaseWidget.vue'
-import WeaponWidget from './cards/WeaponWidget.vue'
 import AbilityWidget from './AbilityWidget.vue'
 import { Ability, AbilityPackage, Equipment } from '@/class'
 export default Vue.extend({
   name: 'tooltip',
-  components: { BaseWidget, WeaponWidget, AbilityWidget },
+  components: { BaseWidget, AbilityWidget },
   props: {
     input: {
       required: true,

@@ -93,7 +93,7 @@
   },
   {
     "name": "Bend",
-    "effect": "Characters with Bend can manipulate and control a specific element at a distance, which allows alternate ways to use some abilities. To use Bend, characters must be targeting and object or creature that matches the Element listed for Bend."
+    "effect": "Characters with Bend can manipulate and control a specific element at a distance, which allows alternate ways to use some abilities. To use Bend, characters must be targeting and object or creature that matches the Element listed for Bend, and it must be within their weight limits."
   },
   {
     "name": "Bending Maneuver",
@@ -146,6 +146,10 @@
   {
     "name": "Channel",
     "effect": "A _Camp Action_ you may take to help heal your spirit. You may only take this action if you have considerable _Source_ for your Spirit. Your spirit rolls an additional 2 die during its _Rest Roll_, and may automatically play _Efficacy_ once."
+  },
+  {
+    "name": "Imbued",
+    "effect": "An Imbued item has a strong connection to a particular element. Any _Bending_ or similar effects targeting this item that do not match its Imbued type increase their _Cost_ by 1. Additionally, may _Upgrades_ provide additional bonuses if an item is _Imbued_."
   },
   {
     "name": "Climb",
@@ -303,7 +307,7 @@
   },
   {
     "name": "Essence",
-    "effect": "Essence is used to fuel a character's Craft, and is a representation of their current elemental attunement. Unlike _Momentum_, Essence is not lost at _Respite_, and a character and their spirit share the same pool of Essence. Characters typically gain a small amount of Essence at _Respite_, but can also gain additional through techniques like _Spiritcraft_."
+    "effect": "Essence is used to fuel a character's Craft, and is a representation of their current elemental attunement. Unlike _Momentum_, Essence is not lost at _Refresh_, and a character and their spirit share the same pool of Essence. Characters typically gain a small amount of Essence at _Refresh_, but can also gain additional through techniques like _Spiritcraft_."
   },
   { "name": "Event", "see": "Event Deck" },
   {
@@ -368,7 +372,7 @@
   },
   {
     "name": "Fleeting",
-    "effect": "Fleeting Terrain is _Destroyed_ after _Respite_ at the start of the next _Round_."
+    "effect": "Fleeting Terrain is _Destroyed_ after _Refresh_ at the start of the next _Round_."
   },
   {
     "name": "Follow-Up",
@@ -397,7 +401,7 @@
   },
   {
     "name": "Fragile",
-    "effect": "When using Equipment with this keyword, roll 2d6. On a 2, the item is _Shattered_. If this is a Weapon, instead use the _Attack Roll_."
+    "effect": "When using Equipment with this keyword, roll 2d6. On a 2, the item is _Shattered_. If this is a Weapon, instead use the _Attack Roll_. If this would be added to a piece of Equipment multiple times, decrease the _Durability_ by 1 for all instances past the first."
   },
   { "name": "Free Hands", "see": "Free Hand" },
   {
@@ -420,7 +424,7 @@
   },
   {
     "name": "Forecast",
-    "effect": "You do not use this Attack on your Turn, but instead pay its Cost at Respite. It still counts against your Attack Limit. Range and other effects are drawn from when you Forecast, not from your position at the end of the _Round_ (unless otherwise stated)."
+    "effect": "You do not use this Attack on your Turn, but instead pay its Cost at Refresh. It still counts against your Attack Limit. Range and other effects are drawn from when you Forecast, not from your position at the end of the _Round_ (unless otherwise stated)."
   },
   {
     "name": "Gambit",
@@ -429,7 +433,7 @@
   { "name": "Gambits", "see": "Gambit" },
   {
     "name": "Glancing",
-    "effect": "Attacks with this keyword treat the Target's _Block_ as twice its value, and the Target may _Negate_ at half cost."
+    "effect": "The Target may apply their _Block_ an additional time against this effect, and the Target reduces the _Negate_ cost by 2. This effect may be applied multiple times and stacks."
   },
   { "name": "Grab", "see": "Grabbed" },
   { "name": "Grabbing", "see": "Grabbed" },
@@ -450,8 +454,8 @@
     "effect": "Characters and creatures have Hands, which is effectively a measure of how many things they can _Wield_ at once. By default, most characters and creatures have two hands."
   },
   {
-    "name": "Hardness",
-    "effect": "Hardness is effectively the hit points of terrain and other obstacles. Whenever a piece of Terrain takes damage that exceeds its Threshold, it loses one Hardness. If it has no Hardness, the Terrain is destroyed."
+    "name": "Durability",
+    "effect": "Durability is effectively the hit points of terrain and other obstacles. Whenever a piece of Terrain takes damage that exceeds its Hardness, it loses one Durability. If it has no Durability, the Terrain is destroyed."
   },
   {
     "name": "Health Bar",
@@ -511,11 +515,7 @@
   },
   {
     "name": "Limited",
-    "effect": "This ability may only be used once in the listed frequency, typically either _Turn_, _Round_, or _Phase_."
-  },
-  {
-    "name": "Limited",
-    "effect": "This ability may only be used once in the listed frequency, typically either _Turn_, _Round_, or _Phase_."
+    "effect": "This ability may only be used once in the listed frequency, typically either _Round_, or _Phase_."
   },
   {
     "name": "Load",
@@ -612,7 +612,7 @@
   },
   {
     "name": "Speed",
-    "effect": "A resource representing how mobile a character is, and how much they can move about the battlefield. Characters may always spend _Speed_ in the following ways on their _Turn_:\n* 1 _Speed_: Remove _Engaged_, then become _Engaged_ with a creature or _Obstacle_ in your _Arena_.  You automatically become _Engaged_ with any other creatures _Engaged_ with the same effect.\n* 1 _Speed_: Remove _Engaged_.\n* 2 _Speed_: Remove _Engaged_, then move to an adjacent _Arena_. This cost is often modified by features of either _Arena_, and can be higher or lower.\n* 1 _Speed_: Remove _Engaged_, then take a specific position within your _Arena_, the effects of which should be resolved with your GM. For example, you might move to block a piece of unattended Equipment, which would require that any creature that wants to grab it become _Engaged_ with you."
+    "effect": "A resource representing how mobile a character is, and how much they can move about the battlefield. Characters may always spend _Speed_ in the following ways while acting:\n* 1 _Speed_: Remove _Engaged_, then become _Engaged_ with a creature or _Obstacle_ in your _Arena_.  You automatically become _Engaged_ with any other creatures _Engaged_ with the same effect.\n* 1 _Speed_: Remove _Engaged_.\n* 2 _Speed_: Remove _Engaged_, then move to an adjacent _Arena_. This cost is often modified by features of either _Arena_, and can be higher or lower.\n* 1 _Speed_: Remove _Engaged_, then take a specific position within your _Arena_, the effects of which should be resolved with your GM. For example, you might move to block a piece of unattended Equipment, which would require that any creature that wants to grab it become _Engaged_ with you."
   },
   {
     "name": "Observation",
@@ -625,7 +625,7 @@
   },
   {
     "name": "Pacifist",
-    "effect": "If you use this Maneuver you may not use any Attacks this _Turn_."
+    "effect": "You may not use this ability if you have _Attacked_ this _Round_, and may not Attack after using this ability this _Round_."
   },
   { "name": "Packed", "see": "Pack" },
   {
@@ -673,7 +673,7 @@
   },
   {
     "name": "Recover",
-    "effect": "When a creature Recovers they may remove one of their Statuses, as outlined by its Recover text. For many Statuses this will simply remove the effect (such as _Impaired_) but other Statuses may require a roll or additional action (such as _Alight_)."
+    "effect": "When a creature Recovers they may remove one of their Statuses, as outlined by its Recover text. For some Statuses this will prompt a _Recovery Roll_ to remove the effect (such as _Impaired_) but other Statuses may require additional action (such as _Alight_)."
   },
   {
     "name": "Recovering",
@@ -696,12 +696,8 @@
     "see": "Weakness and Resistance"
   },
   {
-    "name": "Retreat",
-    "effect": "Retreat is a special speed pattern used by NPCs. When a creature Retreats, they first leave their current _Engagement_, and may use any abilities that prevent an _Opening_. They may end their _Speed_ there, or may either:\n* Become _Engaged_ with an ally or _Terrain_.\n* Move to an _Arena_ with no enemies.\n\nRegardless of what they choose, they may not willingly _Engage_ an enemy under any circumstances."
-  },
-  {
     "name": "Rooted",
-    "effect": "You may not use _Speed_ this _Turn_."
+    "effect": "You may not use _Speed_ this _Round_."
   },
   {
     "name": "Safe",
@@ -709,7 +705,7 @@
   },
   {
     "name": "Siege",
-    "effect": "Optionally, when making this Attack against a creature _Engaged_ with _Terrain_, the _Terrain_ first loses 1 _Hardness_. If this destroys the _Terrain_, the Target does not benefit from any effects it was granting. If you Attack the Obstacle directly it always loses 1 additional _Hardness_ and you treat all _Stun_ inflicted as _Damage_."
+    "effect": "Optionally, when making this Attack against a creature _Engaged_ with _Terrain_, the _Terrain_ first loses 1 _Durability_. If this destroys the _Terrain_, the Target does not benefit from any effects it was granting. If you Attack the Obstacle directly it always loses 1 additional _Durability_ and you treat all _Stun_ inflicted as _Damage_."
   },
   {
     "name": "Skill Check",
@@ -718,10 +714,6 @@
   {
     "name": "Slash",
     "effect": "Damages that rips, slashes, or tears, commonly represented by claws and blades. If a character is _Downed_ by Slash Damage they gain a _Flesh Wound_."
-  },
-  {
-    "name": "Slow Turn",
-    "effect": "A Slow _Turn_ happens after all other _Turn_ in a _Phase_. If there are multiple Slow Turns, resolve them in popcorn Initiative as normal."
   },
   {
     "name": "Small",
@@ -862,5 +854,17 @@
   {
     "name": "[R]",
     "see": "Reactive"
+  },
+  {
+    "name": "Charge",
+    "effect": "A movement pattern. When Charging, attempt to _Engage_ the nearest enemy/specified enemy, but you may spend additional _Move_ or take a longer route to avoid hazards. If it is a Reckless Charge, instead move towards the nearest/specified enemy by the most direct route."
+  },
+  {
+    "name": "Reckless Charge",
+    "see": "Charge"
+  },
+  {
+    "name": "Retreat",
+    "effect": "A movement pattern. When Retreating, you may move out of any impending danger, such as a _Forecast_ effect or attempt to become _Engaged_ with nobody. Retreating movement may never make you _Engaged_ with a hostile creature."
   }
 ]

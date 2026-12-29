@@ -1,14 +1,5 @@
 [
   {
-    "name": "Sketchbook",
-    "category": "Trinket",
-    "desc": "A small, many-page book for sketching in, coupled with a simple charcoal pencil.",
-    "load": 1,
-    "hands": 1,
-    "durability": 1,
-    "rarity": "Uncommon"
-  },
-  {
     "name": "Quiver",
     "category": "Accessory",
     "desc": "A quiver, capable of holding plenty of arrows for combat.",
@@ -22,6 +13,10 @@
     "name": "Books",
     "category": "Tool",
     "desc": "A collection of assorted books that, while not useful to most, scholars can use as reference material.",
+    "parts": [
+      { "name": "Binding", "material_options": ["Hide", "Wood"] },
+      { "name": "Pages", "material_options": ["Paper"] }
+    ],
     "load": 1,
     "hands": 1,
     "durability": 1,
@@ -32,6 +27,10 @@
     "category": "Potion",
     "desc": "A potion of concentrated earthcraft, filling you to the brim with spiritual power.",
     "load": 1,
+    "parts": [
+      { "name": "Flask", "material_options": ["Glass"] },
+      { "name": "Contents", "material_options": ["Potion"] }
+    ],
     "hands": 1,
     "durability": 1,
     "rarity": "Common",
@@ -53,6 +52,10 @@
     "category": "Trinket",
     "load": 2,
     "durability": 1,
+    "parts": [
+      { "name": "Flask", "material_options": ["Leather"] },
+      { "name": "Contents", "material_options": ["Water"] }
+    ],
     "desc": "A water-tight pouch containing a large amount of water with an easy-open lid for convenience.",
     "effect": "This may also be treated as _Supplies_ for the purpose of water; if it is, it may not be used until refilled with water. It also contains a _Minor_ _Source_ (_Water_) when filled."
   },
@@ -63,6 +66,10 @@
     "load": 1,
     "hands": 1,
     "durability": 1,
+    "parts": [
+      { "name": "Flask", "material_options": ["Glass"] },
+      { "name": "Contents", "material_options": ["Potion"] }
+    ],
     "rarity": "Common",
     "keywords": ["Quickdraw", "Consumable", "Fragile", "Medicine"],
     "effect": "If used as _Medicine_, the target may mark an additional segment on their _Wound_ clock.",
@@ -84,7 +91,8 @@
     "hands": 1,
     "durability": 1,
     "rarity": "Common",
-    "keywords": ["Metal", "Quickdraw", "Consumable"],
+    "parts": [{ "name": "Spikes", "material_options": ["Metal"] }],
+    "keywords": ["Quickdraw", "Consumable"],
     "effect": "This item contains _Plenty_ of _Tiny_ _Metal_ objects.",
     "abilities": [
       {
@@ -104,6 +112,10 @@
     "desc": "A flask of highly flammable oil that can be used to start a fire almost anywhere.",
     "load": 1,
     "hands": 1,
+    "parts": [
+      { "name": "Flask", "material_options": ["Glass"] },
+      { "name": "Contents", "material_options": ["Oil"] }
+    ],
     "durability": 1,
     "rarity": "Uncommon",
     "keywords": ["Quickdraw", "Consumable"],
@@ -114,8 +126,9 @@
         "type": "Maneuver",
         "cost": "1 _Momentum_",
         "range": "1",
-        "effect": "Create _Oil_ _Terrain_ somewhere within Range.",
-        "special": "You may attempt to throw this at a specific creature; if you do, Range is instead 0, but the Target must _Negate_ (4). If they fail, they gain _Weakness_ (_Fire_) and, the next time they take _Fire_ Damage, they automatically gain _Alight_. If they succeed, instead place _Oil_ in their _Arena_ as normal. Flame Spirits are immune to this effect, and instead gain 5 _Stamina_ or _Guard_ in any combination."
+        "taget": "An _Engagement_",
+        "effect": "Add _Oil_ to a Target within Range.",
+        "special": "You may attempt to throw this at a specific creature; if you do, Range is instead 0, but the Target must _Negate_ (4). If they fail, they gain _Weakness_ (_Fire_) until they take _Fire_ Damage and, the next time they take _Fire_ Damage, they automatically gain _Alight_. If they succeed, instead place _Oil_ in their _Arena_ as normal. Flame Spirits are immune to this effect, and instead gain 5 _Stamina_ or _Guard_ in any combination."
       }
     ]
   },
@@ -123,6 +136,7 @@
     "name": "Seed Bomb",
     "category": "Grenade",
     "desc": "A collection of seeds wrapped around a core of powerful wood spiritual energy, allowing one to immediately cover an area in verdant green.",
+    "parts": [{ "name": "Grenade", "material_options": ["Wood"] }],
     "load": 1,
     "hands": 1,
     "durability": 1,
@@ -146,6 +160,7 @@
     "category": "Grenade",
     "desc": "A fragile crystal that, when shattered, emits a vicious blast of light and sound.",
     "effect": "This stone, when hit with sufficient force, detonates in a concussive blast of light and sound that can destroy objects or act as a signal.",
+    "parts": [{ "name": "Grenade", "material_options": ["Crystal"] }],
     "load": 1,
     "hands": 1,
     "durability": 1,
@@ -157,16 +172,17 @@
         "category": "Light",
         "damage_type": "Crush",
         "type": "Attack",
-        "cost": "1 _Momentum_",
+        "cost": "2 _Momentum_",
         "range": "1",
         "effect": "All creatures in an _Engagement_ within Range are automatically _Hit_.",
         "chart": {
           "damage": [0, 1, 2, 4],
           "stun": [0, 3, 4, 6],
-          "status": ["None", "None", "_Impaired_ [2], _Exposed_ [2]", "_Impaired_ [3], _Exposed_ [3]"]
+          "status": ["None", "None", "_Impaired_ [2], _Exposed_ [2], _Dazed_ [2]", "_Impaired_ [3], _Exposed_ [3], _Dazed_ [3]"]
         },
         "analysis_notes": {
-          "fudge": 2,
+          "fudge": 6,
+          "expected_targets": 2,
           "analysis_notes": "Grenade"
         }
       }
@@ -180,6 +196,7 @@
     "load": 1,
     "hands": 1,
     "durability": 1,
+    "parts": [{ "name": "Grenade", "material_options": ["Crystal"] }],
     "rarity": "Common",
     "keywords": ["Quickdraw", "Consumable"],
     "abilities": [
@@ -188,16 +205,17 @@
         "category": "Light",
         "damage_type": "Fire",
         "type": "Attack",
-        "cost": "1 _Momentum_",
+        "cost": "2 _Momentum_",
         "range": "1",
         "effect": "All creatures in an _Engagement_ within Range are automatically _Hit_. _Ignite_ the _Engagement_.",
         "chart": {
-          "damage": [0, 3, 4, 6],
-          "status": ["None", "None", "_Alight_ [4]", "_Alight_ [6]"]
+          "damage": [0, 1, 4, 6],
+          "status": ["None", "_Alight_ [2]", "_Alight_ [4]", "_Alight_ [5]"]
         },
         "analysis_notes": {
-          "fudge": 2,
-          "analysis_notes": "Grenade"
+          "fudge": 5,
+          "expected_targets": 2,
+          "analysis_notes": "Grenade, minus a bit because Ignite"
         }
       }
     ]
@@ -208,6 +226,7 @@
     "load": 2,
     "durability": 1,
     "effect": "A large pot, series of ladles, and other assorted cooking odds and ends are enough to cook a wide variety of field meals.",
+    "parts": [{ "name": "Tools", "material_options": ["Metal"] }],
     "desc": "Portable cooking tools that can make anything just a little more palatable."
   },
   {
@@ -215,6 +234,7 @@
     "category": "Tool",
     "load": 2,
     "durability": 1,
+    "parts": [{ "name": "Tools", "material_options": ["Metal"] }],
     "effect": "A set of simple metal-working tools that can be used to repair Metal equipment while traveling, or handle simple forging if you have access to a forge. It includes a hammer, tongs, and various files.",
     "desc": "Portable smithing supplies that are excellent for field repairs of equipment."
   },
@@ -223,7 +243,8 @@
     "category": "Tool",
     "load": 1,
     "durability": 1,
-    "effect": "A set of needles, thread, and assorted scrap that can be used to repair appropriate equipment while traveling. This is typically useful for cloth and leather garments.",
+    "parts": [{ "name": "Tools", "material_options": ["Metal"] }],
+    "effect": "A set of needles, thread, and assorted scrap that can be used to repair appropriate equipment while traveling. This is typically useful for cloth and hide garments.",
     "desc": "Sewing supplies that are excellent for field repairs of equipment."
   },
   {
@@ -232,6 +253,7 @@
     "load": 2,
     "durability": 1,
     "effect": "A set of picks, small tools, and other equipment useful for working with fine machinery commonly found in the Underworld.",
+    "parts": [{ "name": "Tools", "material_options": ["Metal"] }],
     "desc": "Tools used for dealing with the mechanical bits of the Underworld."
   },
   {
@@ -239,6 +261,7 @@
     "category": "Tool",
     "load": 2,
     "durability": 1,
+    "parts": [{ "name": "Tools", "material_options": ["Stone"] }],
     "effect": "A set of simple herbalism tools that can be used to prepare herbs. It includes a mortar and pestle, a few basic alchemical reagents, and tools for harvesting and preserving herbs.",
     "desc": "Portable herbalism tools that can be used to create basic remedies and tonics."
   },
@@ -247,6 +270,7 @@
     "category": "Camp Item",
     "desc": "A basic fishing rod useful for rummaging food while traveling.",
     "load": 2,
+    "parts": [{ "name": "Tools", "material_options": ["Wood"] }],
     "durability": 1,
     "abilities": [
       {
@@ -262,10 +286,11 @@
     "category": "Charm",
     "rarity": "Rare",
     "desc": "A large ruby that contains a flickering flame, providing a powerful source of power to a spirit.",
+    "parts": [{ "name": "Gem", "material_options": ["Crystal"] }],
     "keywords": ["Quickdraw", "Consumable"],
     "load": 2,
     "durability": 1,
-    "effect": "When you would _Manifest_ your spirit at _Respite_, you may destroy this item. If you do, they have _Advantage_ on all rolls and gain an additional 2 _Momentum_ every _Round_ until they are _Downed_."
+    "effect": "At _Refresh_, you may destroy this item. If you do, your Spirit has _Advantage_ on all rolls and gains an additional 2 _Momentum_ every _Round_ until they are _Downed_."
   },
   {
     "name": "Smokestick",
@@ -273,6 +298,7 @@
     "rarity": "Common",
     "desc": "A stout stick that, when struck, continues to produce smoke for an extended period of time.",
     "keywords": ["Quickdraw", "Consumable"],
+    "parts": [{ "name": "Stick", "material_options": ["Wood"] }],
     "load": 1,
     "durability": 1,
     "effect": "This may be used to create a smokescreen that lasts approximately half an hour, obscuring vision within a short distance.",
@@ -291,6 +317,7 @@
     "name": "Grappling Hook",
     "category": "Tool",
     "desc": "A metal hook that, when properly secured and with the help of a rope, can be used to climb sheer surfaces.",
+    "parts": [{ "name": "Hook", "material_options": ["Metal"] }],
     "load": 1,
     "durability": 1,
     "effect": "This may be used to assist in climbing surfaces when coupled with a rope."
@@ -299,6 +326,7 @@
     "name": "Relaxation Item",
     "category": "Camp Item",
     "desc": "An item useful for relaxation, such as a pipe, tea set, puzzle, or journal.",
+    "parts": [{ "name": "Item", "material_options": ["Any"] }],
     "load": 1,
     "durability": 1,
     "effect": "Describe what this item is; it may be useful in certain situations.",
@@ -316,6 +344,7 @@
     "category": "Camp Item",
     "desc": "A deck of cards, portable chess set, or some other item that can be used to unwind.",
     "load": 1,
+    "parts": [{ "name": "Game", "material_options": ["Paper", "Wood", "Hide"] }],
     "durability": 1,
     "abilities": [
       {
@@ -396,6 +425,10 @@
     "keywords": ["Quickdraw", "Consumable", "Fragile"],
     "load": 1,
     "durability": 1,
+    "parts": [
+      { "name": "Flask", "material_options": ["Glass"] },
+      { "name": "Contents", "material_options": ["Potion"] }
+    ],
     "hands": 1,
     "effect": "This may be used as if it was _Medicine_ for a non-Spirit character suffering from an _Envenomed_ _Wound_; if it is, the target may mark an additional two segments on the Wound.",
     "abilities": [
@@ -425,12 +458,13 @@
     "effect": "Any _Supplies_ used to create light with this have a greatly increased effect and duration."
   },
   {
-    "name": "Bronze Spikes",
+    "name": "Metal Spikes",
     "category": "Trinket",
     "load": 1,
     "durability": 1,
     "keywords": ["_Stack_ (4)"],
-    "desc": "Long Bronze spikes that have a wide variety of uses, such as pitons or as a projectile for those with lodecraft."
+    "parts": [{ "name": "Spike", "material_options": ["Metal"] }],
+    "desc": "Long spikes that have a wide variety of uses, such as pitons or as a projectile for those with lodecraft."
   },
   {
     "name": "Spices",
@@ -458,6 +492,10 @@
     "load": 1,
     "hands": 1,
     "durability": 1,
+    "parts": [
+      { "name": "Flask", "material_options": ["Glass"] },
+      { "name": "Contents", "material_options": ["Poison"] }
+    ],
     "rarity": "Common",
     "keywords": ["Quickdraw", "Consumable", "Fragile"],
     "abilities": [
@@ -466,7 +504,7 @@
         "category": "Utility",
         "type": "Maneuver",
         "cost": "1 _Momentum_",
-        "effect": "Create an [_Opening_] and apply this Poison to a _Wielded_ or _Worn_ Item. The next time you make a creature lose _Stamina_ with a [_Stab_] or [_Slash_] Effect using said Item, they immediately take 4 _Stun_ and must _Negate_ [5] if they're an animal, human, or other natural creature. This is a [_Poison_] effect. If they fail, they gain <u>Drowsy</u>. <u>Drowsy</u> creatures act one _Phase_ later than they normally would and, at Respite, lose 4 _Guard_ and gain 1 less _Posture_ and _Speed_. If they end the combat with this Poison still afflicted, they gain _Fatigue_."
+        "effect": "Create an [_Opening_] and apply this Poison to a _Wielded_ or _Worn_ Item. The next time you make a creature lose _Stamina_ with a [_Stab_] or [_Slash_] Effect using said Item, they immediately take 4 _Stun_ and must _Negate_ [5] if they're a _Blooded_ creature. This is a [_Poison_] effect. If they fail, they gain <u>Drowsy</u>. <u>Drowsy</u> creatures act one _Phase_ later than they normally would and, at Refresh, lose 4 _Guard_ and gain 1 less _Speed_. At the end of combat they gain _Fatigue_."
       }
     ]
   },
@@ -474,6 +512,10 @@
     "name": "Sleeping Draught",
     "category": "Potion",
     "desc": "A potion that allows you to sleep deeply, even in the middle of a storm.",
+    "parts": [
+      { "name": "Flask", "material_options": ["Glass"] },
+      { "name": "Contents", "material_options": ["Potion"] }
+    ],
     "load": 1,
     "hands": 1,
     "durability": 1,
@@ -506,6 +548,10 @@
     "rarity": "Rare",
     "durability": 1,
     "desc": "This potion is full of coiling, twisting vines that search eagerly for a place to grow.",
+    "parts": [
+      { "name": "Flask", "material_options": ["Glass"] },
+      { "name": "Contents", "material_options": ["Potion"] }
+    ],
     "abilities": [
       {
         "name": "Drink",
@@ -513,7 +559,7 @@
         "type": "Maneuver",
         "cost": "None",
         "prereqs": "Must be a natural creature of a _Wood Spirit_.",
-        "effect": "Create an [_Opening_], lose 4 _Guard_, and gain 2 _Momentum_. Two vines immediately sprout from your back, each of which counts as an additional hand. Any _Melee_ effect used with these vines is instead Range 0 [_Reach_]. Additionally, at Respite gain 2 _Momentum_ and 1 _Posture_. This persists for the remainder of the encounter; at the end of the scene the vines wither away, but must be removed; gain _Stress_ from the pain of having them extracted."
+        "effect": "Create an [_Opening_], lose 4 _Guard_, and gain 2 _Momentum_. Two vines immediately sprout from your back, each of which counts as an additional hand. Any _Melee_ effect used with these vines is instead Range 0 [_Reach_]. Additionally, at Refresh gain 3 _Momentum_. This persists for the remainder of the encounter; at the end of the scene the vines wither away, but must be removed; gain _Stress_ from the pain of having them extracted."
       }
     ]
   },

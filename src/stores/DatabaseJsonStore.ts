@@ -1,6 +1,7 @@
 import WeaponsJson from '@/database/items/weapons.json'
 import ArmorsJson from '@/database/items/armor.json'
 import EquipmentJson from '@/database/items/equipment.json'
+import MaterialsJson from '@/database/items/materials.json'
 import StancesJson from '@/database/stances.json'
 import EventsJson from '@/database/events.json'
 import TraitsJson from '@/database/traits.json'
@@ -17,7 +18,7 @@ import TerrainJson from '@/database/terrain.json'
 import NPCs from '@/database/npcs/npcs.json'
 
 import { Module, VuexModule, Action, Mutation } from 'vuex-module-decorators'
-import { AbilityPackage, Armor, Base, Equipment, Event, GlossaryItem, Npc, Stance, Status, Terrain, Trait, Weapon, Ability } from '@/class'
+import { AbilityPackage, Base, Equipment, Event, GlossaryItem, Npc, Material, Stance, Status, Terrain, Trait, Ability } from '@/class'
 import { Dictionary } from 'vue-router/types/router'
 
 let spiritTypes: string[] = ['Earth', 'Flame', 'Metal', 'Water', 'Wind', 'Wood']
@@ -30,12 +31,15 @@ const kPlayerAbilities = [
   'Gain Advantage',
   'Adrenaline Rush',
   'Effort',
+  'Breather',
   'Manipulate',
   'Encourage',
   'Spiritbound',
   'Drop',
   'Equip',
   'Flurry',
+  'Deflect',
+  'Evade',
   'Staggering Impact',
   'Perfect Parry',
   'Perfect Dodge',
@@ -70,7 +74,7 @@ const kPlayerAbilities = [
 
 const kSpiritAbilities = ['Return', 'Perfect Parry', 'Perfect Dodge', 'Gain Advantage', 'Drop', 'Equip', 'Flank', 'Delay']
 
-const kBasicAbilities = ['Brawl', 'Improvised Attack', 'Deflect', 'Disengage', 'Opportunity Attack', 'Mighty Blow', 'Evade', 'Interact']
+const kBasicAbilities = ['Brawl', 'Improvised Attack', 'Disengage', 'Opportunity Attack', 'Mighty Blow', 'Interact']
 
 @Module({
   name: 'databaseJson',
@@ -85,10 +89,11 @@ export class DatabaseJsonStore extends VuexModule {
   private LoadDatabase(): void {
     this.GlossaryItems = Glossary.map((x) => GlossaryItem.Deserialize(<IGlossaryData>(<unknown>x)))
     this.Abilities = AbilitiesJson.map((x) => Ability.Deserialize(<IAbilityData>(<unknown>x)))
-    this.Armors = ArmorsJson.map((x) => Armor.Deserialize(<IArmorData>(<unknown>x)))
-    this.Weapons = WeaponsJson.map((x) => Weapon.Deserialize(<IWeaponData>(<unknown>x)))
+    this.Armors = ArmorsJson.map((x) => Equipment.Deserialize(<IEquipmentBaseData>(<unknown>x)))
+    this.Weapons = WeaponsJson.map((x) => Equipment.Deserialize(<IEquipmentBaseData>(<unknown>x)))
     this.AbilityPackages = AbilityPackageJson.map((x) => AbilityPackage.Deserialize(<IAbilityPackageData>(<unknown>x)))
-    this.Equipments = EquipmentJson.map((x) => Equipment.Deserialize(<IEquipmentData>(<unknown>x)))
+    this.Materials = MaterialsJson.map((x) => Material.Deserialize(<IMaterialData>(<unknown>x)))
+    this.Equipments = EquipmentJson.map((x) => Equipment.Deserialize(<IEquipmentBaseData>(<unknown>x)))
     this.Traits = TraitsJson.map((x) => Trait.Deserialize(<ITraitData>(<unknown>x)))
     this.Stances = StancesJson.map((x) => Stance.Deserialize(<IStanceData>(<unknown>x)))
     this.Terrains = TerrainJson.map((x) => Terrain.Deserialize(<ITerrainData>(<unknown>x)))
@@ -113,11 +118,12 @@ export class DatabaseJsonStore extends VuexModule {
 
   private Everything = []
   private GlossaryItems: GlossaryItem[] = []
-  private Armors: Armor[] = []
-  private Weapons: Weapon[] = []
+  private Armors: Equipment[] = []
+  private Weapons: Equipment[] = []
   private Stances: Stance[] = []
   private AbilityPackages: AbilityPackage[] = []
   private Equipments: Equipment[] = []
+  private Materials: Material[] = []
   private Traits: Trait[] = []
   private Abilities: Ability[] = []
   private Recipes: Ability[] = []
@@ -382,6 +388,33 @@ export class DatabaseJsonStore extends VuexModule {
     }
   }
 
+  get getAnyEquipment(): any {
+    return (item: string) => {
+      if (this.isWeapon(item)) {
+        return this.getWeapon(item)
+      }
+      if (this.isArmor(item)) {
+        return this.getArmor(item)
+      }
+      if (this.isEquipment(item)) {
+        return this.getEquipment(item)
+      }
+      return null
+    }
+  }
+
+  // ==========================================================
+  // MATERIALS GETTERS
+  // ==========================================================
+
+  get getMaterial(): any {
+    return (inword: string) => {
+      var mat = this.Materials.find((x) => x.Name.trim() == inword.trim())
+      if (mat == undefined) return new Material()
+      return mat
+    }
+  }
+
   // ==========================================================
   // ARMOR GETTERS
   // ==========================================================
@@ -405,9 +438,7 @@ export class DatabaseJsonStore extends VuexModule {
 
   get getArmor(): any {
     return (inword: string) => {
-      var armor = this.Armors.find((x) => x.Name.trim() == inword.trim())
-      if (armor == undefined) return new Armor(inword)
-      return armor
+      return this.Armors.find((x) => x.Name.trim() == inword.trim())
     }
   }
 
@@ -463,11 +494,7 @@ export class DatabaseJsonStore extends VuexModule {
 
   get getWeapon(): any {
     return (inword: string) => {
-      var weapon = this.Weapons.find((x) => x.Name.trim() === inword.trim())
-      if (weapon == undefined) {
-        return new Weapon(name)
-      }
-      return weapon
+      return this.Weapons.find((x) => x.Name.trim() === inword.trim())
     }
   }
 

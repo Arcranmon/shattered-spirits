@@ -49,7 +49,7 @@ class Terrain extends Base {
   get HasDestroy() {
     return this.destroy_ != ''
   }
-  get HasHardness() {
+  get HasDurability() {
     return this.hardness_ != 0
   }
   get HasEnter() {
@@ -125,13 +125,13 @@ class Terrain extends Base {
   public get EorHeader() {
     return '**End of Round:** ' + this.eor_
   }
-  public get HardnessHeader() {
-    return '**Hardness:** ' + this.hardness_ + '; **Threshold:** ' + this.threshold_
+  public get DurabilityHeader() {
+    return '**Durability:** ' + this.hardness_ + '; **Hardness:** ' + this.threshold_
   }
   public get Destroy() {
     return this.destroy_
   }
-  public get Hardness() {
+  public get Durability() {
     return this.hardness_ + '/' + this.threshold_
   }
   public get Header() {

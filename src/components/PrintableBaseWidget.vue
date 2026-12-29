@@ -138,11 +138,11 @@
               :decorate="false" />
           </v-col>
           <v-col
-            v-if="ability.HasHardness"
+            v-if="ability.HasDurability"
             style="text-align: center"
             :style="{ 'border-color': ability.Color }">
-            <div class="box-header">Hardness</div>
-            <display-tooltip-text :string="ability.Hardness" />
+            <div class="box-header">Durability</div>
+            <display-tooltip-text :string="ability.Durability" />
           </v-col>
           <v-col
             v-if="ability.HasKeywords"

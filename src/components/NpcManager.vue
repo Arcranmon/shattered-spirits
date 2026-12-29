@@ -13,7 +13,7 @@
           <v-btn
             fill-height
             class="button--template"
-            @click=";(selectedNpc = npc), (selectedIndex = index)">
+            @click=";((selectedNpc = npc), (selectedIndex = index))">
             <span style="margin: 2px"> {{ npc.Name }} - {{ npc.Tag }} </span>
           </v-btn>
         </div>
@@ -21,10 +21,10 @@
       <v-col cols="10">
         <v-row class="topbar">
           <v-btn
-            @click="applyRespiteToAll"
+            @click="applyRefreshToAll"
             class="button--template button--topbar"
             style="width: 25%">
-            <span class="btn-content">Apply Respite to All</span>
+            <span class="btn-content">Apply Refresh to All</span>
           </v-btn>
           <v-btn
             @click="resetAllToDefault"
@@ -59,7 +59,7 @@
                 </v-select>
                 <v-btn
                   color="button--template"
-                  @click="addNpc(), (addNpcDialog = false)">
+                  @click="(addNpc(), (addNpcDialog = false))">
                   <span style="margin: 2px">Add NPC</span>
                 </v-btn>
               </v-card-text>
@@ -125,10 +125,10 @@ export default Vue.extend({
       store.SaveNpcs()
     },
 
-    applyRespiteToAll() {
+    applyRefreshToAll() {
       const store = getModule(NpcManagementStore, this.$store)
       for (var npc of this.npcs) {
-        npc.ApplyRespite()
+        npc.ApplyRefresh()
       }
       store.SaveNpcs()
     },

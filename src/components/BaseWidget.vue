@@ -43,8 +43,8 @@
       <div v-if="ability.HasHeadline">
         <display-tooltip-text :string="ability.Headline" />
       </div>
-      <div v-if="ability.HasBlock || ability.HasGuard">
-        <display-tooltip-text :string="ability.ArmorSummary" />
+      <div v-if="ability.HasParts">
+        <display-tooltip-text :string="ability.PartsHeader" />
       </div>
       <div
         v-if="isStance"
@@ -175,8 +175,8 @@
       <div v-if="ability.HasSource">
         <display-tooltip-text :string="ability.SourceHeader" />
       </div>
-      <div v-if="ability.HasHardness">
-        <display-tooltip-text :string="ability.HardnessHeader" />
+      <div v-if="ability.HasDurability">
+        <display-tooltip-text :string="ability.DurabilityHeader" />
       </div>
       <div v-if="ability.HasEffect">
         <display-tooltip-text :string="ability.EffectHeader" />
@@ -186,6 +186,9 @@
       </div>
       <div v-if="ability.HasEnter">
         <display-tooltip-text :string="ability.EnterHeader" />
+      </div>
+      <div v-if="ability.HasReprieve">
+        <display-tooltip-text :string="ability.ReprieveHeader" />
       </div>
       <div v-if="ability.HasCollide">
         <display-tooltip-text :string="ability.CollideHeader" />

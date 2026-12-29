@@ -1,17 +1,16 @@
 ## To-Do
 
-- Add Recipes as a thing
-  - Give some recipes as baseline for Careers, others for abilities
-- Edit camping rules
-  - Make managing your camp's Comfort, Security, and Concealment
-  - Comfort aids in quality of rest
-  - Security makes the camp easier to defend and makes it possible to notice threats early
-  - Concealment may preclude the need for threats
-- Tweak the 'Scout' action
-  - GM looks through the current chunk of the deck and flips the first Encounter right-side-up
+- In the 'Character Options' menu add a blurb outlining what these define on a character and what you get a character creation/through advancement
+- Potential keywords:
+  - Convert a Stress to Fatigue or add a Stress
+  - Convert a Stun to Damage or add a Stun
+  - 'Negate for X less' needs a simpler name (not resist) Ward maybe?
 
 ### Long-Term Refactors
 
+- Need to add some sort of 'CR' system
+  - Give NPCs a defensive and offensive score
+  - Defensive is minimum for fight, offensive is difficulty slider?
 - Refine Health and Health system based on how long combats should last.
   - Once the rest of the system is in a good place, consider adding Day, Night, and Beast Spirit Arts.
   - Add an additional 'bending' Discipline to each Element:

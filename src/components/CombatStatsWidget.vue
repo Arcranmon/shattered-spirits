@@ -170,8 +170,8 @@
           class="d-flex justify-center align-center">
           <v-btn
             inline
-            @click="(creature.ApplyRespite(), $emit('changed'))"
-            >Apply Respite</v-btn
+            @click="(creature.ApplyRefresh(), $emit('changed'))"
+            >Apply Refresh</v-btn
           >
         </v-col>
         <v-col class="d-flex justify-center align-center">

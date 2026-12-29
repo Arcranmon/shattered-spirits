@@ -9,6 +9,7 @@ class Stance extends AbilityPackage {
   private phase_: number
   private speed_: number
   private attack_limit_: number
+  private reprieve_: string
 
   public constructor(name) {
     super(name)
@@ -27,6 +28,12 @@ class Stance extends AbilityPackage {
   }
   public get HasHeadline() {
     return false
+  }
+  public get HasReprieve() {
+    return this.reprieve_.length > 0
+  }
+  public get ReprieveHeader() {
+    return '**Reprieve:** ' + this.reprieve_
   }
 
   public get Summary() {
@@ -91,6 +98,7 @@ class Stance extends AbilityPackage {
     this.speed_ = data.speed || 0
     this.stun_ = data.block || 0
     this.attack_limit_ = data.attack_limit || 0
+    this.reprieve_ = data.reprieve || ''
   }
 }
 export default Stance

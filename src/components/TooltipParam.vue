@@ -44,7 +44,6 @@
 import Vue from 'vue'
 import { store } from '@/store'
 import BaseWidget from './BaseWidget.vue'
-import WeaponWidget from './cards/WeaponWidget.vue'
 import AbilityWidget from './AbilityWidget.vue'
 import ShowAppropriateCard from './ShowAppropriateCard.vue'
 export default Vue.extend({
@@ -52,7 +51,6 @@ export default Vue.extend({
   components: {
     ShowAppropriateCard,
     BaseWidget,
-    WeaponWidget,
     AbilityWidget,
   },
   props: {

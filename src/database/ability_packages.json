@@ -10,14 +10,13 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "When looking into flames you can get vague flickers of the future. The clarity is affected by how far you attempt to look as well as the size of the flame. While nothing you see is ever certain, you are adept enough to gain faint glimmers of the future.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges."
+        "effect": "When looking into flames you can get vague flickers of the future. The clarity is affected by how far you attempt to look as well as the size of the flame. While nothing you see is ever certain, you are adept enough to gain faint glimmers of the future."
       },
       {
         "name": "Flame Reading",
         "category": "Camp",
-        "type": "Power",
-        "keywords": ["Camp Action"],
-        "effect": "As a _Camp Action_ when you have a campfire you may attempt to peer into what is to come on your next day of travel. Roll a die; on a 4+, the GM places a random _Discovery_, _Menace_, or _Event_ (your choice) in the deck face-up, which treats the card as already revealed when drawn. Along with this, you get a hazy vision of what is to come, the full details of which make sense when confronted with the situation. If you fail the roll, you may spend 1 _Craft_ to instead succeed."
+        "type": "Action",
+        "effect": "When you have a campfire or similar flame you may attempt to peer into what is to come on your next day of travel. Roll a die; on a 4+, randomly chooses between Discovery and Menace. If they choose _Discovery_, they add a face-up card to the travel _Deck_ that corresponds with a Discovery. If they choose Menace, they instead make a random _Encounter_ in the _Travel Deck_ face up. Along with this, you get a hazy vision of what is to come, the full details of which make sense when confronted with the situation. If you fail the roll, you may spend 1 _Craft_ to instead succeed."
       },
       {
         "name": "Burning Augury",
@@ -30,8 +29,8 @@
         "name": "Flickering Futures",
         "category": "Utility",
         "type": "Passive",
-        "keywords": ["Spirit", "Respite"],
-        "effect": "If you are in an _Arena_ with any _Flamesource_ at _Respite_, choose one enemy; the GM will tell you what _Stance_ they are choosing and the specifics of how it works.",
+        "keywords": ["Spirit", "Refresh"],
+        "effect": "If you are in an _Arena_ with any _Flamesource_ at _Refresh_, choose one enemy; the GM will tell you what _Stance_ they are choosing and the specifics of how it works.",
         "imbues": [
           {
             "name": "Visions of Flames Past",
@@ -58,7 +57,7 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You can control flames within a short radius. You may effortlessly quash anything smaller than a bonfire, and can instantly create a campfire-sized flames. With focus you can move flames or cause them to grow in size, and you can sustain a torch-sized flame without fuel and with with minimal effort.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You can control flames within a short radius. You may effortlessly quash anything smaller than a bonfire, and can instantly create a campfire-sized flames. With focus you can move flames or cause them to grow in size, and you can sustain a torch-sized flame without fuel and with with minimal effort."
       },
       {
         "name": "Spreading Flames",
@@ -91,7 +90,7 @@
         "chart": {
           "damage": [0, 0, 1, 2],
           "roll": ["2-4", "5-6", "7-10", "11-12"],
-          "status": ["None", "_Alight_ [3]", "_Alight_ [4]", "_Alight_ [5]"]
+          "status": ["None", "_Alight_ [2]", "_Alight_ [3]", "_Alight_ [4]"]
         },
         "enhancements": {
           "enhances": [
@@ -105,6 +104,98 @@
               "cost": "1 _Essence_",
               "reactive": true,
               "effect": "Add _Alight_ [3]. You may repeat this _Enhancement_."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Novice Furnacecraft",
+    "category": "Flame",
+    "type": "Discipline",
+    "desc": "Rather than controlling flames, you've focused your craft on controlling heat itself, allowing you to concentrate it to a painful temperature.",
+    "abilities": [
+      {
+        "name": "Furnacecraft",
+        "keywords": ["Spirit"],
+        "category": "Skill",
+        "type": "Talent",
+        "effect": "You control heat and are able to consolidate it or disperse it. You can cool things to a room temperature, or heat things to a sweltering temperature by pushing heat into or pulling heat from objects."
+      },
+      {
+        "name": "Heat Metal",
+        "category": "Utility",
+        "type": "Maneuver",
+        "keywords": ["Spirit"],
+        "cost": "1 _Essence_",
+        "range": 1,
+        "target": "A _Metal_ or similarly thermally conductive item, obstacle, or creature.",
+        "effect": "You dangerously heat the Target, resolving it based on the Target. Sear Damage is 2 _Fire_ _Damage_, or _Stun_ if the Target is _Resistant_:\n* If an item, while this persists, any creature _Wielding_ it takes Sear Damage at the end of the _Round_.\n* If a creature, the Target takes Sear Damage at the end of the _Round_.\n* If an _Obstacle_, decrease its _Hardness_ by 2. Creatures that _Collide_ with it take Sear Damage.\n\nYou may pay 1 _Essence_ at _Refresh_ to continue this effect."
+      },
+      {
+        "name": "Thaw",
+        "category": "Utility",
+        "type": "Maneuver",
+        "keywords": ["Spirit"],
+        "cost": "1 _Essence_",
+        "range": 1,
+        "target": "An _Ice_ or similarly meltable item, obstacle, or creature.",
+        "effect": "You heat the Target in an attempt to melt it, resolving it based on the Target. If the Target is _Resistant_ they _Negate_ at half cost:\n* If an item, _Sunder_ it.\n* If a creature, inflict _Exposed_ [4]. While _Exposed_ in this way, add _Piercing_ to all attacks\n* If an _Obstacle_, _Sunder_ it."
+      },
+      {
+        "name": "Overheat",
+        "category": "Spirit",
+        "type": "Attack",
+        "damage_type": "Flame",
+        "cost": "2 _Essence_",
+        "target": "Single-Target",
+        "keywords": ["Unblockable"],
+        "range": "0",
+        "effect": "_Hit_ a Target in Range. If the Target is _Ice_ or another material that easily melts, convert half the _Stun_ to _Damage_. This Attack never _Ignite_s.",
+        "chart": {
+          "stun": [0, 1, 2, 4],
+          "status": ["None", "None", "_Dazed_ [3]", "_Dazed_ [5]"]
+        },
+        "analysis_notes": { "bonus_damage": [0, -2, -2, -2], "notes": "Unblockable shouldn't really be costed here, this offsets" },
+        "enhancements": {
+          "enhances": [
+            { "name": "Sapping Heat", "cost": "1 _Essence_", "effect": "Add _Staggered_ [4]." },
+            { "name": "Heat Wave", "cost": "1 _Essence_", "effect": "Instead, Target is an _Engagement_." }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Heat Alignment I",
+    "category": "Flame",
+    "type": "Art",
+    "desc": "You've refined the ability to align the heat within an object, allowing you to safely heat tools without harming allies.",
+    "abilities": [
+      {
+        "name": "Heat Alignment",
+        "keywords": ["Spirit"],
+        "category": "Skill",
+        "type": "Talent",
+        "effect": "You can focus heat on a narrow part of objects and even redistribute heat among parts of a single object. When heating or cooling, you can focus the effect in such a way that a wielder is not harmed and highly focus the effect."
+      },
+      {
+        "name": "Heated Edge",
+        "category": "Utility",
+        "type": "Maneuver",
+        "keywords": ["Spirit", "_Upkeep_ 1"],
+        "cost": "1 _Essence_",
+        "prereqs": "Novice Furnacecraft",
+        "range": 1,
+        "target": "A _Metal_ or similarly thermally conductive object.",
+        "effect": "You heat the edge of the object, allowing it to better harm foes. While this persists, when used for an Attack, it deals +_0/1/1/2_ _Damage_ and adds [_Flame_] to the Damage types.",
+        "enhancements": {
+          "enhances": [
+            {
+              "name": "Melting Edge",
+              "cost": "1 _Essence_",
+              "effect": "While this persists, additionally add [_Piercing_] to the Attack. The attacker may pay 1 _Momentum_/_Essence_ (use the same as the original Attack) to add _Shatter_ [4]."
             }
           ]
         }
@@ -173,6 +264,37 @@
             "name": "Focused Senses",
             "cost": "1 _Essence_",
             "effect": "Gain +1 on all _Defense Rolls_ against _Earth_ this _Round_."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stoneguard I",
+    "category": "Earth",
+    "type": "Art",
+    "desc": "You are adept at forming stone into a variety of shapes, easily creating gauntlets and the like.",
+    "prereqs": "Novice Stonecraft",
+    "abilities": [
+      {
+        "name": "Stoneguard",
+        "category": "Skill",
+        "type": "Talent",
+        "effect": "You are able to use nearby earth to create gauntlets or small pieces of armor made of stone, providing you a modicum of protection and manipulating the gauntlets with craft in addition to brute strength."
+      },
+      {
+        "name": "Stone Armor I",
+        "category": "Utility",
+        "type": "Maneuver",
+        "cost": "1 _Craft_",
+        "keywords": ["_Upkeep_ 1"],
+        "reqs": "In an _Earth_ _Arena_ or adjacent to an _Earth_ _Source_.",
+        "effect": "Choose either Stone Gauntlets or _Stone Boots_:\n* **Stone Gauntlets:** While this persists, increase your Load by 2. Gain +1 _Block_, an additional +1 _Block_ when you _Parry_ and, when you make an [_Unarmed_] Attack, you may either deal +1 _Stun_ or convert 1 _Stun_ to _Damage_.\n* **Stone Boots:** While this persists, increase your Load by 2. Gain +2 _Block_ against all _Terrain_ effects and reduce the cost to _Negate_ _Forced Movement_ by 2.",
+        "imbues": [
+          {
+            "name": "Swift Craft",
+            "cost": "2 _Essence_",
+            "effect": "Instead, choose both. [_Upkeep_ 1] is instead [_Upkeep_ 2]."
           }
         ]
       }
@@ -296,14 +418,14 @@
         "name": "Subtle Craft",
         "category": "Skill",
         "type": "Talent",
-        "effect": "When attempting to use your craft subtly, you may craft at twice the normal efficacy without being automatically observed (one quarter while being observed, or one half while unobserved or with a significant distraction), assuming no additional senses from the creature. Additionally, when making an _Abbreviated Skill Challenge_ to attempt subtle craft, roll an additional die."
+        "effect": "When attempting to use your craft subtly, you may craft at twice the normal efficacy without being automatically observed (one quarter while being observed, or one half while unobserved or with a significant distraction), assuming no additional senses from the creature. Additionally, when making an _Abbreviated Skill Challenge_ to attempt subtle craft, roll an additional die.\n&nbsp;\nAt Subtle Craft II, roll an additional die (for a total of +2) and you may reroll once without gaining _Stress_."
       },
       {
         "name": "Subversive Craft",
         "category": "Skill",
         "type": "Boon",
         "frequency": "1/_Challenge_",
-        "effect": "When attempting to use your craft subtly you may spend [ ]/[+] to remove the _Indiscretion_ _Danger_ when related to a creature detecting your craft."
+        "effect": "When attempting to use your craft subtly you may spend [ ]/[+] to remove the _Indiscretion_ _Danger_ when related to a creature detecting your craft.\n&nbsp;\nAt Subtle Craft II, you may additionally remove the _Indiscretion_ _Danger_ once at no cost when related to a creature detecting your craft."
       }
     ]
   },
@@ -314,22 +436,10 @@
     "desc": "You excel at handling your craft discretely, and can better accomplish tasks without notice.",
     "abilities": [
       {
-        "name": "Advanced Subtle Craft",
-        "category": "Skill",
-        "type": "Talent",
-        "effect": "When making an _Abbreviated Skill Challenge_ to attempt subtle craft, roll an additional die (for a total of +2) and you may reroll once without gaining _Stress_."
-      },
-      {
-        "name": "Advanced Subversive Craft",
-        "category": "Skill",
-        "type": "Boon",
-        "effect": "When attempting to use your craft subtly you may remove the _Indiscretion_ _Danger_ once at no cost when related to a creature detecting your craft."
-      },
-      {
         "name": "Silent Craft",
         "category": "Enhanced",
         "type": "Attack",
-        "effect": "You may use the following _Enhancements_ on any _Spirit_ _Attack_ with a Cost of 2 or less, excluding any _Enhancements_ purchased from this Attack.",
+        "effect": "You may use the following _Enhancements_ on any _Spirit_ _Attack_ with a Cost of 2 or less prior to these _Enhancements_.",
         "enhancements": {
           "enhances": [
             {
@@ -416,7 +526,7 @@
         },
         "chart": {
           "roll": ["2-3", "4-6", "7-10", "11-12"],
-          "damage": [1, 3, 5, 7]
+          "damage": [1, 2, 4, 7]
         }
       }
     ]
@@ -431,11 +541,11 @@
         "name": "Martial Artist",
         "category": "Skill",
         "type": "Talent",
-        "effect": "In close combat, you always gain a die in combat skill challenges as if you had the right equipment, even if you are unarmed."
+        "effect": "You are a skilled martial artist, and need no weapons or craft to be a deadly force. In close combat, you always gain a die in combat skill challenges as if you had the right equipment, even if you are unarmed."
       },
       {
         "name": "Flowing Strikes",
-        "keywords": ["Unarmed"],
+        "keywords": ["Unarmed", "Repeatable"],
         "category": "Martial",
         "type": "Attack",
         "material": "Natural",
@@ -450,14 +560,14 @@
               "name": "Chain",
               "reactive": true,
               "cost": "1 _Momentum_",
-              "effect": "The next [_Unarmed_] Attack you make this _Turn_ has _Advantage_."
+              "effect": "The next [_Unarmed_] Attack you make this _Round_ has _Advantage_."
             }
           ]
         },
         "chart": {
           "roll": ["2-3", "4-5", "6-10", "11-12"],
           "damage": [0, 1, 1, 2],
-          "stun": [1, 2, 3, 4]
+          "stun": [1, 1, 3, 3]
         },
         "analysis_notes": { "fudge": -0.25 }
       }
@@ -470,11 +580,10 @@
     "desc": "You fight with a weapon in either hand, weaving an elegant web as you launch unpredictable strikes.",
     "abilities": [
       {
-        "name": "Whirling Dervish",
+        "name": "Ambidextrous",
         "category": "Skill",
-        "type": "Power",
-        "frequency": "1/Scene",
-        "effect": "In narrative combat if you are dual-wielding weapons you may play _Scope_ for free."
+        "type": "Talent",
+        "effect": "Through natural talent or rigorous training you are ambidextrous, and can use each hand equally well. When you have weapons in either hand you are more capable than most and can fight well."
       },
       {
         "name": "Twinned Defense",
@@ -494,7 +603,51 @@
     ]
   },
   {
+    "name": "Dual Wielder II",
+    "category": "Martial",
+    "type": "Art",
+    "desc": "You fight with a weapon in either hand, weaving an elegant web as you launch unpredictable strikes.",
+    "abilities": [
+      {
+        "name": "Whirling Dervish",
+        "category": "Skill",
+        "type": "Power",
+        "frequency": "1/Scene",
+        "prereqs": "In _Narrative Combat_ and dual-wielding weapons.",
+        "effect": "You may play _Scope_ for free."
+      }
+    ]
+  },
+  {
     "name": "Sniper I",
+    "category": "Martial",
+    "type": "Art",
+    "desc": "You specialize in long-range combat, waiting for the opportune moment to make an attack before unleashing it.",
+    "abilities": [
+      {
+        "name": "Skilled Shooter",
+        "category": "Skill",
+        "type": "Talent",
+        "effect": "You are incredibly accurate with ranged attacks, and rarely miss your mark, especially if you have the time to line up a shot."
+      },
+      {
+        "name": "Sniper's Perch",
+        "category": "Offensive",
+        "type": "Passive",
+        "effect": "When you act, if you are not already _Immobilized_ you may choose to become _Immobilized_ for the remainder of the _Round_. If you do, gain a +1 _Bonus_ to the next Single-Target Range 1+ Attack you make before moving in any way, including _Forced Movement_."
+      },
+      {
+        "name": "Held Shot",
+        "category": "Offensive",
+        "type": "Reaction",
+        "cost": "1 _Momentum_",
+        "trigger": "You would make a Single-Target Range 1+ Attack.",
+        "effect": "Do not immediately make the Attack. Add [_Final_] to the Attack, gain _Concentrating_, and choose a Target. Use this Attack as a _Reaction_ at any point after this _Phase_ before the end of the _Round_. It must be used against the selected Target. If you choose to use it as a part of an _Opening_, gain a +1 _Bonus_."
+      }
+    ]
+  },
+  {
+    "name": "Sniper II",
     "category": "Martial",
     "type": "Art",
     "desc": "You specialize in long-range combat, waiting for the opportune moment to make an attack before unleashing it.",
@@ -504,21 +657,8 @@
         "category": "Skill",
         "type": "Power",
         "frequency": "1/Scene",
-        "effect": "In narrative combat if you don't have an enemy near you and have a ranged attack, you may play _Efficacy_ once for free."
-      },
-      {
-        "name": "Sniper's Perch",
-        "category": "Offensive",
-        "type": "Passive",
-        "effect": "At the start of your _Turn_ if you are not already _Immobilized_ you may choose to become _Immobilized_ for the remainder of your _Turn_. If you do, gain a +1 _Bonus_ to the next Single-Target Range 1+ Attack you make before moving in any way, including _Forced Movement_."
-      },
-      {
-        "name": "Held Shot",
-        "category": "Offensive",
-        "type": "Reaction",
-        "cost": "1 _Momentum_",
-        "trigger": "You would make a Single-Target Range 1+ Attack.",
-        "effect": "Do not immediately make the Attack. Add [_Final_] to the Attack, and choose a Target. Gain _Concentrating_. Use this Attack as a _Reaction_ at any point after this _Phase_ before the end of the _Round_. It must be used against the selected Target. If you choose to use it as a part of an _Opening_, gain a +1 _Bonus_."
+        "prereqs": "In _Narrative Combat_ and attacking at range.",
+        "effect": "You may play _Efficacy_ for free."
       }
     ]
   },
@@ -529,11 +669,10 @@
     "desc": "You are the front line of every encounter, drawing the attention of enemies and creating a frontline, regardless of the situation.",
     "abilities": [
       {
-        "name": "Warrior's Shield",
+        "name": "Warrior's Grit",
         "category": "Skill",
-        "type": "Power",
-        "frequency": "1/Scene",
-        "effect": "When in narrative combat, you may spend one [ ] to take any Danger from an ally and put it on your stakes sheet. If you are rolling _Boldly_, you may do this once for free."
+        "type": "Talent",
+        "effect": "You always find yourself on the front line, and have the courage and grit to match. You rarely falter in the face of danger, and can push through pain and injury."
       },
       {
         "name": "Warrior's Rush",
@@ -555,6 +694,23 @@
     ]
   },
   {
+    "name": "Warrior II",
+    "category": "Martial",
+    "type": "Art",
+    "desc": "You are the front line of every encounter, drawing the attention of enemies and creating a frontline, regardless of the situation.",
+    "abilities": [
+      {
+        "name": "Warrior's Shield",
+        "category": "Skill",
+        "type": "Power",
+        "frequency": "1/Scene",
+        "prereqs": "In _Narrative Combat_.",
+        "cost": "[ ]",
+        "effect": "Take a Danger from an ally and put it on your stakes sheet. If you are rolling _Boldly_, _Cost_ is None."
+      }
+    ]
+  },
+  {
     "name": "Commander I",
     "category": "Martial",
     "type": "Art",
@@ -563,13 +719,12 @@
       {
         "name": "Commander's Voice",
         "category": "Skill",
-        "type": "Power",
-        "frequency": "2/Scene",
-        "effect": "When in narrative combat, you may spend one [ ] to reroll it and give the resulting die to an ally."
+        "type": "Talent",
+        "effect": "When you wish to, you have a booming, commanding voice. In all but the most extreme conditions you can make yourself heard and, in a crisis, others will tend to follow your directions."
       },
       {
         "name": "Commander's Orders",
-        "category": "Offensive",
+        "category": "Support",
         "type": "Maneuver",
         "cost": "2 _Momentum_",
         "target": "An ally.",
@@ -579,17 +734,33 @@
     ]
   },
   {
+    "name": "Commander II",
+    "category": "Martial",
+    "type": "Art",
+    "desc": "You are adept at commanding others, finding the openings on the battlefield that others miss and allowing your allies to seize the opportunity.",
+    "abilities": [
+      {
+        "name": "Adept Command",
+        "category": "Skill",
+        "type": "Talent",
+        "frequency": "1/Scene",
+        "prereqs": "In _Narrative Combat_.",
+        "cost": "[ ]",
+        "effect": "Roll a die, then give the resulting die to an ally to spend this _Round_."
+      }
+    ]
+  },
+  {
     "name": "Blademaster I",
     "category": "Weapon",
     "type": "Art",
-    "desc": "You have Marked the blade and have rare skill with it, making you incredibly dangerous and flexible in close combat.",
+    "desc": "You have studied the blade and have rare skill with it, making you incredibly dangerous and flexible in close combat.",
     "abilities": [
       {
         "name": "Blademaster",
         "category": "Skill",
-        "type": "Power",
-        "frequency": "1/Scene",
-        "effect": "When in narrative combat, if you have a sword you may play _Efficacy_ once without using a die."
+        "type": "Talent",
+        "effect": "You have exceptional talent with a blade; you can cut with extreme precision and are capable of dazzling displays of swordsmanship, and are more lethal in combat while you have a sword in your hand."
       },
       {
         "name": "Cross Slash",
@@ -598,6 +769,22 @@
         "cost": "Special",
         "prereqs": "_Blade_ Attack.",
         "effect": "Increase the Result of the triggering Attack, resolving the Attack with the new Result. If the Attack was already a _Crit_, instead add the _Graze_ effect to the Attack as well, combining all effects."
+      }
+    ]
+  },
+  {
+    "name": "Blademaster II",
+    "category": "Weapon",
+    "type": "Art",
+    "desc": "You have studied the blade and have rare skill with it, making you incredibly dangerous and flexible in close combat.",
+    "abilities": [
+      {
+        "name": "Blademaster",
+        "category": "Skill",
+        "type": "Power",
+        "frequency": "1/Scene",
+        "prereqs": "In _Narrative Combat_ and using a sword.",
+        "effect": "Play _Efficacy_ once for free."
       }
     ]
   },
@@ -612,7 +799,7 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You may move and control a single nearby earthen object that you could physically lift with good precision. You have finer control and greater range when manipulating lighter objects. Additionally, you can easily chill or freeze a small amount of water.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on _Skill Challenges_."
+        "effect": "You may move and control a single nearby earthen object that you could physically lift with good precision. You have finer control and greater range when manipulating lighter objects. Additionally, you can easily chill or freeze a small amount of water."
       },
       {
         "name": "Icebending",
@@ -665,18 +852,19 @@
               "name": "Fractured Ice",
               "cost": "1 _Essence_",
               "exclusive": true,
-              "effect": "Instead, _Safely_ use a _Source_ (_Ice_) for this Attack. Deal +_0/2/2/2_ Damage if you do."
+              "effect": "Instead, _Safely_ use a _Source_ (_Ice_) for this Attack. Deal +_0/1/2/2_ Damage if you do."
             },
             {
               "name": "Icicle Barrage",
               "cost": "2 _Essence_",
               "exclusive": true,
-              "effect": "Use a _Source_ (_Ice_) for this Attack. Deal +_0/4/4/4_ Damage if you do and add a _Minor Source_ (_Ice_) to the Target's _Engagement_."
+              "effect": "Use a _Source_ (_Ice_) for this Attack. Deal +_1/2/4/4_ Damage if you do and add a _Minor Source_ (_Ice_) to the Target's _Engagement_."
             }
           ]
         },
         "chart": {
-          "damage": [0, 1, 2, 4],
+          "stun": [0, 1, 0, 0],
+          "damage": [0, 0, 1, 1],
           "roll": ["2-3", "4-6", "7-10", "11-12"]
         }
       }
@@ -693,14 +881,14 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You can control water. You may control nearby water, and can easily form it into different shapes. You may control approximately a tub's worth of water at a time, although it does not need to all be a single mass.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You can control water. You may control nearby water, and can easily form it into different shapes. You may control approximately a tub's worth of water at a time, although it does not need to all be a single mass."
       },
       {
         "name": "Friendly Current",
         "category": "Defensive",
         "type": "Passive",
-        "keywords": ["Spirit", "Respite"],
-        "effect": "Once on your _Turn_ you may spend _Essence_ as if it was _Speed_ while _Swimming_ in _Water_.",
+        "keywords": ["Spirit", "Refresh"],
+        "effect": "Once per _Round_ you may spend _Essence_ as if it was _Speed_ while _Swimming_ in _Water_.",
         "imbues": [
           {
             "name": "Carrying Current",
@@ -733,35 +921,38 @@
         "type": "Attack",
         "material": "Water",
         "damage_type": "Crush",
-        "cost": "2 _Essence_",
+        "cost": "1 _Essence_",
         "target": "Single-Target",
         "range": "1",
         "effect": "_Safely_ use any _Source_ (_Water_) for this Attack.",
         "chart": {
-          "stun": [0, 3, 4, 5],
-          "damage": [0, 1, 2, 3],
+          "stun": [0, 1, 3, 3],
           "roll": ["2-4", "5-6", "7-10", "11-12"]
         },
         "enhancements": {
           "enhances": [
             {
-              "name": "Violent River",
+              "name": "Violent Stream",
               "cost": "1 _Essence_",
-              "effect": "Instead, use any _Source_ (_Water_) for this Attack and add _Soaked_ [3]. If the Target does not become _Soaked_, their _Engagement_ becomes _Wet_."
+              "effect": "Deal +_0/1/2/3_ _Stun_ and +_0/1/1/1_ _Damage_."
+            },
+            {
+              "name": "Deluge",
+              "cost": "1 _Essence_",
+              "effect": "Instead, use any _Source_ (_Water_) for this Attack and add _Soaked_ [4]. If the Target does not become _Soaked_, their _Engagement_ becomes _Wet_."
             },
             {
               "name": "Wave Crash",
-              "cost": "2 _Essence_",
+              "cost": "1 _Essence_",
               "effect": "Instead, use a non-_Minor_ _Source_ (_Water_). Attack an _Engagement_, add _Soaked_, and make the _Engagement_ _Wet_."
             },
             {
               "name": "Driving Stream",
               "cost": "1 _Essence_",
-              "effect": "Add _Push_ [3] to the Attack."
+              "effect": "Add _Push_ [2] to the Attack."
             }
           ]
-        },
-        "analysis_notes": { "fudge": -0.25, "notes": "Guaranteeing Wet is a nice extra perk" }
+        }
       }
     ]
   },
@@ -776,7 +967,7 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You can draw upon the earth and use it to enhance your physical strength and vitality, giving you a greater edge in tests of strength and resilience. Given time and sufficient footing you can draw even greater strength, allowing you to temporarily reach the pinnacle of human strength.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You can draw upon the earth and use it to enhance your physical strength and vitality, giving you a greater edge in tests of strength and resilience. Given time and sufficient footing you can draw even greater strength, allowing you to temporarily reach the pinnacle of human strength."
       },
       {
         "name": "Mighty Back",
@@ -789,7 +980,7 @@
       {
         "name": "Strength of the Earth",
         "category": "Support",
-        "keywords": ["Spirit", "Respite"],
+        "keywords": ["Spirit", "Refresh"],
         "type": "Passive",
         "effect": "While on solid earth, your [_Martial_] Attacks deal +1 _Stun_.",
         "imbues": [
@@ -803,7 +994,75 @@
         "keywords": ["Rooted", "Spirit"],
         "cost": "1 _Essence_",
         "prereqs": "Must be on solid earth.",
-        "effect": "Choose one:\n* Gain [_Discount_ 1] on the next [_Martial_] Attack you make this _Turn_.\n* Add _Push_ to your next [_Martial_] Attack made this _Turn_.\n* Immediately gain 3 _Guard_ or decrement a _Poison_ _Status_ by 1."
+        "effect": "Choose one:\n* Gain [_Discount_ 1] on the next [_Martial_] Attack you make this _Round_.\n* Add _Push_ to your next [_Martial_] Attack this _Round_.\n* Immediately gain 3 _Guard_ or decrement a _Poison_ _Status_ by 1."
+      }
+    ]
+  },
+  {
+    "name": "Novice Fuelcraft",
+    "category": "Flame",
+    "type": "Discipline",
+    "desc": "You've honed the art of fuelcraft, allowing you to burn your own stamina to push beyond your limits.",
+    "abilities": [
+      {
+        "name": "Fuelcraft",
+        "keywords": ["Spirit"],
+        "category": "Skill",
+        "type": "Talent",
+        "effect": "You can use your fuelcraft to push your physical limits, granting you enhanced speed, resilience, and strength. When you push your fuelcraft to its limits you can amplify these traits, although pushing too far begins to burn lifeforce instead of energy."
+      },
+      {
+        "name": "Fuel Injection",
+        "category": "Skill",
+        "keywords": ["Spirit"],
+        "type": "Power",
+        "cost": "1 _Craft_",
+        "trigger": "You Push a _Skill Challenge_ where your physical capabilities are relevant.",
+        "effect": "You may temporarily push your physical limits, granting you enhanced capabilities. Gain _Fatigue_ instead of _Stress_, but add an additional die to the _Skill Challenge_.",
+        "special": "This costs no _Craft_ if you are rolling _Boldly_."
+      },
+      {
+        "name": "Overclock",
+        "category": "Support",
+        "keywords": ["Spirit", "Refresh"],
+        "type": "Reaction",
+        "trigger": "_Refresh_ ends.",
+        "cost": "1 _Essence_",
+        "effect": "Gain 1 _Momentum_."
+      },
+      {
+        "name": "Burn Brighter",
+        "category": "Support",
+        "keywords": ["Spirit"],
+        "type": "Reaction",
+        "trigger": "You finish rolling a die.",
+        "cost": "1 _Essence_, X _Guard_",
+        "effect": "X is 6-the original value of the die. Reroll the die. You must use the new result."
+      }
+    ]
+  },
+  {
+    "name": "Novice Adamantcraft",
+    "category": "Metal",
+    "type": "Discipline",
+    "desc": "You can dull your sense of pain and enhance your resilience to a terrifying degree with craft.",
+    "abilities": [
+      {
+        "name": "Adamantcraft",
+        "keywords": ["Spirit"],
+        "category": "Skill",
+        "type": "Talent",
+        "effect": "You can use your adamantcraft to ignore pain and fatigue and additionally enhance your physical state. You will not fall as long as you can keep your craft going, providing incredible resilience."
+      },
+      {
+        "name": "Unrelenting",
+        "category": "Skill",
+        "keywords": ["Spirit"],
+        "type": "Power",
+        "cost": "1 _Craft_",
+        "trigger": "You would gain _Fatigue_.",
+        "frequency": "1/Day",
+        "effect": "You do not gain _Fatigue_."
       }
     ]
   },
@@ -818,14 +1077,16 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You can effectively 'feel' things through the air around you, granting you enhanced senses and the ability to detect changes around your near-instantly. Additionally, with focus, you can enhance your ability to sense things that might be carried by the wind, such as sight and smells, which may grant additional insights. This can allow you to hear and smell at much greater distances, as well as giving you a general sense of activity at nearby locations, even if you cannot see them.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You can effectively 'feel' things through the air around you, granting you enhanced senses and the ability to detect changes around your near-instantly. Additionally, with focus, you can enhance your ability to sense things that might be carried by the wind, such as sight and smells, which may grant additional insights. This can allow you to hear and smell at much greater distances, as well as giving you a general sense of activity at nearby locations, even if you cannot see them."
       },
       {
         "name": "On the Wind",
         "category": "Travel",
         "type": "Power",
-        "keywords": ["Spirit", "Scouting"],
-        "effect": "When _Menace_  or _Discovery_ is drawn, you may attempt to glean more info. Your spirit gains _Stress_, but you immediately learn additional information, such as the consequences of failure. You may spend [ ] to reveal this card."
+        "keywords": ["Scouting"],
+        "cost": "1 _Craft_",
+        "prereqs": "Traveling in open air.",
+        "effect": "Take the _Discover_ _Travel Action_, choosing one:\n* It does not use a _Travel Action_.\n* Its cost is None.\n\nYou may spend any die to pay for the cost of _Patrol_. If nothing is _Scouted_, regain your _Craft_."
       },
       {
         "name": "Goosebumps",
@@ -840,7 +1101,7 @@
         "name": "Circle",
         "category": "Defensive",
         "type": "Passive",
-        "keywords": ["Spirit", "Respite"],
+        "keywords": ["Spirit", "Refresh"],
         "effect": "While in _Wind_ _Terrain_, gain +1 to all _Defend_ rolls.",
         "imbues": [
           { "name": "Cling", "cost": "1 _Essence_", "effect": "You have _Perception_ within your current _Arena_." },
@@ -856,18 +1117,18 @@
         "name": "Sense Breeze",
         "category": "Utility",
         "type": "Reaction",
-        "keywords": ["Spirit", "Respite"],
+        "keywords": ["Spirit", "Refresh"],
         "range": 2,
-        "target": "An _Arena_",
+        "target": "An _Arena_ with unobstructed airflow to you.",
         "cost": "1 _Essence_",
-        "trigger": "_Respite_ ends.",
+        "trigger": "_Refresh_ ends.",
         "effect": "For the rest of the _Round_ you have _Perception_ on all creatures currently in the Target.",
         "enhancements": {
           "enhances": [
             {
               "name": "Brushing Breeze",
               "cost": "2 _Essence_",
-              "effect": "Additionally, creatures of your choice that move within the Target gain _Marked_ [4]. If the _Arena_ is _Windy_, they instead gain _Marked_ [6]."
+              "effect": "Additionally, creatures of your choice that move within the Target gain _Marked_ [3]. If the _Arena_ is _Windy_, they instead gain _Marked_ [5]."
             }
           ]
         }
@@ -885,15 +1146,14 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You may move and control a single nearby earthen object that you could physically lift with good precision. You have finer control and greater range when manipulating objects below your maximum weights.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges.",
-        "special": "If this is at Adept, you may move and control nearby earthen objects up to a total weight equal to thrice that you could physically lift with good precision. When attempting a challenge significantly below your capabilities, instead gain +2  on Skill Challenges."
+        "effect": "You may move and control a single nearby earthen object that you could physically lift with good precision. You have finer control and greater range when manipulating objects below your maximum weights.\n&nbsp;\nIf this is at Adept, you may move and control nearby earthen objects up to a total weight equal to thrice that you could physically lift with good precision."
       },
       {
         "name": "Earthbending",
         "category": "Utility",
         "type": "Passive",
-        "keywords": ["Spirit", "Respite"],
-        "effect": "You have _Bend_ [_Earth_] within Range 1. At _Respite_, you may create a _Tiny_ _Earth_ object at Range 0.",
+        "keywords": ["Spirit", "Refresh"],
+        "effect": "You have _Bend_ [_Earth_] within Range 1. At _Refresh_, you may create a _Tiny_ _Earth_ object at Range 0.",
         "special": "At _Adept_, Range is instead 2, and you may instead create a _Small_ _Earth_ object."
       },
       {
@@ -939,15 +1199,14 @@
               "cost": "4 _Essence_",
               "prereq": "Adept Stonecraft",
               "exclusive": true,
-              "effect": "_Fling_ a _Medium_ _Earth_ _Object_.  Add [_Siege_]. This deals +5 _Stun_ and +_4/4/6/6_ Damage. Increase the _Negate_ cost by 1."
+              "effect": "_Fling_ a _Medium_ _Earth_ _Object_.  Add [_Siege_]. This deals +5 _Stun_ and +_4/4/6/6_ Damage. Add _Dazed_ [4] on a _Hit_, and _Dazed_ [5] on a _Crit_."
             }
           ]
         },
         "chart": {
-          "stun": [1, 1, 0, 1],
-          "damage": [0, 1, 2, 2],
-          "roll": ["2-4", "5-6", "7-10", "11-12"],
-          "status": ["None", "None", "_Exposed_ [2]", "_Exposed_ [4]"]
+          "stun": [1, 1, 1, 2],
+          "damage": [0, 1, 2, 3],
+          "roll": ["2-4", "5-6", "7-10", "11-12"]
         },
         "analysis_notes": {
           "bonus_damage": [0, 0, 0, 0]
@@ -968,7 +1227,7 @@
         "type": "Power",
         "keywords": ["Spirit"],
         "cost": "1 _Craft_",
-        "effect": "Increase the _Security_ of your _Camp_ by 1, but decrease the ."
+        "effect": "Increase the _Security_ of your _Camp_ by 1, but decrease the _Concealment_ by 1."
       },
       {
         "name": "Avalanche",
@@ -981,7 +1240,7 @@
         "range": "1",
         "target": "An _Engagement_.",
         "effect": "_Attack_ the _Target_, then move all unattended _Small_- _Earth_ objects within Range into the Target's _Arena_. For each _Small_ object moved, add +1 _Stun_ (maximum 4). This Attack fails if you don't move at least 4 _Objects_. If the _Target_ is adjacent to a _Cliff_ or similar _Arena_, reduce the Cost by 2 and create 2 _Small_ objects as a part of the Attack.",
-        "special": "You may choose to _Forecast_ this Attack. If you do, add [_Discount_ 4].",
+        "special": "You may choose to _Forecast_ this Attack at the start of the _Round_. If you do, add [_Discount_ 4].",
         "chart": {
           "stun": [1, 1, 1, 1],
           "damage": [0, 3, 5, 7],
@@ -999,12 +1258,6 @@
               "cost": "3 _Essence_",
               "exclusive": true,
               "effect": "Instead, Target is an _Arena_."
-            },
-            {
-              "name": "Sudden",
-              "cost": "4 _Essence_",
-              "exclusive": true,
-              "effect": "You may use this without _Forecasting_ it."
             }
           ]
         }
@@ -1022,7 +1275,7 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You can manipulate nearby earth and soil easily, and can simultaneously move a wheelbarrow's worth of earth. You can shape this earth readily and, while you maintain your focus, you can keep it any shape.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You can manipulate nearby earth and soil easily, and can simultaneously move a wheelbarrow's worth of earth. You can shape this earth readily and, while you maintain your focus, you can keep it formed."
       },
       {
         "name": "Shape Earth",
@@ -1067,6 +1320,7 @@
         "target": "A creature on an _Earthen_ surface.",
         "enhancements": {
           "enhances": [
+            { "name": "Unbalance", "cost": "None", "effect": "Inflict _Exposed_ instead of _Staggered_." },
             {
               "name": "Wide Quake",
               "cost": "2 _Essence_",
@@ -1075,9 +1329,123 @@
           ]
         },
         "chart": {
-          "stun": [1, 2, 2, 3],
           "roll": ["2-3", "4-5", "6-10", "11-12"],
-          "status": ["None", "_Exposed_ [2]", "_Exposed_ [3], _Prone_ [3]", "_Exposed_ [4], _Prone_ [4]"]
+          "status": ["None", "_Staggered_ [1]", "_Staggered_ [2], _Prone_ [2]", "_Staggered_ [3], _Prone_ [3]"]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Shifting Sands I",
+    "category": "Earth",
+    "type": "Art",
+    "desc": "A subset of landcraft that makes the danger of quicksand in the Shattered World more ever-present.",
+    "prereqs": "Novice Landcraft",
+    "abilities": [
+      {
+        "name": "Shifting Sands",
+        "keywords": ["Spirit"],
+        "category": "Skill",
+        "type": "Talent",
+        "effect": "You can soften the earth, creating a quicksand-like effect. When on solid earth (but not raw stone), you can temporarily make the earth swallow small objects, sinking them beneath the earth without a trace."
+      },
+      {
+        "name": "Sink",
+        "category": "Utility",
+        "type": "Maneuver",
+        "damage_type": "None",
+        "material": "Earth",
+        "cost": "1 _Essence_",
+        "range": "1",
+        "target": "A _Large_- object on solid earth.",
+        "effect": "Bury the object. Creatures attempting to retrieve it must succeed on a Difficulty 1 _Skill Challenge_.",
+        "enhancements": {
+          "enhances": [
+            {
+              "name": "Swallow",
+              "cost": "2 _Essence_",
+              "effect": "Instead, Target is any object or an _Obstacle_. A buried Obstacle cannot typically be retrieved without craft, and increases the Difficulty by 1 or more at the GM's discretion."
+            },
+            {
+              "name": "Swallow",
+              "cost": "2 _Essence_",
+              "effect": "Instead, Target is any object or an _Obstacle_. A buried Obstacle cannot typically be retrieved without craft, and increases the Difficulty by 1 or more at the GM's discretion."
+            }
+          ]
+        }
+      },
+      {
+        "name": "Sandtrap",
+        "category": "Utility",
+        "type": "Maneuver",
+        "damage_type": "None",
+        "material": "Earth",
+        "cost": "1 _Essence_",
+        "range": "1",
+        "target": "An _Engagement_ on solid earth.",
+        "effect": "Add a _Sandtrap_ to the _Engagement_. The next time a creature enters that _Engagement_ or as a _Collide_ effect, inflict _Prone_ [2 _Speed_]. While _Prone_ in the _Sandtrap_, the Target must succeed on a 3+ _Recovery Roll_ to remove the condition (done as a part of the normal escape from _Prone_ effect).",
+        "enhancements": {
+          "enhances": [
+            {
+              "name": "Sinkhole",
+              "cost": "1 _Momentum_",
+              "effect": "Instead, _Forecast_ this at the start of the _Round_. Instead of resolving the _Sandtrap_ against the next creature to enter the _Engagement_, resolve it against all creatures in the _Engagement_ at the end of the _Round_."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Novice Tremorcraft",
+    "category": "Earth",
+    "type": "Discipline",
+    "desc": "You can send shockwaves through the earth and read their results, allowing you to detect things at great distances.",
+    "abilities": [
+      {
+        "name": "Tremorcraft",
+        "keywords": ["Spirit"],
+        "category": "Skill",
+        "type": "Talent",
+        "effect": "You are able to read the shockwaves of the earth, allowing you to sense motion and abnormalities. So long as you are on earth, you can detect the number, motion, and general qualities of creatures near you on solid earth, as well as the shape of any earthen structures. If you focus, you can extend the range of this effect or gain more information."
+      },
+      {
+        "name": "Resounding Footfalls",
+        "category": "Travel",
+        "type": "Power",
+        "keywords": ["Spirit"],
+        "cost": "1 _Craft_",
+        "prereqs": "Traveling on solid earth.",
+        "effect": "Take the _Patrol_ _Travel Action_, choosing one:\n* It does not use a _Travel Action_.\n* Its cost is None.\n\nYou may spend any die to pay for the cost of _Patrol_. If nothing is _Scouted_, regain your _Craft_."
+      },
+      {
+        "name": "Earthen Awareness",
+        "category": "Camp",
+        "type": "Power",
+        "keywords": ["Spirit"],
+        "cost": "1 _Craft_",
+        "prereqs": "_Resting_ on solid earth.",
+        "effect": "Take the _Keep Watch_ _Travel Action_ without gaining _Stress_."
+      },
+      {
+        "name": "Seismic Sense",
+        "category": "Utility",
+        "type": "Reaction",
+        "keywords": ["Spirit", "Refresh"],
+        "range": 1,
+        "target": "An _Earth_ _Arena_, that, when calculating range, only passes through _Earth_ _Arenas_.",
+        "prereqs": "In an _Earth_ _Arena_.",
+        "cost": "1 _Essence_",
+        "trigger": "_Refresh_ ends.",
+        "effect": "For the rest of the _Round_ you have _Perception_ on all creatures currently in the Target.",
+        "enhancements": {
+          "enhances": [
+            {
+              "name": "Returning Echoes",
+              "cost": "2 _Essence_",
+              "effect": "_Forecast_ that, at the end of the _Round_, creatures of your choice in the _Arena_ gain _Marked_ [6]. If you are in the _Arena_ you started the _Round_ in, inflict _Marked_ [8]."
+            }
+          ]
         }
       }
     ]
@@ -1093,7 +1461,7 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You can control lighting and, while your control is not absolute, you can readily bend it away from others.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on _Skill Challenges_."
+        "effect": "You can control lighting and, while your control is not absolute, you can readily bend it away from others. You can easily generate powerful shocks of electricity and, while it is draining, can power small Underworld machinery."
       },
       {
         "name": "Stormbending",
@@ -1119,21 +1487,21 @@
         "target": "Single-Target",
         "effect": "If the Target is _Wearing_ _Metal_, is _Water_, or is _Soaked_, add [_Piercing_].",
         "chart": {
-          "damage": [0, 1, 2, 3],
-          "roll": ["2", "3-5", "6-10", "11-12"],
-          "status": ["None", "_Exposed_ [2]", "_Exposed_ [3]", "_Exposed_ [5]"]
+          "damage": [0, 0, 1, 1],
+          "roll": ["2", "3-4", "5-10", "11-12"],
+          "status": ["None", "_Exposed_ [1]", "_Exposed_ [2]", "_Exposed_ [3]"]
         },
         "enhancements": {
           "enhances": [
             {
               "name": "Arc Lighning",
               "cost": "2 _Essence_",
-              "effect": "Make the Attack against another Target, adding [_Remote_] and originating from the first Target."
+              "effect": "Repeat the Attack against another Target, adding [_Remote_] and originating from the first Target."
             },
             {
               "name": "Bolt",
               "cost": "2 _Essence_",
-              "effect": "This Attack is instead _Balanced_. Deal +_2/4/4/5_ additional Damage, and increase the cost to _Negate_ by 1."
+              "effect": "Deal +_0/2/3/3_ additional Damage, and increase the cost to _Negate_ by 1."
             }
           ]
         },
@@ -1152,7 +1520,7 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You may move and control a single nearby wooden object that you could physically lift with good precision. You have finer control and greater range when manipulating lighter objects.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You may move and control a single nearby wooden object that you could physically lift with good precision. You have finer control and greater range when manipulating lighter objects."
       },
       {
         "name": "Woodbending",
@@ -1165,7 +1533,7 @@
         "name": "Hardwood",
         "category": "General",
         "type": "Passive",
-        "keywords": ["Spirit", "Respite"],
+        "keywords": ["Spirit", "Refresh"],
         "effect": "By channeling your craft you can temporarily enhance your wooden equipment.",
         "imbues": [
           { "name": "Hardened Point", "cost": "1 _Essence_", "effect": "Your [_Wood_] Attacks gain [_Piercing_]." },
@@ -1219,13 +1587,13 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You may move and control a single nearby metallic object that you could physically lift with good precision. You have finer control and greater range when manipulating lighter objects.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You may move and control a single nearby metallic object that you could physically lift with good precision. You have finer control and greater range when manipulating lighter objects."
       },
       {
         "name": "Metalbending",
         "category": "Utility",
         "type": "Passive",
-        "keywords": ["Spirit", "Respite"],
+        "keywords": ["Spirit", "Refresh"],
         "effect": "You have _Bend_ [_Metal_] within Range 1.",
         "imbues": [
           {
@@ -1256,7 +1624,7 @@
           ]
         },
         "chart": {
-          "damage": [0, 2, 5, 6],
+          "damage": [0, 1, 3, 4],
           "roll": ["2-4", "5-6", "7-10", "11-12"]
         },
         "analysis_notes": {
@@ -1276,20 +1644,20 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You can modify the physical properties of metal to a moderate degree, allowing you to make Bronze as hard as steel or the reverse. For maximum effect you must be touching the metal. The effect persists for a short time after you stop touching it. You may affect more mild change from a short distance. Finally, you can work metal with your touch with the same precision and speed as if you had metalworking tools (but not a forge) and you do not need _Smith's Tools_ to repair metal equipment.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You can modify the physical properties of metal to a moderate degree, allowing you to make Bronze as hard as steel or the reverse. For maximum effect you must be touching the metal. The effect persists for a short time after you stop touching it. You may affect more mild change from a short distance. Finally, you can work metal with your touch with the same precision and speed as if you had metalworking tools (but not a forge) and you do not need _Smith's Tools_ to repair metal equipment."
       },
       {
         "name": "Fullmetal",
         "category": "Defensive",
         "type": "Passive",
         "keywords": ["Spirit"],
-        "effect": "Whenever your [_Metal_] _Equipment_ would lose _Durability_ (even in narrative play) roll a d6; on a 6, it instead doesn't. Your _Spirit_ may gain _Fatigue_ to treat a failed roll as a success. "
+        "effect": "Whenever your [_Metal_] _Equipment_ would lose _Durability_ (even in narrative play) roll a d6; on a 6, it instead doesn't. You may spend _Craft_ to treat a failed roll as a success. "
       },
       {
         "name": "Honed Edge",
         "category": "Offensive",
         "type": "Passive",
-        "keywords": ["Spirit", "Respite"],
+        "keywords": ["Spirit", "Refresh"],
         "effect": "Your [_Metal_] Attacks gain [_Piercing_].",
         "imbues": [
           {
@@ -1303,7 +1671,7 @@
         "name": "Hardened Hide",
         "category": "Defensive",
         "type": "Passive",
-        "keywords": ["Spirit", "Respite"],
+        "keywords": ["Spirit", "Refresh"],
         "effect": "Gain +1 _Block_ while _Wielding_ [_Metal_] Equipment or _Wearing_ [_Metal_] _Armor_.",
         "imbues": [
           {
@@ -1326,13 +1694,13 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You can effortlessly create powerful bursts of wind, capable of pushing people back and launching objects. In addition, you can control and manipulate the wind to create specific drafts and speed of the air, allowing you to clumsily manipulate small objects from a distance or precisely manipulating powdery substances and the like.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You can effortlessly create powerful bursts of wind, capable of pushing people back and launching objects. In addition, you can control and manipulate the wind to create specific drafts and speed of the air, allowing you to clumsily manipulate small objects from a distance or precisely manipulating powdery substances and the like."
       },
       {
         "name": "Airbending",
         "category": "Utility",
         "type": "Passive",
-        "keywords": ["Spirit", "Respite"],
+        "keywords": ["Spirit", "Refresh"],
         "effect": "You have _Bend_ [_Wind_] within Range 1.",
         "imbues": [
           { "name": "Directed Gusts", "cost": "1 _Essence_", "effect": "Gain _Bend_ [_All_]. You may only target _Tiny_ objects or create similar effects." }
@@ -1359,11 +1727,11 @@
         "target": "Single-Target",
         "effect": "This Attack ignores any penalties due to _Gusting_ and instead gains a +1 to the _Attack Roll_ when targeting creatures in a _Gusting_ _Arena_.",
         "enhancements": {
-          "enhances": [{ "name": "Compressed Air", "cost": "1 _Essence_", "effect": "Deal +_0/1/2/3_ _Stun_ and increase the cost to _Negate_ by 2." }]
+          "enhances": [{ "name": "Compressed Air", "cost": "1 _Essence_", "effect": "Deal +_1/1/1/2_ _Stun_ and increase the cost to _Negate_ by 2." }]
         },
         "chart": {
           "roll": ["2-3", "4-5", "6-10", "11-12"],
-          "status": ["None", "_Push_ [1]", "_Push_ [2]", "_Push_ [3]"]
+          "status": ["None", "_Push_ [0]", "_Push_ [2]", "_Push_ [3]"]
         }
       }
     ]
@@ -1379,14 +1747,14 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You can enhance the sense of courage in others. You can use this to induce strong feelings of courage in a nearby individual, filling them with reckless pride and confidence, or rouse a small crowd, making it easier to rally them against a threat.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You can enhance the sense of courage in others. You can use this to induce strong feelings of courage in a nearby individual, filling them with reckless pride and confidence, or rouse a small crowd, making it easier to rally them against a threat."
       },
       {
-        "name": "Heartcraft",
+        "name": "Heartweaving",
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Power",
-        "effect": "You can subtly weave heartcraft into your conversations, enhancing feelings of bravery and courage. If in an extended conversation with somebody else you may choose yourself or something you talked about; until the end of your next _Downtime_ the target will not feel any fear in relation to it. Your _Matchmaker_ should mark this as a _Condition_ so it can be leveraged at a later date. When used in this way your craft is undetectable except by other craft."
+        "effect": "You can subtly weave heartcraft into your conversations, enhancing feelings of bravery and courage. If in an extended conversation with somebody you may choose yourself or something you talked about; until the end of your next _Downtime_ the target will not feel any fear in relation to it. Your _Matchmaker_ should mark this as a _Condition_ so it can be leveraged at a later date. When used in this way your craft is undetectable except by detection craft of this level or higher."
       },
       {
         "name": "Courageous Presence",
@@ -1422,7 +1790,7 @@
         "target": "A _Courageous_ creature.",
         "keywords": ["Spirit", "Inspiring"],
         "cost": "3 _Essence_",
-        "effect": "The Target gains 2 _Speed_ that they lose at the end of the _Turn_, then may immediately _Move_ as if it was their _Turn_. They must move towards the nearest enemy by the shortest possible route.",
+        "effect": "The Target gains 2 _Speed_ that they lose at the end of the _Phase_, then may immediately _Move_ as if acting. They must move towards the nearest enemy by the shortest possible route.",
         "enhancements": {
           "enhances": [
             {
@@ -1447,14 +1815,14 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You can enhance the sense of joy in others. You can use this to induce strong feelings of joy in a nearby individual that makes it easier to interact with them or to project a mild aura of joy that makes you enjoyable to be near and lifts the spirits of others.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You can enhance the sense of joy in others. You can use this to induce strong feelings of joy in a nearby individual that makes it easier to interact with them or to project a mild aura of joy that makes you enjoyable to be near and lifts the spirits of others."
       },
       {
         "name": "Joyweaving",
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Power",
-        "effect": "You can subtly weave joycraft into your conversations, slightly influencing others with a general sense of ease and sense of joy while around you. If in an extended conversation with somebody else you may choose yourself or something you talked about; until the end of your next _Downtime_ the target will feel a mild feeling of joy in relation to it. Your _Matchmaker_ should mark this as a _Condition_ so it can be leveraged at a later date. When used in this way your craft is undetectable except by other craft."
+        "effect": "You can subtly weave joycraft into your conversations, slightly influencing others with a general sense of ease and sense of joy while around you. If in an extended conversation with somebody you may choose yourself or something you talked about; until the end of your next _Downtime_ the target will feel a mild feeling of joy in relation to it. Your _Matchmaker_ should mark this as a _Condition_ so it can be leveraged at a later date. When used in this way your craft is undetectable except by detection craft of this level or higher."
       },
       {
         "name": "Joyful Presence",
@@ -1490,7 +1858,7 @@
         "target": "A _Joyful_ creature.",
         "keywords": ["Spirit", "Inspiring"],
         "cost": "3 _Essence_",
-        "effect": "The Target gains 1 _Speed_ that they lose at the end of the _Turn_, then may immediately _Move_ as if it was their _Turn_, adding [_Safe_]. They must end this move _Engaged_ to an ally.",
+        "effect": "The Target gains 1 _Speed_ that they lose at the end of the _Phase_, then may immediately _Move_ as if acting, adding [_Safe_]. They must end this move _Engaged_ to an ally.",
         "enhancements": {
           "enhances": [
             {
@@ -1515,14 +1883,14 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You can enhance the sense of grief in others. You can use this to induce strong feelings of grief in a nearby individual that may reveal guilt or regret, or to create a general sense of grief that unsettles a small crowd.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You can enhance the sense of grief in others. You can use this to induce strong feelings of grief in a nearby individual that may reveal guilt or regret, or to create a general sense of grief that unsettles a small crowd."
       },
       {
         "name": "Griefweaving",
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Power",
-        "effect": "You can subtly weave griefcraft into your conversations, amplifying a sense of sorrow and putting a damper on the interaction. If in an extended conversation with somebody else you may choose yourself or something you talked about; until the end of your next _Downtime_ the target will feel a sense of grief or sorrow in relation to it. Your _Matchmaker_ should mark this as a _Condition_ so it can be leveraged at a later date. When used in this way your craft is undetectable except by other craft."
+        "effect": "You can subtly weave griefcraft into your conversations, amplifying a sense of sorrow and putting a damper on the interaction. If in an extended conversation with somebody you may choose yourself or something you talked about; until the end of your next _Downtime_ the target will feel a sense of grief or sorrow in relation to it. Your _Matchmaker_ should mark this as a _Condition_ so it can be leveraged at a later date. When used in this way your craft is undetectable except by detection craft of this level or higher."
       },
       {
         "name": "Unsettling Presence",
@@ -1555,7 +1923,7 @@
         "type": "Attack",
         "range": "1",
         "target": "An _Anguished_ creature.",
-        "cost": "1 _Essence_",
+        "cost": "2 _Essence_",
         "effect": "The Target must _Negate_ [5]. If they do not, they may not become _Engaged_ with an ally on their next Turn. If they become _Engaged_ with an ally at any point this _Round_ they become _Impaired_ and _Exposed_.",
         "enhancements": {
           "enhances": [
@@ -1563,11 +1931,79 @@
             {
               "name": "Forced Isolation",
               "cost": "2 _Essence_",
-              "effect": "In addition, if the Target fails to _Negate_ they must immediately move as if it were their _Turn_. They must attempt to move to an _Arena_ with no allies or, if that is not possible, end this move not _Engaged_ with any allies."
+              "effect": "In addition, if the Target fails to _Negate_ they must immediately move as if acting. They must attempt to move to an _Arena_ with no allies or, if that is not possible, end this move not _Engaged_ with any allies."
             }
           ]
         },
         "special": "You may decrease the Target's _Anguished_ by X to add [_Discount_ X]."
+      }
+    ]
+  },
+  {
+    "name": "Novice Wrathcraft",
+    "category": "Flame",
+    "type": "Discipline",
+    "desc": "Flames is a wrathful element, and can inspire similar feelings in others.",
+    "abilities": [
+      {
+        "name": "Wrathcraft",
+        "keywords": ["Spirit"],
+        "category": "Skill",
+        "type": "Talent",
+        "effect": "You can enhance the sense of wrath in others. You can use this to induce strong feelings of wrath in a nearby individual that may force them to act rashly or aggressively, or to create a general sense of wrath that makes it easier to provoke a small crowd."
+      },
+      {
+        "name": "Wrathweaving",
+        "keywords": ["Spirit"],
+        "category": "Skill",
+        "type": "Power",
+        "effect": "You can subtly weave wrathcraft into your conversations, amplifying a sense of rage and making tempers flare. If in an extended conversation with somebody you may choose yourself or something you talked about; until the end of your next _Downtime_ the target will feel a sense of rage in relation to it. Your _Matchmaker_ should mark this as a _Condition_ so it can be leveraged at a later date. When used in this way your craft is undetectable except by detection craft of this level or higher."
+      },
+      {
+        "name": "Incite",
+        "keywords": ["Spirit"],
+        "category": "Skill",
+        "type": "Power",
+        "cost": "1 _Essence_",
+        "effect": "When you do not need to be subtle with your craft you can push somebody to violence with a sudden burst of rage. The target will immediately act violently or aggressively, typically lashing out physically at the nearest target they feel anger towards, or simply destroying something nearby, although any impulsive action driven by wrath may occur."
+      },
+      {
+        "name": "Inspire Rage",
+        "category": "Offensive",
+        "type": "Maneuver",
+        "range": "1",
+        "keywords": ["Spirit"],
+        "cost": "1 _Essence_",
+        "effect": "You may inspire a supernatural sense of rage in another. Inflict _Enraged_ I [4] on a target within Range, then repeat this effect.",
+        "enhancements": {
+          "enhances": [
+            {
+              "name": "Enraging Aura",
+              "cost": "2 _Essence_",
+              "effect": "Instead, inflict _Enraged_ I [4] on all creatures of your choice in an _Arena_ within Range."
+            }
+          ]
+        }
+      },
+      {
+        "name": "Push Rage",
+        "category": "Spirit",
+        "type": "Attack",
+        "range": "1",
+        "target": "An _Enraged_ creature.",
+        "cost": "2 _Essence_",
+        "effect": "The Target must _Negate_ [5]. If they do not, inflict _Taunted_; you may choose which ally they are _Taunted_ by.",
+        "enhancements": {
+          "enhances": [
+            { "name": "Heavy Push", "cost": "1 _Essence_", "effect": "Increase the cost to _Negate_ by 2. You may repeat this _Enhancement_." },
+            {
+              "name": "Blinding Rage",
+              "cost": "1 _Essence_",
+              "effect": "While _Taunted_ in this way, the Target must always _Reckless Charge_ towards the object of the taunt, ignoring how they would normally move."
+            }
+          ]
+        },
+        "special": "You may decrease the Target's _Enraged_ by X to add [_Discount_ X]."
       }
     ]
   },
@@ -1582,14 +2018,16 @@
         "keywords": ["Spirit"],
         "category": "Skill",
         "type": "Talent",
-        "effect": "You can manipulate living plant matter, encouraging growth and changing its shape. If you do this over an extended period these changes are permanent, and can result in otherwise impossible growth. Rapid forced growth and manipulation tends to stress the plants, and the spirits in the plant will force it to return to its original state after a short time. In general, you can quickly form vine-like structures from grass and other small plant life and given time can form more intricate and complex flora. You can accomplish this at a short distance, but the effect is enhanced if you are touching the plant.\n&nbsp;\nWhen using this aspect of your craft, gain +1 die on Skill Challenges ."
+        "effect": "You can manipulate living plant matter, encouraging growth and changing its shape. If you do this over an extended period these changes are permanent, and can result in otherwise impossible growth. Rapid forced growth and manipulation tends to stress the plants, and the spirits in the plant will force it to return to its original state after a short time. In general, you can quickly form vine-like structures from grass and other small plant life and given time can form more intricate and complex flora. You can accomplish this at a short distance, but the effect is enhanced if you are touching the plant."
       },
       {
         "name": "Ripen",
         "category": "Travel",
         "keywords": ["Spirit"],
         "type": "Power",
-        "effect": "Whenever you find interesting plant life (such as from _Forage_) you may induce growth in nearby plants, forcing some that are near bloom to ripen. Your Spirit gains _Stress_, but you gain +1 _Supply_. You may use this even if there is no plant life; if you do, your spirit instead gains _Fatigue_."
+        "cost": "1 _Craft_",
+        "effect": "You may induce growth in nearby plants, forcing some that are near bloom to ripen. Gain +1 _Supply_.",
+        "special": "You may use this even if there is no plant life; if you do, pay an additional _Craft_."
       },
       {
         "name": "Control Growth",
@@ -1618,7 +2056,7 @@
         },
         "analysis_notes": {
           "bonus_damage": 0,
-          "auto_status": "Entangled [4]"
+          "auto_status": "Entangled [5]"
         }
       }
     ]
@@ -1633,16 +2071,23 @@
         "name": "Artistic Fundamentals",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are a skilled artist; given appropriate tools you can faithfully reproduce things seen on your adventures, and excel at understanding complex imagery and how a piece of art was made, which could grant additional insight. Finally, you always understand the meaning an artist was attempting to represent when seeing their art, even if that is not how you feel about it. When you gain this _Art_, choose a medium; you gain enhanced effects while working in that medium. You may choose additional mediums as if they were a _Simple_ _Recipe_.\n&nbsp;\nWhen your background and skills as an artist would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction, or +2 if it's your chosen medium."
+        "effect": "You are a skilled artist; given appropriate tools you can faithfully reproduce things seen on your adventures, and excel at understanding complex imagery and how a piece of art was made, which could grant additional insight. Finally, you always understand the meaning an artist was attempting to represent when seeing their art, even if that is not how you feel about it. When you gain this _Art_, choose a medium; you gain enhanced effects while working in that medium. You may choose additional mediums as if they were a _Simple_ _Recipe_."
+      },
+      {
+        "name": "Artistry",
+        "category": "Crafting",
+        "type": "Talent",
+        "effect": "Gain +1 die on _Crafting Checks_ when working with art, or +2 if it's your chosen medium. At _Artist_ II, increase both of these bonuses by 1."
       },
       {
         "name": "Artistic Offering",
-        "category": "Camp",
-        "type": "Action",
-        "prereqs": "_Artists Tools_.",
+        "category": "Common",
+        "type": "Recipe",
+        "tools": "_Artists Tools_.",
+        "clock": 3,
         "cost": "1 _Supplies_",
-        "effect": "You attempt to make an artistic offering to the local spirits. After finishing this _Camp Action_, describe the art piece you made and roll a d6. If it's particularly in-tune with local spirits or crafted with materials they might find pleasing, roll at _Advantage_, or _Disdavantage_ if it is poorly suited or the spirits in the area are particularly hostile. If you roll a 6, clear 1 _Stress_ and gain 1 _Affinity_ on this _Leg_. Otherwise, you may keep the art piece in your inventory (it is a _Small_ _Item_). Future attempts to use this art piece on this _Leg_ roll an additional d6 and cost no additional _Supplies_ until you succeed, but still require a _Camp Action_ to revise the design to better please the spirits.",
-        "special": "You may forgo the Supplies cost if you have a different appropriate material on hand."
+        "effect": "You attempt to make an artistic offering to the local spirits. When complete, describe the art piece you made. If the spirits accept your offering, gain 1 _Affinity_ on this _Leg_. Otherwise, clear 1 _Stress_. Regardless, the art piece is lost. Spirits typically accept offerings that are thematically similar to their element, nature, or region and use an appropriate medium, and reject those that are disimilar or use a clashing medium. If the offering is relatively neutral, roll a d6; on a 4+, the spirits accept it.",
+        "special": "You may forgo the Supplies cost if you have a different appropriate material on hand. Offerings made in advance are always rejected by spirits, and do not clear any _Stress_."
       }
     ]
   },
@@ -1660,15 +2105,17 @@
       },
       {
         "name": "Artistic Expression",
-        "category": "Camp",
-        "type": "Power",
-        "effect": "During Downtime you may create a grand piece of art of your chosen medium that is too large to easily transport but a wonderful gift to your current location. Choose whether this is an object of Fear, Wonder, or Glory:\n* If you choose Fear, you depict a danger you encountered on your adventures.\n* If you choose Wonder, you depict something incredible you saw on your journey.\n* If you choose Glory, you depict you our your allies accomplishing great things on your journey.\n\nWhile in the location that has your artwork you may treat it as an Advantage on checks relating to what it depicts."
+        "category": "Uncommon",
+        "type": "Recipe",
+        "tools": "_Artists Tools_",
+        "clock": 10,
+        "effect": "Choose whether this is an object of Fear, Wonder, or Glory:\n* If you choose Fear, you depict a danger you encountered on your adventures.\n* If you choose Wonder, you depict something incredible you saw on your journey.\n* If you choose Glory, you depict you our your allies accomplishing great things on your journey.\n\nThis piece of art is large and burdensome, cannot be easily transported, and must be left in a town or similar location. While in said you may treat it as an Advantage on checks relating to what it depicts."
       },
       {
         "name": "Artistic Breadth",
-        "category": "Skill",
+        "category": "Crafting",
         "type": "Power",
-        "effect": "Gain 1 _Simple_ _Recipe_. You succeed on _Artistic Offering_ on a 5 or 6 now."
+        "effect": "Gain an additional medium you are skilled in."
       }
     ]
   },
@@ -1682,7 +2129,7 @@
         "name": "Mercantile",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are a skilled merchant, and are unrivaled when it comes to appraising items, haggling, and bartering. Deals tend to always end up in your favor, and you excel at figuring out what others want.\n&nbsp;\nWhen your background and skills as a merchant would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are a skilled merchant, and are unrivaled when it comes to appraising items, haggling, and bartering. Deals tend to always end up in your favor, and you excel at figuring out what others want."
       },
       {
         "name": "Supply and Demand",
@@ -1724,7 +2171,7 @@
         "name": "Trapper Knowledge",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are well-versed in traps, and can easily identify the trigger or mechanism. You can improvise traps quite easily and, when you lay a trap, it is far more difficult to detect.\n\nWhen your background and skills as a trapper would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are well-versed in traps, and can easily identify the trigger or mechanism. You can improvise traps quite easily and, when you lay a trap, it is far more difficult to detect."
       },
       {
         "name": "Trap Master",
@@ -1751,7 +2198,7 @@
         "name": "Delving Expertise",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are a skilled delver, able to read and understand the dangerous Underworld. The labyrinthine tunnels, secret doors, and deadly traps are all routine for you, and you're able to navigate them better than almost anyone.\n&nbsp;\nWhen your background and skills as a delver would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are a skilled delver, able to read and understand the dangerous Underworld. The labyrinthine tunnels, secret doors, and deadly traps are all routine for you, and you're able to navigate them better than almost anyone."
       },
       {
         "name": "Basic Literacy",
@@ -1790,7 +2237,7 @@
         "name": "Herbalism",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You have Marked herbs, and can identify most herbs at a glance. For those that you cannot, you at least have a general sense of their properties, and can always tell if an herb would be toxic. In addition to being able to identify herbs, you are well-versed on their properties, where they grow, and other useful details.\n&nbsp;\nWhen your background and skills as an herbalist would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You have Marked herbs, and can identify most herbs at a glance. For those that you cannot, you at least have a general sense of their properties, and can always tell if an herb would be toxic. In addition to being able to identify herbs, you are well-versed on their properties, where they grow, and other useful details."
       },
       {
         "name": "Gather Herbs",
@@ -1852,7 +2299,7 @@
         "name": "Farm Days",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You've worked on a farm, granting you a strong back and endurance. Additionally, you have a broad knowledge of plants, common livestock, what to expect with the seasons, and various other tidbits of knowledge that aid in farming. Other farmers warm to you quickly, and if you speak to them about farming for a short time they'll tend to become friendly.\n&nbsp;\nWhen your background and skills as a farmer would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You've worked on a farm, granting you a strong back and endurance. Additionally, you have a broad knowledge of plants, common livestock, what to expect with the seasons, and various other tidbits of knowledge that aid in farming. Other farmers warm to you quickly, and if you speak to them about farming for a short time they'll tend to become friendly."
       },
       {
         "name": "Hard Labor",
@@ -1887,7 +2334,7 @@
         "name": "Medical Knowledge",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are schooled in medicine, and can determine the best of course of action for most injuries, illnesses, and other maladies. You have specific knowledge about medicines, wounds, disease, and other common medical topics.\n&nbsp;\nWhen your background and skills as a physician would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are schooled in medicine, and can determine the best of course of action for most injuries, illnesses, and other maladies. You have specific knowledge about medicines, wounds, disease, and other common medical topics."
       },
       {
         "name": "Field Clinic",
@@ -1919,7 +2366,7 @@
         "name": "Hunter",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are a skilled hunter, and have a deep knowledge of different animals, where they might live, and the best way to hunt them down. You know how to best prepare most animals found in the wild, can field dress game, and have a deep knowledge of the best ways to track various creatures.\n&nbsp;\nWhen your background and skills as a hunter would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are a skilled hunter, and have a deep knowledge of different animals, where they might live, and the best way to hunt them down. You know how to best prepare most animals found in the wild, can field dress game, and have a deep knowledge of the best ways to track various creatures."
       },
       {
         "name": "Tracker",
@@ -1955,7 +2402,7 @@
         "name": "Scholar",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are well read and have absorbed a large amount of knowledge. You understand where best to find most academic knowledge within the Shattered World and (given time) can find most information.\n&nbsp;\nWhen your background as a scholar would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are well read and have absorbed a large amount of knowledge. You understand where best to find most academic knowledge within the Shattered World and (given time) can find most information."
       },
       {
         "name": "Living Library",
@@ -1981,7 +2428,7 @@
         "name": "Keeper Training",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are an expert on the history and significant figures, with an emphasis on your own town. Additionally, you are a skilled orator, and have dozens of engrossing tales you can tell at a moment's notice.\n&nbsp;\nWhen your background and skills as a keeper would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are an expert on the history and significant figures, with an emphasis on your own town. Additionally, you are a skilled orator, and have dozens of engrossing tales you can tell at a moment's notice."
       },
       {
         "name": "Spiritual Insights",
@@ -2020,7 +2467,7 @@
         "name": "Roadwise",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are constantly wandering, and have a good sense of the rules of engagement on the road and a broad knowledge of the wider world. You can confidently size up other travelers and get a sense of how far they've gone.\n&nbsp;\nWhen your background and skills as a wanderer would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are constantly wandering, and have a good sense of the rules of engagement on the road and a broad knowledge of the wider world. You can confidently size up other travelers and get a sense of how far they've gone."
       },
       {
         "name": "Adept Traveler",
@@ -2040,7 +2487,7 @@
         "name": "Wilderness Survival",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You have an innate sense of the outdoors and, while you lack the specific knowledge that a specialist might, you can identify dangers at a glance, and have  a general knowledge of the outdoors. You have broad knowledge of plants and animals, as well as common spirit dangers of the wilds.\n&nbsp;\nWhen your background and skills as a ranger would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You have an innate sense of the outdoors and, while you lack the specific knowledge that a specialist might, you can identify dangers at a glance, and have  a general knowledge of the outdoors. You have broad knowledge of plants and animals, as well as common spirit dangers of the wilds."
       },
       {
         "name": "Survival Instinct",
@@ -2073,13 +2520,13 @@
         "name": "Strength of the Forge",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are used to long hours working in the forge, which has given you a strong back, endurance, and the ability to use a wide variety of heavy tools. Additionally, when seeing another smith's hands, tools, or forge you can get a sense of their skill level and personality. This ability works to a lesser extent when you see a piece of their handiwork.\n&nbsp;\nWhen your background and skills as a blacksmith would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are used to long hours working in the forge, which has given you a strong back, endurance, and the ability to use a wide variety of heavy tools. Additionally, when seeing another smith's hands, tools, or forge you can get a sense of their skill level and personality. This ability works to a lesser extent when you see a piece of their handiwork."
       },
       {
         "name": "Metallurgy",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are well-versed in different types of metal, and can easily identify most metals and their properties at a glance. For those that you cannot, you at least have a general sense of their properties. Additionally, you have a deep understanding of metal craftsmanship, and can easily identify the strongest and weakest point on something made of metal.\n&nbsp;\nWhen your knowledge of metal would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are well-versed in different types of metal, and can easily identify most metals and their properties at a glance. For those that you cannot, you at least have a general sense of their properties. Additionally, you have a deep understanding of metal craftsmanship, and can easily identify the strongest and weakest point on something made of metal."
       },
       {
         "name": "Metalworking",
@@ -2107,14 +2554,16 @@
         "name": "Weapon Academia",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are well-versed in different types of weapons, as well as how they are made. You intuitively understand the function, craftsmanship, and cultural significance of weapons, and can accurately assess the condition of a weapon at a glance. Additionally, from a weapon, you can gain insight into its maker and skill level of the wielder.\n&nbsp;\nWhen your background and skills as a weaponsmith would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are well-versed in different types of weapons, as well as how they are made. You intuitively understand the function, craftsmanship, and cultural significance of weapons, and can accurately assess the condition of a weapon at a glance. Additionally, from a weapon, you can gain insight into its maker and skill level of the wielder."
       },
       {
         "name": "Hone",
         "category": "Advanced",
         "type": "Recipe",
+        "tools": "Appropriate for Target Weapon",
         "target": "A Weapon you have the skills and tools to work on.",
-        "effect": "Start a 1 _Segment_ _Crafting Project_; when complete, give the Target the Keen Condition. <i>(When a creature makes an Attack with a Weapon, they may expend the Keen Condition to increment a die used in the Attack, then may increment a die used in the Attack. They may choose to do this after seeing the result of the Attack Roll.)</i>"
+        "clock": 1,
+        "effect": "When complete, give the Target the Keen Condition. <i>(When a creature makes an Attack with a Weapon, they may expend the Keen Condition to increment a die used in the Attack, then may increment a die used in the Attack. They may choose to do this after seeing the result of the Attack Roll.)</i>"
       },
       {
         "name": "Forge Weapon",
@@ -2148,13 +2597,12 @@
         "name": "Exceptional Toughness",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are resilient against punishment and can push through effects that would stop lesser creatures in their tracks. You are resistant to pain, toxins, and other afflictions to a frightening degree and seem to have a never-ending pool of stamina.\n&nbsp;\nWhen your exceptional toughness would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are resilient against punishment and can push through effects that would stop lesser creatures in their tracks. You are resistant to pain, toxins, and other afflictions to a frightening degree and seem to have a never-ending pool of stamina."
       },
       {
         "name": "Toughness",
         "category": "Defensive",
         "type": "Passive",
-        "keywords": ["Respite"],
         "effect": "Gain +1 Stamina and Guard.",
         "bonuses": { "stamina": 1, "guard": 1 }
       }
@@ -2182,7 +2630,6 @@
         "name": "Greater Toughness",
         "category": "Defensive",
         "type": "Passive",
-        "keywords": ["Respite"],
         "effect": "Gain an additioanl +1 Stamina and Guard.",
         "bonuses": { "stamina": 1, "guard": 1 }
       }
@@ -2220,14 +2667,14 @@
         "name": "Exceptional Mind",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You have a keen mind, and are able to think your way out of many problems. You excel at spotting patterns, and have an incredible memory.\n&nbsp;\nWhen your ability to think, analyze things, or plan would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You have a keen mind, and are able to think your way out of many problems. You excel at spotting patterns, and have an incredible memory."
       },
       {
         "name": "Schemer",
         "category": "Support",
         "type": "Passive",
-        "keywords": ["Respite"],
-        "effect": "Whenever you would inflict _Marked_, increase the cost to _Negate_ by 1. At _Respite_, you may inflict _Marked_ [4] on a creature within Range 1."
+        "keywords": ["Refresh"],
+        "effect": "Whenever you would inflict _Marked_, increase the cost to _Negate_ by 1. At _Refresh_, you may inflict _Marked_ [4] on a creature within Range 1."
       }
     ]
   },
@@ -2267,12 +2714,12 @@
         "name": "Impromptu Scheme",
         "category": "Support",
         "type": "Reaction",
-        "keywords": ["Respite"],
+        "keywords": ["Refresh"],
         "trigger": "An ally removes _Marked_ from an enemy.",
         "target": "Triggering ally.",
         "range": "1",
         "cost": "1 _Momentum_",
-        "effect": "In addition to the normal effect of removing _Marked_, your ally chooses one:\n* The target enemy may not make _Reactions_ this _Turn_.\n* Target regains 3 _Guard_.\n* Inflict _Marked_ [4] on the enemy."
+        "effect": "In addition to the normal effect of removing _Marked_, your ally chooses one:\n* The target enemy may not make _Reactions_ this _Phase_.\n* Target regains 3 _Guard_.\n* Inflict _Marked_ [4] on the enemy."
       }
     ]
   },
@@ -2285,7 +2732,7 @@
         "name": "Exceptional Observation",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You have an uncanny knack for reading others. You can see through falsehoods, grasp somebody's true intention, and generally glean insights that others would see as an incredible leap of logic.\n&nbsp;\nWhen your ability to read people would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You have an uncanny knack for reading others. You can see through falsehoods, grasp somebody's true intention, and generally glean insights that others would see as an incredible leap of logic."
       },
       {
         "name": "Uncanny Observation",
@@ -2330,17 +2777,16 @@
       {
         "name": "Unlicensed Therapist",
         "category": "Travel",
-        "type": "Power",
+        "type": "Talent",
         "keywords": ["Scouting"],
-        "frequency": "1/Day",
-        "effect": "When an _Encounter_ related to stress, emotional state, or some other interpersonal event is drawn, you may intervene before it escalates. Treat the event as if it was _Scouted_ or prevent 1 _Stress_ that it would inflict.",
-        "special": " You may spend one [ ] or take _Stress_ to regain a use of this ability."
+        "effect": "At the beginning of a day of _Travel_, _Scout_ the _Travel Deck_ for the first _Encounter_ related to stress, emotional state, or other interpersonal conflict that has not already been _Scouted_.",
+        "special": " You may spend one [ ] or take _Stress_ to use this ability an additional time."
       },
       {
         "name": "Sense Intent",
         "category": "Support",
         "type": "Passive",
-        "effect": "At _Respite_ choose any enemy. The GM must tell you what category their selected _Stance_ is. If it is not an _Offensive_ _Stance_, inflict _Marked_. If it is an _Offensive_ _Stance_, instead learn how the enemy will select its Target."
+        "effect": "At _Refresh_ choose any enemy. The GM must tell you what category their selected _Stance_ is. If it is not an _Offensive_ _Stance_, inflict _Marked_. If it is an _Offensive_ _Stance_, instead learn how the enemy will select its Target."
       }
     ]
   },
@@ -2353,7 +2799,7 @@
         "name": "Exceptional Charm",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You have an innate quality about you that puts people at ease in your presence. Strangers warm to you quickly, are quick to offer a helping hand, and are more likely to share information with you.\n&nbsp;\nWhen your charm and ability to persuade would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You have an innate quality about you that puts people at ease in your presence. Strangers warm to you quickly, are quick to offer a helping hand, and are more likely to share information with you."
       },
       {
         "name": "Charm Offensive",
@@ -2406,7 +2852,7 @@
         "name": "Charming Presence",
         "category": "Support",
         "type": "Passive",
-        "effect": "At _Respite_ either target two allies with _Encourage_ [_Discount_ 1] or a single ally [_Discount_ 2]."
+        "effect": "At _Refresh_ either target two allies with _Encourage_ [_Discount_ 1] or a single ally [_Discount_ 2]."
       }
     ]
   },
@@ -2419,7 +2865,7 @@
         "name": "Exceptional Guile",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You have a silver tongue and the lies you spin are often more believable than the truth. You can plant the seeds of a truth or a thought throughout a conversation and watch your mark come to the conclusion you want all on their own.\n&nbsp;\nWhen your guile would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You have a silver tongue and the lies you spin are often more believable than the truth. You can plant the seeds of a truth or a thought throughout a conversation and watch your mark come to the conclusion you want all on their own."
       },
       {
         "name": "Beguile",
@@ -2493,7 +2939,7 @@
         "name": "Exceptional Strength",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are fantastically strong, approaching the limits of what a human can do unaided by craft. You can overpower creatures twice your size, and lift far beyond your weight.\n&nbsp;\nWhen your physical strength would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are fantastically strong, approaching the limits of what a human can do unaided by craft. You can overpower creatures twice your size, and lift far beyond your weight."
       },
       {
         "name": "Strong Strike",
@@ -2555,7 +3001,7 @@
         "name": "Fleet of Foot",
         "category": "Skill",
         "type": "Talent",
-        "effect": "You are fast and able to easily navigate the world around you. When their is a question of who gets somewhere first it is nearly always you, and you can easily navigate even difficult terrain.\n&nbsp;\nWhen your speed, agility, and general maneuverability would aid in a situation, gain +1 die on an appropriate Skill Challenge or Interaction."
+        "effect": "You are fast and able to easily navigate the world around you. When their is a question of who gets somewhere first it is nearly always you, and you can easily navigate even difficult terrain."
       },
       {
         "name": "Agility",
@@ -2563,7 +3009,7 @@
         "type": "Reaction",
         "trigger": "A _Phase_ begins.",
         "cost": "None",
-        "effect": "Take a _Turn_ this _Phase_. You may only use _Mobility_ abilities and _Move_.",
+        "effect": "Act this _Phase_. You may only use _Mobility_ Abilities and _Move_.",
         "special": "Increase the _Cost_ of this by 1 _Momentum_ each time you use it in a _Round_."
       }
     ]

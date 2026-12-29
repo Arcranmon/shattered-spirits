@@ -62,6 +62,13 @@ class Ability extends Base {
   public get category() {
     return this.category_
   }
+  override get Keywords() {
+    var keywords = this.keywords_
+    if (this.HasOrigin) {
+      keywords = [...keywords, ...this.origin_.AbilityKeywords]
+    }
+    return keywords
+  }
   public get Header() {
     var header = this.Name
     if (this.HasPhase) header += 'Phase ' + this.phase_ + ' '
@@ -312,16 +319,20 @@ class Ability extends Base {
   public get HasRange() {
     return this.range_.length > 0
   }
+  get Material() {
+    if (this.material_ == 'Equipment*' && this.HasOrigin && this.Origin.Element.length > 0) return this.Origin.Element
+    return this.material_
+  }
   get RangeOrTargetHeader() {
     var header = ''
-    var hasMaterial = this.material_.length > 0
+    var hasMaterial = this.Material.length > 0
     var hasDamageType = this.damage_type_.length > 0
     if (this.HasRange) header += '**Range:** _' + this.range_.replaceAll('/', '_/_').replaceAll('-', '_-_') + '_'
     if (this.HasRange && this.HasTarget) header += '; '
     if (this.HasTarget) header += this.TargetHeader
     if (hasMaterial && (this.HasRange || this.HasTarget)) header += '; '
     if (hasMaterial) {
-      header += '**Material:** _' + this.material_ + '_'
+      header += '**Material:** _' + this.Material + '_'
     }
     if ((hasMaterial || this.HasTarget) && hasDamageType) {
       header += '; '
@@ -348,7 +359,7 @@ class Ability extends Base {
     var hasMaterial = this.material_.length > 0
     var hasDamageType = this.damage_type_.length > 0
     if (hasMaterial) {
-      summary += this.material_
+      summary += this.Material
     }
     if (hasMaterial && hasDamageType) summary += ', '
     if (hasDamageType) {

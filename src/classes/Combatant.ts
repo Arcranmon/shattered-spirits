@@ -134,7 +134,7 @@ class Combatant {
   // GETTERS/SETTERS
   // ==========================================================
 
-  public ApplyRespite() {
+  public ApplyRefresh() {
     this.speed_ = this.MaxSpeed
     //this.momentum_ += this.MomentumGain
     //this.ClearBlockChunk(this.BlockClear)
@@ -184,7 +184,6 @@ class Combatant {
   }
 
   get MovePercent() {
-    console.log(this.Speed)
     return (this.Speed / this.MaxSpeed) * 100
   }
 

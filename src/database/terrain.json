@@ -216,12 +216,11 @@
     "source": "_Minor Source_ (_Engagement_) / _Source_ (_Arena_)",
     "enter": "You are automatically _Grazed_.",
     "collide": "You are automatically _Grazed_.",
-    "engaged": "At the end of your _Turn_ you are automatically _Hit_.",
-    "eor": "All _Engaged_ _Flammable_ _Obstacles_ lose 1 _Hardness_, then _Flames Flicker_.",
+    "eor": "All _Engaged_ creatures are automatically _Hit_. All _Engaged_ _Flammable_ _Obstacles_ lose 1 _Durability_. _Flames Flicker_.",
     "interactions": ["If this would become _Wet_, it becomes _Smoldering_ and _Wet_ is not applied."],
     "chart": {
       "damage": [1, 2, 3, 4],
-      "status": ["None", "None", "_Alight_ 1", "_Alight_ 1"]
+      "status": ["None", "None", "_Alight_ [3]", "_Alight_ [4]"]
     }
   },
   {
@@ -232,8 +231,7 @@
     "desc": "A piece of terrain covered in intense, roiling flames.",
     "enter": "You are automatically _Grazed_.",
     "collide": "You are automatically _Grazed_.",
-    "engaged": "At the end of your _Turn_ you are automatically _Hit_.",
-    "eor": "All _Engaged_ _Flammable_ _Obstacles_ lose 1 _Hardness_, then Flames Flicker.",
+    "eor": "All _Engaged_ creatures are automatically _Hit_. All _Engaged_ _Flammable_ _Obstacles_ lose 1 _Durability_. _Flames Flicker_.",
     "interactions": ["If this would become _Wet_, it becomes _Blazing_ and _Wet_ is not applied."],
     "chart": {
       "damage": [2, 4, 6, 8],
@@ -249,11 +247,12 @@
     "desc": "The remains of what was once a fire.",
     "enter": "You are automatically _Grazed_.",
     "collide": "You are automatically _Grazed_.",
-    "engaged": "If you end your _Turn_ _Engaged_, you are automatically _Hit_.",
+    "eor": "All _Engaged_ creatures are automatically _Hit_.",
     "interactions": ["If this would become _Wet_, Smoldering is removed and _Wet_ is not applied. The _Terrain_ becomes _Veiled_."],
     "chart": {
-      "damage": [0, 1, 2, 3],
-      "status": ["None", "_Alight_ 1", "_Alight_ 2", "_Alight_ 2"]
+      "stun": [0, 1, 0, 0],
+      "damage": [0, 0, 1, 1],
+      "status": ["None", "None", "None", "_Alight_ [2]"]
     }
   }
 ]

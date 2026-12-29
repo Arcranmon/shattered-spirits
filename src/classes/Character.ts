@@ -1,5 +1,5 @@
 import { store } from '@/store'
-import { Armor, Bonuses, Combatant, Stance, Weapon, Spirit } from '@/class'
+import { Bonuses, Combatant, Equipment, Stance, Spirit } from '@/class'
 
 var kBaseStamina = 10
 var kBaseStun = 15
@@ -15,10 +15,10 @@ class Character extends Combatant {
   private arts_: Array<string>
   private player_character_: Boolean
   private element_: string
-  private weapons_: Array<Weapon>
-  private armor_: Array<Armor>
+  private weapons_: Array<Equipment>
+  private armor_: Array<Equipment>
   private wielded_: Array<string>
-  private equipped_: Array<string>
+  private equipped_: Array<Equipment>
   private packed_: Array<string>
   private careers_: Array<string>
 
@@ -41,6 +41,7 @@ class Character extends Combatant {
     this.element_ = ''
     this.weapons_ = []
     this.arts_ = []
+    this.equipped_ = []
   }
 
   // ==========================================================
@@ -61,14 +62,6 @@ class Character extends Combatant {
   override get MaxSpeed() {
     let maxSpeed = kBaseSpeed + this.combinedBonuses_.Speed + this.current_stance_.Speed
     return maxSpeed
-  }
-
-  override get Traits() {
-    var traits = ['_Bend_ (' + this.element_ + ', _Close_-)']
-    for (var armor of this.armor_) {
-      traits = [...traits, ...armor.Traits]
-    }
-    return traits
   }
 
   // ==========================================================
@@ -108,7 +101,7 @@ class Character extends Combatant {
 
   override get AllArts() {
     var arts = store.getters.getAPsFromList(this.Arts)
-    arts = arts.concat(store.getters.getAnyEquipmentFromList(this.Worn))
+    arts = arts.concat(this.Worn)
     arts = arts.concat(store.getters.getAnyEquipmentFromList(this.Packed))
     if (this.CurrentStance) {
       arts = arts.concat(this.CurrentStance)
@@ -147,15 +140,16 @@ class Character extends Combatant {
     return this.SortedEquipment(this.Packed)
   }
 
+  // TODO: Sort by name
   get SortedWornEquipment() {
-    return this.SortedEquipment(this.Worn)
+    return this.Worn
   }
 
   private SortedEquipment(equipment) {
     equipment = store.getters.getAnyEquipmentFromList(equipment)
     equipment.sort((a, b) => {
-      var aRank = a instanceof Weapon ? 1 : a instanceof Armor ? 2 : 3
-      var bRank = b instanceof Weapon ? 1 : b instanceof Armor ? 2 : 3
+      var aRank = a.Type == 'Weapon' ? 1 : a.Type == 'Armor' ? 2 : 3
+      var bRank = b.Type == 'Weapon' ? 1 : b.Type == 'Armor' ? 2 : 3
       if (aRank > bRank) {
         return 1
       } else if (aRank < bRank) {
@@ -180,7 +174,7 @@ class Character extends Combatant {
 
   get Load() {
     var load = 0 //this.equipped_armor_.Load
-    for (var equipment of store.getters.getAnyEquipmentFromList(this.Worn)) {
+    for (var equipment of this.Worn) {
       load += equipment.Load
     }
     return load
@@ -285,9 +279,9 @@ class Character extends Combatant {
     }
   }
 
-  override ApplyRespite() {
-    super.ApplyRespite()
-    this.spirit_.ApplyRespite()
+  override ApplyRefresh() {
+    super.ApplyRefresh()
+    this.spirit_.ApplyRefresh()
   }
 
   override get BlockClear() {
@@ -346,17 +340,13 @@ class Character extends Combatant {
 
   private getArmor() {
     for (var item of this.equipped_) {
-      if (store.getters.isArmor(item)) {
-        this.armor_.push(store.getters.getArmor(item))
-      }
+      if (item.Type == 'Armor') this.armor_.push(item)
     }
   }
 
   private getWeapons() {
     for (var item of this.equipped_) {
-      if (store.getters.isWeapon(item)) {
-        this.weapons_.push(store.getters.getWeapon(item))
-      }
+      if (item.Type == 'Weapon') this.armor_.push(item)
     }
   }
 
@@ -374,9 +364,10 @@ class Character extends Combatant {
       name: character.name_,
       player_character: character.player_character_,
       careers: character.careers_,
-      wielded: character.wielded_,
-      equipped: character.equipped_,
-      packed: character.packed_,
+      // TODO: Bring these back when serializing equipment works
+      wielded: [], //character.wielded_,
+      equipped: [], //character.equipped_,
+      packed: [], //character.packed_,
       arts: character.arts_,
     }
   }
@@ -395,7 +386,12 @@ class Character extends Combatant {
     this.disciplines_ = data.disciplines || []
     this.careers_ = data.careers || []
     this.wielded_ = data.wielded || []
-    this.equipped_ = data.equipped || []
+    this.equipped_ = []
+    if ('equipped' in data) {
+      for (var item of data.equipped) {
+        this.equipped_.push(Equipment.CreateEquipment(item))
+      }
+    }
     this.packed_ = data.packed || []
     this.arts_ = data.arts || []
     this.setBonuses()

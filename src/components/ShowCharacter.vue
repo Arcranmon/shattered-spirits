@@ -121,6 +121,15 @@
                   <v-tab>
                     <h5>Reactions</h5>
                   </v-tab>
+                  <v-tab>
+                    <h5>Travel</h5>
+                  </v-tab>
+                  <v-tab>
+                    <h5>Camp</h5>
+                  </v-tab>
+                  <v-tab>
+                    <h5>Recipes</h5>
+                  </v-tab>
                 </v-tabs>
                 <v-tabs-items
                   v-model="abilitiesAndEquipmentTab"
@@ -155,6 +164,22 @@
                       abilityType="Reaction"
                       :character="character" />
                   </v-tab-item>
+                  <v-tab-item>
+                    <ability-tab
+                      abilityType="Travel"
+                      :character="character"
+                      :basic="true"
+                  /></v-tab-item>
+                  <v-tab-item>
+                    <ability-tab
+                      abilityType="Camp"
+                      :character="character"
+                  /></v-tab-item>
+                  <v-tab-item
+                    ><ability-tab
+                      abilityType="Recipes"
+                      :character="character"
+                  /></v-tab-item>
                 </v-tabs-items>
               </v-tab-item>
               <v-tab-item class="character-tab-content">
